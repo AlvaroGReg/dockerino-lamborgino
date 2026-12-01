@@ -43,6 +43,16 @@ and UI acceptance evidence remains environment-dependent; see
 - **RUN-011 — Default shell (Implemented).** New terminal sessions use
   PowerShell 7 (`pwsh.exe`) by default. Configured process commands are run in
   their own terminal context; steps are not required to share shell state.
+- **RUN-035 — Working directory for new terminals (Implemented; UI acceptance
+  open).** A terminal opened with **New terminal** starts in `C:\` by default.
+  Provide an application-level
+  option in **Application options** to choose and persist another working
+  directory for new terminals for the current Windows user, so users can change
+  the default if `C:\` is not available or suitable on their Windows
+  installation. Validate the selected directory before creating the terminal
+  and report an actionable error if it is unavailable; do not silently choose a
+  different directory. This setting applies only to standalone new terminals
+  and does not change configured process working directories.
 - **RUN-012 — Managed identity (Implemented).** Every session and launch is
   addressed by application-managed identifiers. UI/CLI must not accept an
   arbitrary PID as a stop target.
@@ -285,6 +295,13 @@ projects refresh [project-id]
     they all close. Repeat with running sessions; verify cancelling changes
     nothing and confirming stops and closes every targeted session without
     affecting unrelated processes or detached Docker containers.
+16. **RUN-035:** open **New terminal** without changing application options and
+    verify its initial directory is `C:\`. Set a different valid directory in
+    **Application options**, close and open a new terminal, and verify the
+    selected directory is used and persists after restarting the app. Verify an
+    unavailable configured directory produces an actionable error without
+    silently falling back, and that changing this setting does not alter
+    configured launch working directories.
 
 ## 6. Verification references and gaps
 

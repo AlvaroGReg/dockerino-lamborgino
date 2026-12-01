@@ -17,6 +17,7 @@ public partial class MainWindow : Window
     private readonly IProjectConfigurationAdapter projectConfigurations;
     private readonly ProjectConfigurationService configurationService;
     private readonly DisplayOrderStore displayOrder;
+    private readonly ApplicationOptionsStore applicationOptions = new();
     private readonly ObservableCollection<LaunchAction> displayedActions = [];
     private Point dragStart;
     private object? dragItem;
@@ -40,6 +41,8 @@ public partial class MainWindow : Window
         configurationService = new ProjectConfigurationService(storage);
         displayOrder = new DisplayOrderStore(configurationService.StorageDirectory);
         InitializeComponent();
+        StateChanged += (_, _) => UpdateMaximizeButton();
+        UpdateMaximizeButton();
         GitRepositoriesPanel.Initialize(new CoreGitRepositoryAdapter(projectConfigurations));
         launchOrchestrator = new LaunchOrchestrator(new WindowSessionFactory(this));
         commandServer = new LocalCommandServer(DispatchCommandAsync);
@@ -313,7 +316,21 @@ public partial class MainWindow : Window
 
     private void NewSession_Click(object sender, RoutedEventArgs e)
     {
+        string workingDirectory;
+        try
+        {
+            workingDirectory = applicationOptions.GetAvailableTerminalWorkingDirectory();
+        }
+        catch (Exception ex) when (ex is UnauthorizedAccessException or System.Security.SecurityException or
+                                   InvalidOperationException or System.IO.IOException or
+                                   System.Text.Json.JsonException or ArgumentException or NotSupportedException)
+        {
+            StatusText.Text = $"Could not open a new terminal: {ex.Message}";
+            return;
+        }
+
         var view = new TerminalSessionView { Visibility = Visibility.Collapsed };
+        view.WorkingDirectory = workingDirectory;
         TerminalHost.Children.Add(view);
         Guid? sessionId = null;
         var pending = new List<TerminalSessionState>();
@@ -514,10 +531,25 @@ public partial class MainWindow : Window
     private void Maximize_Click(object sender, RoutedEventArgs e) =>
         WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
 
+    private void UpdateMaximizeButton()
+    {
+        bool isMaximized = WindowState == WindowState.Maximized;
+        MaximizeButton.Content = isMaximized ? "❐" : "□";
+        MaximizeButton.ToolTip = isMaximized ? "Restore" : "Maximize";
+        System.Windows.Automation.AutomationProperties.SetName(
+            MaximizeButton, isMaximized ? "Restore dashboard" : "Maximize dashboard");
+    }
+
     private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
         if (e.OriginalSource is DependencyObject source &&
             FindAncestor<System.Windows.Controls.Button>(source) is not null) return;
+        if (e.ClickCount == 2)
+        {
+            Maximize_Click(sender, e);
+            e.Handled = true;
+            return;
+        }
         if (e.ButtonState == MouseButtonState.Pressed) DragMove();
     }
 

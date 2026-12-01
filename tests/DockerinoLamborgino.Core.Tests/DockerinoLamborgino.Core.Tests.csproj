@@ -16,6 +16,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="../../src/DockerinoLamborgino.App/WindowsStartupCommand.cs" Link="WindowsStartupCommand.cs" />
+    <Compile Include="../../src/DockerinoLamborgino.App/ApplicationOptionsStore.cs" Link="ApplicationOptionsStore.cs" />
     <ProjectReference Include="../../src/DockerinoLamborgino.Core/DockerinoLamborgino.Core.csproj" />
     <ProjectReference Include="../../src/DockerinoLamborgino.Cli/DockerinoLamborgino.Cli.csproj" />
   </ItemGroup>

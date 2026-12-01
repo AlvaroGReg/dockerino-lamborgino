@@ -58,6 +58,18 @@ public sealed class TerminalSessionView : UserControl, IDisposable
     public TerminalSessionState? State { get; private set; }
     public int? ExitCode { get; private set; }
     public Task<bool> Startup => _startup.Task;
+    public string? WorkingDirectory
+    {
+        get => _terminal.WorkingDirectory;
+        set
+        {
+            Dispatcher.VerifyAccess();
+            if (_started || _isStopped)
+                throw new InvalidOperationException("The working directory must be set before the terminal starts.");
+            _terminal.WorkingDirectory = value;
+        }
+    }
+
     /// <summary>
     /// Configures a single PowerShell session before Start. Results are reported on
     /// the dispatcher; execution stops after the first nonzero result.

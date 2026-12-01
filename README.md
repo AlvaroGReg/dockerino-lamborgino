@@ -159,6 +159,8 @@ action or change its commands. Project-list rows show the project name and drag
 handle without the directory path. Actions marked **Lanzado rápido** in their
 configuration also show a play button in the project row, allowing that saved
 action to start without first selecting the project and opening its tools.
+Drag the dashboard title bar to move the window; double-click it to maximize or
+restore. The title-bar buttons minimize, maximize/restore, or hide the dashboard.
 
 Select **Application options** at the bottom of the project list, alongside
 **New terminal** and **Add project**, to open application-level settings from
@@ -330,7 +332,8 @@ when their relevant sessions no longer need attention.
 
 Version **1.1.0 is planned as a consolidation release**, focused on reliability,
 measured performance, repeatable verification, and hardening the existing
-delivery path, not new features or a rewrite. See the
+delivery path, with a targeted addition for the default working directory of
+standalone terminals and its application option; it is not a rewrite. See the
 [milestone scope and acceptance gates](plan.md#version-110-consolidation).
 WinGet remains future distribution work outside this milestone.
 

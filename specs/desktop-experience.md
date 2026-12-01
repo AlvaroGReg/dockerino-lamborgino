@@ -34,6 +34,12 @@ presentation and dashboard-column collapse behavior below are planned.
   confirmation before terminating active terminal sessions.
 - **UI-008 — No touch contract (Implemented).** Touch-specific interactions
   are out of scope.
+- **UI-009 — Dashboard window controls (Implemented).** Dragging an unused
+  portion of the dashboard title bar moves the window. Double-clicking it
+  toggles between maximized and normal size. The minimize and maximize/restore
+  controls perform their named actions, and the latter reflects the current
+  window state. The dashboard hide control continues to hide the dashboard
+  without exiting the application.
 
 ## 2. Dashboard presentation
 
@@ -123,6 +129,10 @@ presentation and dashboard-column collapse behavior below are planned.
 12. Collapse and restore each dashboard column. Verify the project-tools column
     disappears when collapsed and the project-list column retains a visible
     restore control.
+13. Drag the dashboard title bar to move the window; double-click it to
+    maximize, then double-click again to restore. Verify the maximize/restore
+    control's accessible name and symbol follow the window state, and verify
+    minimize and hide retain their distinct behavior.
 
 ## 5. Verification references and gaps
 

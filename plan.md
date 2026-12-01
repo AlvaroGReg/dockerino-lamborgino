@@ -22,12 +22,18 @@ verification, and delivery hardening of the existing application. This is a
 planned milestone, not a claim that the findings below have been fixed or that
 release acceptance is complete.
 
+**Scope update:** include the requested standalone-terminal working-directory
+default and application option (`RUN-035`) as a targeted 1.1.0 addition. New
+standalone terminals should default to `C:\`; users can select another directory
+in **Application options** if that root is unavailable or unsuitable. This
+setting does not affect configured launch processes.
+
 Keep WPF/.NET, the shared Core, explicit configuration, conservative Git
 operations, and per-session Job Objects. Make targeted extractions where
 ownership or testability requires them; a rewrite, wholesale MVVM migration,
-database migration, new user features, and a new distribution channel are not
-milestone goals. WinGet remains planned under `REL-026`, but is deferred from
-1.1.0; this does not waive installer safety or dependency checks.
+database migration, user features beyond `RUN-035`, and a new distribution
+channel are not milestone goals. WinGet remains planned under `REL-026`, but is
+deferred from 1.1.0; this does not waive installer safety or dependency checks.
 
 ### Review findings at `26a05dd`
 
@@ -160,7 +166,8 @@ and actual sign-in startup of those newer builds have not been verified.
 | Output performance (`REL-035`) | [Output benchmark](tests/SessionOutputBenchmark/RESULTS.md) records provisional budgets and comparable measurements. [Idle terminal benchmark](tests/DrainingTerminalIdleBenchmark/README.md) measures 60 ConPTY sessions, but does not isolate reader cost, child CPU, UI or end-to-end performance. | Open |
 | Lifecycle and prerequisites (`RUN-007`, `RUN-013`, `RUN-019`, `RUN-030`, `RUN-031`) | Selected-action directory checks and missing PowerShell diagnostics are implemented. New Core reset race and disconnected pipe handler tests do not close integrated races, descendants, shutdown, or missing-tool UI checks. | Open |
 | Repeatable verification (`REL-030`, `REL-034`) | `scripts/verify-windows.ps1` and Windows CI workflow added; latest local results at `artifacts/verification/20261124-131727-73dd68ed4902421c8b705168cfa31ed9/`. An actual CI run and release evidence remain pending. | Open |
-| Desktop acceptance (`UI-*`, `RUN-017`, `RUN-018`) | Existing smoke scripts and historical reports; outstanding interactive/visual, multi-monitor, and sign-in checks below. | Open |
+| Desktop acceptance (`UI-*`, `RUN-017`, `RUN-018`) | Dashboard title-bar double-click maximize/restore and state-reflecting control are implemented (`UI-009`); interactive title-bar gesture and visual acceptance remain unverified. Existing smoke scripts and historical reports do not close the outstanding multi-monitor and sign-in checks below. | Open |
+| Standalone terminal directory (`RUN-035`) | Default `C:\`, persisted per-user application option, and unavailable-directory diagnostics are implemented; store behavior has automated coverage. On 2026-11-25, `scripts/verify-windows.ps1` passed (90 Core, 15 Terminal, 1 command-server test, sequence checks, Debug/Release builds); evidence: `artifacts/verification/20261125-124001-3377366a90264168adfd50974930d21e/`. Interactive UI acceptance and end-to-end persistence verification remain open. | Open |
 | Packaging (`REL-022`, `REL-025`, `REL-027`) | Installer close guidance now explains the detached-Docker boundary. Clean Windows x64, dependencies, PATH, both publish variants, safe interactive/unattended upgrades, uninstall, and persistence remain to verify. | Open |
 | Dependency notices (`REL-003`) | Runtime-pack notices are collected; full native/transitive review and inspection of the release notice bundle remain open in [third-party notices](THIRD-PARTY-NOTICES.md). | Open |
 | Documentation and acceptance (`REL-031`, `REL-032`) | Milestone documented; final implementation reconciliation and explicit release acceptance pending. | Open |
@@ -174,7 +181,7 @@ and actual sign-in startup of those newer builds have not been verified.
 | Project registration/configuration | Implemented | Automated verification and user acceptance reported. | [Product/configuration](specs/product-and-configuration.md) |
 | Git associations and operations | Implemented, including resource isolation and selection-refresh corrections | Deterministic regressions added; user acceptance and some edge-case verification are outstanding. | [Git](specs/git-repositories.md) |
 | Configurable launches and CLI session control | Incremental retained output implemented | Closed-tab output and followers passed the desktop smoke; broader visual/manual acceptance remains open. | [Launches and sessions](specs/launches-and-sessions.md) |
-| Dashboard/navigation revisions | Latest requested revision implemented, including terminal-status color indicators | The terminal lifecycle smoke passed on 2026-11-24; color rendering still needs visual acceptance, and explicit design acceptance was not separately stated. | [Desktop experience](specs/desktop-experience.md) |
+| Dashboard/navigation revisions | Latest requested revision implemented, including terminal-status color indicators and dashboard title-bar controls (`UI-009`) | The terminal lifecycle smoke passed on 2026-11-24; title-bar double-click and state feedback have not had interactive acceptance. Color rendering still needs visual acceptance, and explicit design acceptance was not separately stated. | [Desktop experience](specs/desktop-experience.md) |
 | Delivery hardening | Partial | Release checklist and environment-specific checks remain. | [Quality and delivery](specs/quality-and-delivery.md) |
 
 ## Planned UI improvements (outside version 1.1.0)
@@ -228,10 +235,15 @@ future delivery work, not an additional 1.1.0 feature.
 9. Verify direct terminal interaction clears only that session's configured
    command error indicator, including the project and launcher summaries.
    See `RUN-018`.
-10. The corrected terminal UI smoke passed on an interactive desktop on
-      2026-11-24; visual color acceptance remains separate.
-11. Complete Windows x64 installer hardening and, separately, future WinGet distribution
-     (`REL-025`–`REL-027`): package the app and CLI with .NET, expose the CLI,
+ 10. The corrected terminal UI smoke passed on an interactive desktop on
+     2026-11-24; visual color acceptance remains separate.
+11. Verify `RUN-035` interactively: default-directory behavior, application
+    option persistence, unavailable-directory diagnostics, and no impact on
+    configured launch directories. Automated store tests cover default,
+    persistence, normalization, and unavailable-directory diagnostics.
+ 12. Complete Windows x64 installer hardening and, separately, future WinGet
+     distribution (`REL-025`–`REL-027`): package the app and CLI with .NET,
+     expose the CLI,
      declare and verify PowerShell 7 and Git dependencies, and support safe
      upgrades. Finish the initial Inno Setup per-user installer, add GitHub Actions
      artifact builds, publish versioned GitHub releases, and initially submit
