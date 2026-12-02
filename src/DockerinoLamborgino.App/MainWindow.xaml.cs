@@ -1,16 +1,13 @@
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Input;
-using System.Windows.Media.Animation;
 using DockerinoLamborgino.Core;
 
 namespace DockerinoLamborgino.App;
 
 public partial class MainWindow : Window
 {
-    private const double ProjectColumnWidth = 258;
     private const double ToolsColumnWidth = 310;
-    private const double TerminalColumnWidth = 600;
     private readonly SessionRegistry registry = new();
     private readonly ObservableCollection<SessionItem> sessions = [];
     private readonly ObservableCollection<ProjectConfiguration> projects = [];
@@ -23,7 +20,6 @@ public partial class MainWindow : Window
     private object? dragItem;
     private readonly LauncherWindow launcher;
     private bool exiting;
-    private int resizeVersion;
 
     public MainWindow()
     {
@@ -473,42 +469,9 @@ public partial class MainWindow : Window
         ProjectToolsColumn.Width = hasProject ? new GridLength(ToolsColumnWidth) : new GridLength(0);
         TerminalColumn.Width = hasSessions ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
         TerminalPanel.Visibility = hasSessions ? Visibility.Visible : Visibility.Collapsed;
-        var targetWidth = ProjectColumnWidth + (hasProject ? ToolsColumnWidth : 0) +
-                          (hasSessions ? TerminalColumnWidth : 0) + 2;
-        ResizeWindow(targetWidth);
     }
 
     private void ShowTerminalPanel() => UpdateColumns();
-
-    private void ResizeWindow(double targetWidth)
-    {
-        targetWidth = Math.Min(targetWidth, SystemParameters.WorkArea.Width);
-        var currentWidth = ActualWidth > 0 ? ActualWidth : Width;
-        if (Math.Abs(currentWidth - targetWidth) < 1) return;
-
-        BeginAnimation(WidthProperty, null);
-        Width = currentWidth;
-        if (IsLoaded)
-        {
-            var workArea = SystemParameters.WorkArea;
-            if (Left < workArea.Left) Left = workArea.Left;
-            if (Left + targetWidth > workArea.Right)
-                Left = Math.Max(workArea.Left, workArea.Right - targetWidth);
-        }
-
-        var version = ++resizeVersion;
-        var animation = new DoubleAnimation(currentWidth, targetWidth, TimeSpan.FromMilliseconds(220))
-        {
-            EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut }
-        };
-        animation.Completed += (_, _) =>
-        {
-            if (version != resizeVersion) return;
-            BeginAnimation(WidthProperty, null);
-            Width = targetWidth;
-        };
-        BeginAnimation(WidthProperty, animation, HandoffBehavior.SnapshotAndReplace);
-    }
 
     private void ShowDashboard()
     {
