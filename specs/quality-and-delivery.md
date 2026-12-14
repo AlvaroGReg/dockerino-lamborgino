@@ -90,7 +90,7 @@
 - **REL-033 — Real terminal integration.** Verify keyboard input, output,
   resizing, and process containment with real interactive Windows shells, in
   addition to unit tests.
-- **REL-034 — Repeatable verification (Planned for 1.1.0).** Provide a documented
+- **REL-034 — Repeatable verification (Verified for the recorded revision).** Provide a documented
   entry point and Windows CI for noninteractive builds, xUnit tests, standalone
   sequence checks, and coverage collection. Preserve results with revision,
   environment, and tool versions. Treat interactive desktop and clean-machine

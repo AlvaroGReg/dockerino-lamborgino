@@ -59,8 +59,9 @@ Override the output location with `-ResultsRoot <directory>` if needed.
 The Windows GitHub Actions workflow runs this same entry point on pushes, pull
 requests, and manual dispatches. It uploads available evidence even on failure
 and retains it for 30 days; an artifact's presence does not mean the run passed.
-CI evidence is tied to the checked-out revision in the transcript. An actual CI
-run is needed to establish its outcome. Neither local nor CI execution includes
+CI evidence is tied to the checked-out revision in the transcript; the
+[release ledger](../plan.md#release-acceptance-ledger) records a successful run.
+Neither local nor CI execution includes
 the interactive desktop or clean-machine packaging gates below.
 
 Run all xUnit tests included in the solution:

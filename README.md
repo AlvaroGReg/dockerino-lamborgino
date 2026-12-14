@@ -6,7 +6,7 @@
 
 The project is licensed under the [Blue Oak Model License 1.0.0](LICENSE.md).
 Third-party components are subject to their own licenses; see the
-[third-party notices and outstanding review](THIRD-PARTY-NOTICES.md).
+[third-party notices](THIRD-PARTY-NOTICES.md).
 
 Dockerino Lamborgino is a Windows desktop launcher for local development
 projects. Register a project, define named launch actions, and run their
@@ -159,6 +159,9 @@ action or change its commands. Project-list rows show the project name and drag
 handle without the directory path. Actions marked **Lanzado rápido** in their
 configuration also show a play button in the project row, allowing that saved
 action to start without first selecting the project and opening its tools.
+Use the compact chevron controls in the section headers to collapse or restore
+the project list and project tools; the collapsed project-list rail keeps its
+restore control visible.
 Drag the dashboard title bar to move the window; double-click it to maximize or
 restore. The title-bar buttons minimize, maximize/restore, or hide the dashboard.
 
@@ -347,8 +350,7 @@ prerequisite and installer verification remain open; see the
 The terminal integration uses EasyWindowsTerminalControl 1.0.38 (declared MIT)
 and depends directly on CI.Microsoft.Terminal.Wpf and
 Microsoft.Windows.Console.ConPTY. Its hosted HWND has WPF airspace limitations,
-and the upstream control relies on beta APIs. Review the full dependency and
-license graph before distribution.
+and the upstream control relies on beta APIs.
 
 See the [product specifications](specs/README.md) for normative requirements
 and acceptance scenarios, [the development plan](plan.md) for implementation

@@ -165,12 +165,12 @@ and actual sign-in startup of those newer builds have not been verified.
 | Functional regressions (`CFG-025`, `GIT-002`, `GIT-034`, `RUN-014`, `RUN-022`) | Operation-scoped resource validation and selection-consistent Git refresh have deterministic checks. The closed-tab desktop smoke passed for both session types and followers; broader integrated launch acceptance remains open. | Open |
 | Output performance (`REL-035`) | [Output benchmark](tests/SessionOutputBenchmark/RESULTS.md) records provisional budgets and comparable measurements. [Idle terminal benchmark](tests/DrainingTerminalIdleBenchmark/README.md) measures 60 ConPTY sessions, but does not isolate reader cost, child CPU, UI or end-to-end performance. | Open |
 | Lifecycle and prerequisites (`RUN-007`, `RUN-013`, `RUN-019`, `RUN-030`, `RUN-031`) | Selected-action directory checks and missing PowerShell diagnostics are implemented. New Core reset race and disconnected pipe handler tests do not close integrated races, descendants, shutdown, or missing-tool UI checks. | Open |
-| Repeatable verification (`REL-030`, `REL-034`) | `scripts/verify-windows.ps1` and Windows CI workflow added; latest local results at `artifacts/verification/20261124-131727-73dd68ed4902421c8b705168cfa31ed9/`. An actual CI run and release evidence remain pending. | Open |
+| Repeatable verification (`REL-030`, `REL-034`) | On 2026-12-02, [Windows CI run 46833213616](https://github.com/AlvaroGReg/dockerino-lamborgino/actions/runs/46833213616) passed for `8ccc4bed932c71151c3d8184ea302ad11e8a52b5` on `windows-2022` using .NET SDK 11.0.100: 90 Core, 15 Terminal and 1 server tests, plus both standalone checks. Evidence artifact `windows-verification-46833213616-1` expires 2027-01-01. The same command, `pwsh -NoProfile -File scripts/verify-windows.ps1`, passed locally on a clean tree at that revision with Windows 10.0.26300 x64, PowerShell 7.7.0 and .NET SDK 10.0.404; transcript, TRX and coverage: `artifacts/verification/20261202-083824-5390dbdce37a4a75898ea4151f2efa16/`. Interactive and packaging checks remain separate gates. | Verified |
 | Desktop acceptance (`UI-*`, `RUN-017`, `RUN-018`) | Dashboard title-bar double-click maximize/restore and state-reflecting control are implemented (`UI-009`); interactive title-bar gesture and visual acceptance remain unverified. Existing smoke scripts and historical reports do not close the outstanding multi-monitor and sign-in checks below. | Open |
 | Standalone terminal directory (`RUN-035`) | Default `C:\`, persisted per-user application option, and unavailable-directory diagnostics are implemented; store behavior has automated coverage. On 2026-11-25, `scripts/verify-windows.ps1` passed (90 Core, 15 Terminal, 1 command-server test, sequence checks, Debug/Release builds); evidence: `artifacts/verification/20261125-124001-3377366a90264168adfd50974930d21e/`. Interactive UI acceptance and end-to-end persistence verification remain open. | Open |
 | Packaging (`REL-022`, `REL-025`, `REL-027`) | Installer close guidance now explains the detached-Docker boundary. Clean Windows x64, dependencies, PATH, both publish variants, safe interactive/unattended upgrades, uninstall, and persistence remain to verify. | Open |
-| Dependency notices (`REL-003`) | Runtime-pack notices are collected; full native/transitive review and inspection of the release notice bundle remain open in [third-party notices](THIRD-PARTY-NOTICES.md). | Open |
-| Documentation and acceptance (`REL-031`, `REL-032`) | Milestone documented; final implementation reconciliation and explicit release acceptance pending. | Open |
+| Dependency notices (`REL-003`) | The user reported the dependency/license review and notice bundle review completed in depth. See [third-party notices](THIRD-PARTY-NOTICES.md). | Completed, user-reported |
+| Documentation and acceptance (`REL-031`, `REL-032`) | The user reported the documentation and status reconciliation completed. Explicit acceptance of the overall release remains dependent on the other open gates. | Reconciliation completed, user-reported |
 
 ## Baseline status before consolidation
 
@@ -210,9 +210,8 @@ future delivery work, not an additional 1.1.0 feature.
 4. Verify and, where needed, implement launch preflight for missing selected
    action directories, commands, shell, terminal components, and required tools.
    See `RUN-007`.
-5. Complete the third-party dependency/license graph and notices before
-   distribution. The partial review and unresolved provenance and notice
-   questions are recorded in `THIRD-PARTY-NOTICES.md`.
+5. The user reported the third-party dependency/license and notice review
+   completed. See `THIRD-PARTY-NOTICES.md` for the notices.
 6. Run the release checklist in
    [quality and delivery](specs/quality-and-delivery.md) and record environment,
    outcomes, and any unresolved gaps here.

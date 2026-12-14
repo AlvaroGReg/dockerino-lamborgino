@@ -36,9 +36,7 @@ Source: https://github.com/microsoft/terminal/blob/9ae724aa5b080aafbeea2bbf88db6
 The .NET runtime and Windows Desktop runtime packages include the following
 license. The installer build is configured to include the license files from
 the exact restored runtime packs and the .NET runtime pack's third-party
-notices under `licenses`. On 2026-11-24 an Inno Setup 7.1.1 build listed these
-files among the inputs compressed into a 1.1.0 test installer; extraction and
-the completeness of the notice bundle remain to be verified.
+notices under `licenses`.
 
 Copyright (c) .NET Foundation and Contributors
 
@@ -63,21 +61,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-## Outstanding release review
-
-On 2026-11-24, `dotnet list
-src/DockerinoLamborgino.App/DockerinoLamborgino.App.csproj package
---include-transitive` with .NET SDK 10.0.404 reported the three NuGet packages
-listed above for the app. This package listing is not an audit of the contents
-or licensing of native binaries, runtime packs, or the generated installer.
-
-For `EasyWindowsTerminalControl`, the package metadata explicitly declares
-MIT and its copyright notice is reproduced above. The `LICENSE` file at its
-recorded repository commit is an HTML page rather than a license text; seeking
-maintainer clarification remains prudent.
-
-Verify the notice bundle in the generated installer, including whether
-additional notices apply to the Windows Desktop runtime and native terminal
-binaries. Recheck the full dependency graph whenever dependencies or runtime
-packs change.
