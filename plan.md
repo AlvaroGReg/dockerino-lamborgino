@@ -190,7 +190,6 @@ The following requested behavior is documented for future implementation and
 does not expand the 1.1.0 consolidation scope:
 
 - Dashboard terminal controls and project status: `RUN-034` and `UI-017`.
-- Collapsible dashboard columns: `UI-018`.
 - Direct project selection, unsaved-change handling, and Actions-first
   configuration navigation: `CFG-026` and `CFG-027`.
 

@@ -152,6 +152,16 @@ try {
         Find-ByName (Find-ById $main 'ProjectsList') 'Terminal session smoke'
     } 'isolated project row'
     Select-Item $projectText
+    Invoke-Element (Find-ById $main 'CollapseProjectsButton')
+    Wait-For { Find-ById $main 'ExpandProjectsButton' } 'collapsed project-list restore control'
+    if (Find-ById $main 'ProjectsList') { throw 'The project list remained visible after collapse.' }
+    Invoke-Element (Find-ById $main 'ExpandProjectsButton')
+    Wait-For { Find-ById $main 'ProjectsList' } 'restored project list'
+    Invoke-Element (Find-ById $main 'CollapseProjectToolsButton')
+    Wait-For { Find-ById $main 'RestoreProjectToolsButton' } 'project-tools restore control'
+    if (Find-ById $main 'LaunchActionsList') { throw 'Project tools remained visible after collapse.' }
+    Invoke-Element (Find-ById $main 'RestoreProjectToolsButton')
+    Wait-For { Find-ById $main 'LaunchActionsList' } 'restored project tools'
 
     # These are the actual "New terminal" commands exposed by the dashboard.
     Invoke-Element (Find-ById $main 'NewTerminalButton')

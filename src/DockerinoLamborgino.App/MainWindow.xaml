@@ -59,13 +59,26 @@
             </Border>
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="258"/>
+                    <ColumnDefinition x:Name="ProjectsColumn" Width="258"/>
                     <ColumnDefinition x:Name="ProjectToolsColumn" Width="0"/>
                     <ColumnDefinition x:Name="TerminalColumn" Width="0"/>
                 </Grid.ColumnDefinitions>
-                <Border Grid.Column="0" Background="#152427" BorderBrush="#29413F" BorderThickness="0,0,1,0" Padding="14">
-                    <DockPanel>
-                        <TextBlock DockPanel.Dock="Top" Text="PROJECTS" Style="{StaticResource SectionLabel}" Margin="0,0,0,12"/>
+                <Border x:Name="ProjectsColumnSurface" Grid.Column="0" Background="#152427" BorderBrush="#29413F" BorderThickness="0,0,1,0" Padding="14">
+                    <Grid>
+                        <DockPanel x:Name="ProjectsColumnContent">
+                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                <Button x:Name="RestoreProjectToolsButton" Content="›" ToolTip="Show project tools"
+                                        AutomationProperties.Name="Show project tools" Click="ToggleProjectTools_Click"
+                                        Width="24" Height="22" Padding="0" Margin="2,0" FontSize="13"
+                                        Visibility="Collapsed"/>
+                                <Button x:Name="CollapseProjectsButton" Content="‹" ToolTip="Collapse projects"
+                                        AutomationProperties.Name="Collapse project list" Click="ToggleProjectsColumn_Click"
+                                        Width="24" Height="22" Padding="0" Margin="2,0" FontSize="13"/>
+                            </StackPanel>
+                            <TextBlock Text="PROJECTS" Style="{StaticResource SectionLabel}" Margin="0,0,0,0"
+                                       VerticalAlignment="Center"/>
+                        </DockPanel>
                         <Button x:Name="AddProjectButton" DockPanel.Dock="Bottom" Content="+  Add project" Click="FindProject_Click"
                                 HorizontalContentAlignment="Left" Margin="0,10,0,0" AutomationProperties.Name="Add project"/>
                         <Button x:Name="ApplicationOptionsButton" DockPanel.Dock="Bottom" Content="⚙  Application options"
@@ -131,12 +144,24 @@
                                 </DataTemplate>
                             </ListBox.ItemTemplate>
                         </ListBox>
-                    </DockPanel>
+                        </DockPanel>
+                        <Button x:Name="ExpandProjectsButton" Content="›" ToolTip="Show projects"
+                                AutomationProperties.Name="Expand project list" Click="ToggleProjectsColumn_Click"
+                                Width="30" Height="30" Padding="0" FontSize="16"
+                                HorizontalAlignment="Center" VerticalAlignment="Top" Visibility="Collapsed"/>
+                    </Grid>
                 </Border>
                 <Border Grid.Column="1" Background="#111E20" BorderBrush="#29413F" BorderThickness="0,0,1,0" Padding="18">
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
                         <StackPanel>
-                            <TextBlock Text="PROJECT TOOLS" Style="{StaticResource SectionLabel}"/>
+                            <DockPanel Margin="0,0,0,8">
+                                <Button x:Name="CollapseProjectToolsButton" DockPanel.Dock="Right" Content="‹"
+                                        ToolTip="Collapse project tools" AutomationProperties.Name="Collapse project tools"
+                                        Click="ToggleProjectTools_Click" Width="24" Height="22" Padding="0"
+                                        FontSize="13"/>
+                                <TextBlock Text="PROJECT TOOLS" Style="{StaticResource SectionLabel}" Margin="0"
+                                           VerticalAlignment="Center"/>
+                            </DockPanel>
                             <TextBlock x:Name="SelectedProjectName" Text="Select a project" FontSize="20" FontWeight="SemiBold"
                                        TextWrapping="Wrap" Margin="0,0,0,4"/>
                             <TextBlock x:Name="SelectedProjectPath" Foreground="#89A6A3" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,18"/>

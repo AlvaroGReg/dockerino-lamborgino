@@ -1,9 +1,9 @@
 # Desktop experience specification
 
 **Baseline:** latest requested dashboard/navigation revision, project/action
-ordering, quick-launch, and application startup option are implemented. Some
-visual/manual acceptance evidence is still outstanding. The project-status
-presentation and dashboard-column collapse behavior below are planned.
+ordering, quick-launch, application startup option, and dashboard-column
+collapse controls are implemented. Some visual/manual acceptance evidence is
+still outstanding. The project-status presentation below is planned.
 
 ## 1. Window roles and navigation
 
@@ -79,10 +79,11 @@ presentation and dashboard-column collapse behavior below are planned.
   Place the status indicator before the project name so the name can be
   ellipsized when the row cannot fit the name, indicator, and row actions on one
   line. Provide an accessible tooltip for the state.
-- **UI-018 — Collapsible dashboard columns (Planned).** Provide a collapse
-  control for both the project-list and project-tools columns. Collapsing
-  project tools hides that column. Collapsing the project list hides its contents
-  but leaves a visible control/icon that can restore the column.
+- **UI-018 — Collapsible dashboard columns (Implemented; acceptance to verify).**
+  Provide compact icon controls for both the project-list and project-tools
+  columns. Collapsing project tools hides that column and leaves a restore
+  control in the project-list header. Collapsing the project list hides its
+  contents but leaves a narrow rail with a visible restore control.
 
 ## 3. Application options and CLI activation
 

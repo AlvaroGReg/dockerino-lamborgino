@@ -8,6 +8,8 @@ namespace DockerinoLamborgino.App;
 public partial class MainWindow : Window
 {
     private const double ToolsColumnWidth = 310;
+    private const double ProjectsColumnWidth = 258;
+    private const double CollapsedProjectsColumnWidth = 42;
     private readonly SessionRegistry registry = new();
     private readonly ObservableCollection<SessionItem> sessions = [];
     private readonly ObservableCollection<ProjectConfiguration> projects = [];
@@ -20,6 +22,8 @@ public partial class MainWindow : Window
     private object? dragItem;
     private readonly LauncherWindow launcher;
     private bool exiting;
+    private bool projectsColumnCollapsed;
+    private bool projectToolsColumnCollapsed;
 
     public MainWindow()
     {
@@ -466,9 +470,33 @@ public partial class MainWindow : Window
     {
         var hasSessions = sessions.Count > 0;
         var hasProject = ProjectsList.SelectedItem is ProjectConfiguration;
-        ProjectToolsColumn.Width = hasProject ? new GridLength(ToolsColumnWidth) : new GridLength(0);
+        ProjectsColumn.Width = new GridLength(projectsColumnCollapsed
+            ? CollapsedProjectsColumnWidth
+            : ProjectsColumnWidth);
+        ProjectsColumnContent.Visibility = projectsColumnCollapsed ? Visibility.Collapsed : Visibility.Visible;
+        ExpandProjectsButton.Visibility = projectsColumnCollapsed ? Visibility.Visible : Visibility.Collapsed;
+        ProjectsColumnSurface.Padding = projectsColumnCollapsed ? new Thickness(5) : new Thickness(14);
+        RestoreProjectToolsButton.Visibility =
+            !projectsColumnCollapsed && hasProject && projectToolsColumnCollapsed
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+        ProjectToolsColumn.Width = hasProject && !projectToolsColumnCollapsed
+            ? new GridLength(ToolsColumnWidth)
+            : new GridLength(0);
         TerminalColumn.Width = hasSessions ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
         TerminalPanel.Visibility = hasSessions ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void ToggleProjectsColumn_Click(object sender, RoutedEventArgs e)
+    {
+        projectsColumnCollapsed = !projectsColumnCollapsed;
+        UpdateColumns();
+    }
+
+    private void ToggleProjectTools_Click(object sender, RoutedEventArgs e)
+    {
+        projectToolsColumnCollapsed = !projectToolsColumnCollapsed;
+        UpdateColumns();
     }
 
     private void ShowTerminalPanel() => UpdateColumns();
