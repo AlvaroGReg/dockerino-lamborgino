@@ -147,6 +147,15 @@ The [1.1.0 release ledger](../plan.md#release-acceptance-ledger) owns closure
 status and evidence. A local xUnit pass does not close the interactive or
 packaging gates. Consult the gaps above before treating any scenario as complete.
 
+## Launcher window style check
+
+The launcher native-style regression checks `UI-001` on Windows without
+opening a visible window. It does not replace interactive Alt+Tab acceptance:
+
+```powershell
+dotnet run --project tests/LauncherWindowStyleChecks/LauncherWindowStyleChecks.csproj -c Release
+```
+
 ## Standalone command-sequence checks
 
 These are executable protocol checks rather than xUnit tests, so

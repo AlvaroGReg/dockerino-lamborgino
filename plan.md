@@ -94,6 +94,18 @@ historical and is not superseded by the newer test count.
 
 ### Release acceptance ledger
 
+On 2026-12-16, against base `7199cd1` with uncommitted changes, the
+`LauncherWindowStyleChecks` regression verified the native extended style for
+`UI-001`; it failed before the change and passed afterward. Interactive Alt+Tab,
+dashboard selection, and launcher click acceptance remain open. On Windows
+10.0.26300 x64 with .NET SDK 11.0.101 and PowerShell 7.7.1,
+`scripts/verify-windows.ps1` passed Debug/Release builds, 90 Core, 15 Terminal,
+and 1 server tests, plus sequence and Git selection checks. Evidence is under
+`artifacts/verification/20261216-113629-696eafd5a2494308b9c3e300e9190131/`.
+Inno Setup 7.1.1 built an unsigned `1.2.0-beta` installer under
+`artifacts/release/1.2.0-beta-alt-tab-fix/`; installation and upgrade were not
+tested. This does not close the existing packaging or desktop acceptance gates.
+
 Each gate remains open until its evidence records the tested revision,
 environment/tool versions, exact command or scenario, outcome, and artifact
 location. Record any unresolved gap and explicit release disposition; a

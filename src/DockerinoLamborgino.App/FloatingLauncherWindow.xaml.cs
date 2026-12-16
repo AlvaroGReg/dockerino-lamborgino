@@ -51,10 +51,34 @@ public partial class LauncherWindow : Window
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "dockerino-lamborgino", "launcher-position.json");
         InitializeComponent();
-        SourceInitialized += (_, _) => RestorePosition();
+        SourceInitialized += (_, _) =>
+        {
+            ExcludeFromTaskSwitcher();
+            RestorePosition();
+        };
         Microsoft.Win32.SystemEvents.DisplaySettingsChanged += DisplaySettingsChanged;
         Closed += (_, _) => Microsoft.Win32.SystemEvents.DisplaySettingsChanged -= DisplaySettingsChanged;
     }
+
+    private void ExcludeFromTaskSwitcher()
+    {
+        const int extendedStyle = -20;
+        const int toolWindow = 0x00000080;
+        const int appWindow = 0x00040000;
+        var hwnd = new WindowInteropHelper(this).Handle;
+        var style = GetWindowLong(hwnd, extendedStyle);
+        Marshal.SetLastPInvokeError(0);
+        var previous = SetWindowLong(hwnd, extendedStyle, (style | toolWindow) & ~appWindow);
+        var error = Marshal.GetLastPInvokeError();
+        if (previous == 0 && error != 0)
+            throw new System.ComponentModel.Win32Exception(error);
+    }
+
+    [DllImport("user32.dll", EntryPoint = "GetWindowLongW")]
+    private static extern int GetWindowLong(IntPtr hwnd, int index);
+
+    [DllImport("user32.dll", EntryPoint = "SetWindowLongW", SetLastError = true)]
+    private static extern int SetWindowLong(IntPtr hwnd, int index, int value);
 
     private void DisplaySettingsChanged(object? sender, EventArgs e) =>
         Dispatcher.BeginInvoke(() => Place(position, save: false));

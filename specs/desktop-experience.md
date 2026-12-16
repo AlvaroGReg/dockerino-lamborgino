@@ -9,7 +9,8 @@ acceptance evidence is still outstanding.
 
 - **UI-001 — Floating launcher (Implemented).** Show a compact semicircular
   launcher attached to a screen edge and above other windows. It is a persistent
-  way to return to the dashboard and offers application exit.
+  way to return to the dashboard and offers application exit. The launcher
+  must not appear in Alt+Tab; the dashboard remains independently selectable.
 - **UI-002 — Launcher placement (Implemented; acceptance to verify).** The
   launcher can be dragged along and between monitor edges, remembers its
   location across app sessions, and avoids the taskbar by using the usable
@@ -131,9 +132,11 @@ acceptance evidence is still outstanding.
     disappears when collapsed and the project-list column retains a visible
     restore control.
 13. Drag the dashboard title bar to move the window; double-click it to
-    maximize, then double-click again to restore. Verify the maximize/restore
-    control's accessible name and symbol follow the window state, and verify
-    minimize and hide retain their distinct behavior.
+     maximize, then double-click again to restore. Verify the maximize/restore
+     control's accessible name and symbol follow the window state, and verify
+     minimize and hide retain their distinct behavior.
+14. Verify Alt+Tab excludes the floating launcher while the visible dashboard
+    remains selectable, and that clicking the launcher still opens the dashboard.
 
 ## 5. Verification references and gaps
 
