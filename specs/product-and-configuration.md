@@ -107,7 +107,7 @@ agent's resulting configuration must still be explicitly reviewed/saved.
   starting a new project, closing the configuration window, or minimizing it.
   Discarding before minimizing restores the loaded or saved form before the
   window is minimized. A failed or cancelled save keeps the form visible.
-- **CFG-027 — Actions as the primary configuration tab (Planned).** Place
+- **CFG-027 — Actions as the primary configuration tab (Implemented).** Place
   **Actions** before **Repositories** in the instructions and configuration
   window, and select **Actions** by default when that window opens.
 

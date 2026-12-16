@@ -138,8 +138,9 @@ install Git or PowerShell 7.
 
 Choose **Add project** and select one directory, or select a saved project and
 open **Project instructions & configuration…**. Enter the project name and directory, then use the
-**Repositories** and **Actions** tabs to add explicit repositories and launch
-actions. Each action contains one or more processes, each with ordered command
+**Actions** and **Repositories** tabs to add launch actions and explicit
+repositories. **Actions** is selected when the window opens. Each action
+contains one or more processes, each with ordered command
 steps. A project can also be saved without actions. Select **Review and save…**
 to inspect the values before confirming. Select a saved project to edit it.
 Unsaved changes are checked when switching projects, starting a new project,

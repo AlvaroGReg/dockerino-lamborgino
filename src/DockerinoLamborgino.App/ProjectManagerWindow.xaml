@@ -134,13 +134,6 @@
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0"><Button x:Name="ReviewAndSaveButton" Content="Review and save…" Click="Save_Click" Padding="10,5" Margin="0,0,6,0"/><Button Content="Close" Click="Close_Click" Padding="10,5"/></StackPanel>
             </StackPanel>
             <TabControl>
-                <TabItem Header="Repositories">
-                    <DockPanel Margin="8">
-                        <TextBlock DockPanel.Dock="Top" Text="Associate repositories explicitly, including directories outside the project." TextWrapping="Wrap" Margin="0,0,0,6"/>
-                        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,6,0,0"><Button Content="Add repository…" Click="AddRepository_Click" Padding="8,4"/><Button Content="Remove repository" Click="RemoveRepository_Click" Padding="8,4" Margin="6,0,0,0"/></StackPanel>
-                        <ListBox x:Name="RepositoriesList" AutomationProperties.Name="Associated repositories"/>
-                    </DockPanel>
-                </TabItem>
                 <TabItem Header="Actions">
                     <Grid Margin="8">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
@@ -169,6 +162,13 @@
                             </StackPanel>
                         </ScrollViewer>
                     </Grid>
+                </TabItem>
+                <TabItem Header="Repositories">
+                    <DockPanel Margin="8">
+                        <TextBlock DockPanel.Dock="Top" Text="Associate repositories explicitly, including directories outside the project." TextWrapping="Wrap" Margin="0,0,0,6"/>
+                        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,6,0,0"><Button Content="Add repository…" Click="AddRepository_Click" Padding="8,4"/><Button Content="Remove repository" Click="RemoveRepository_Click" Padding="8,4" Margin="6,0,0,0"/></StackPanel>
+                        <ListBox x:Name="RepositoriesList" AutomationProperties.Name="Associated repositories"/>
+                    </DockPanel>
                 </TabItem>
             </TabControl>
         </DockPanel>
