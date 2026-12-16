@@ -204,9 +204,12 @@
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
                     <DockPanel Grid.Row="0" Margin="0,0,0,10">
-                    <Button x:Name="NewTerminalTabButton" DockPanel.Dock="Right" Content="+" ToolTip="Open new terminal"
-                                AutomationProperties.Name="Open new terminal" Width="34" Height="32" Padding="0"
-                                FontSize="18" Click="NewSession_Click"/>
+                        <Button x:Name="NewTerminalTabButton" DockPanel.Dock="Right" Content="+" ToolTip="Open new terminal"
+                                 AutomationProperties.Name="Open new terminal" Width="34" Height="32" Padding="0"
+                                 FontSize="18" Click="NewSession_Click"/>
+                        <Button x:Name="CloseAllTerminalsButton" DockPanel.Dock="Right" Content="×" ToolTip="Close all terminal tabs"
+                                AutomationProperties.Name="Close all terminal tabs" Width="34" Height="32" Padding="0"
+                                Margin="0,0,6,0" FontSize="18" Click="CloseAllSessionTabs_Click"/>
                         <ListBox x:Name="SessionsList" AutomationProperties.Name="Terminal sessions"
                                  SelectionChanged="SessionsList_SelectionChanged"
                                  Background="Transparent" BorderThickness="0" Foreground="#D9E8E6"

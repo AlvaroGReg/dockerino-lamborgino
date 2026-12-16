@@ -168,6 +168,8 @@ public partial class MainWindow : Window
             items.Any(item => item.State == TerminalSessionState.Failed || item.LaunchError is not null);
         bool IsLoading(IEnumerable<SessionItem> items) =>
             items.Any(item => item.State == TerminalSessionState.Starting);
+        bool IsRunning(IEnumerable<SessionItem> items) =>
+            items.Any(item => item.State == TerminalSessionState.Running);
 
         foreach (var item in sessions)
         {
@@ -176,7 +178,8 @@ public partial class MainWindow : Window
                 continue;
             SetIndicator(indicator,
                 item.State == TerminalSessionState.Failed || item.LaunchError is not null,
-                item.State == TerminalSessionState.Starting);
+                item.State == TerminalSessionState.Starting,
+                isRunning: false);
         }
 
         foreach (var project in projects)
@@ -185,7 +188,7 @@ public partial class MainWindow : Window
             if (container is null || FindVisualChild(container, "ProjectStatusIndicator") is not { } indicator)
                 continue;
             var associated = sessions.Where(item => item.ProjectId == project.Id);
-            SetIndicator(indicator, HasError(associated), IsLoading(associated));
+            SetIndicator(indicator, HasError(associated), IsLoading(associated), IsRunning(associated));
         }
 
         launcher.SetTerminalStatus(HasError(sessions), IsLoading(sessions));
@@ -204,9 +207,10 @@ public partial class MainWindow : Window
         return null;
     }
 
-    private static void SetIndicator(System.Windows.Controls.TextBlock indicator, bool hasError, bool isLoading)
+    private static void SetIndicator(System.Windows.Controls.TextBlock indicator, bool hasError, bool isLoading,
+        bool isRunning)
     {
-        if (!hasError && !isLoading)
+        if (!hasError && !isLoading && !isRunning)
         {
             indicator.Visibility = Visibility.Collapsed;
             indicator.ToolTip = null;
@@ -214,8 +218,11 @@ public partial class MainWindow : Window
             return;
         }
 
-        var color = hasError ? "#FFFF7777" : "#FFFFD166";
-        var label = hasError ? "Error" : "Loading";
+        var (color, label) = hasError
+            ? ("#FFFF7777", "Error")
+            : isLoading
+                ? ("#FFFFD166", "Loading")
+                : ("#FF70D88A", "Running");
         indicator.Foreground = (System.Windows.Media.Brush)new System.Windows.Media.BrushConverter()
             .ConvertFromString(color)!;
         indicator.ToolTip = $"Terminal status: {label.ToLowerInvariant()}";
@@ -442,6 +449,29 @@ public partial class MainWindow : Window
     private async void CloseSessionTab_Click(object sender, RoutedEventArgs e)
     {
         if ((sender as System.Windows.Controls.Button)?.Tag is not SessionItem item) return;
+        await CloseSessionTabAsync(item);
+    }
+
+    private async void CloseAllSessionTabs_Click(object sender, RoutedEventArgs e)
+    {
+        var targets = sessions.ToArray();
+        if (targets.Length == 0) return;
+        if (targets.Any(item => item.View.State is null or TerminalSessionState.Starting or TerminalSessionState.Running) &&
+            MessageBox.Show(this, "Closing all terminal tabs will interrupt running terminal sessions. Continue?",
+                "Close all terminals", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
+            return;
+
+        CloseAllTerminalsButton.IsEnabled = false;
+        try
+        {
+            foreach (var item in targets)
+                if (sessions.Contains(item)) await CloseSessionTabAsync(item);
+        }
+        finally { CloseAllTerminalsButton.IsEnabled = true; }
+    }
+
+    private async Task CloseSessionTabAsync(SessionItem item)
+    {
         var wasSelected = SessionsList.SelectedItem == item;
         if (managedViews.ContainsKey(item.Id))
         {

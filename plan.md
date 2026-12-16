@@ -189,9 +189,11 @@ and actual sign-in startup of those newer builds have not been verified.
 The following requested behavior is documented for future implementation and
 does not expand the 1.1.0 consolidation scope:
 
-- Dashboard terminal controls and project status: `RUN-034` and `UI-017`.
 - Direct project selection, unsaved-change handling, and Actions-first
   configuration navigation: `CFG-026` and `CFG-027`.
+
+Dashboard terminal control `RUN-034` is implemented; its interactive acceptance
+checks remain open.
 
 ## Outstanding checks and historical evidence
 

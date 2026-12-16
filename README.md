@@ -234,7 +234,8 @@ dotnet @cli dashboard open
 Select a project in the dashboard and click one of its configured launch
 actions. Each configured process uses a separate PowerShell 7 terminal. Session
 tabs can be selected or closed; closing a tab stops that session, and `+` opens
-a new terminal.
+a new terminal. The adjacent close-all button closes all terminal tabs, asking
+for confirmation when running sessions would be interrupted.
 For configured launches, a nonzero command exit marks the associated terminal,
 project, and floating launcher as having an error; standalone terminals are not
 included in command-result monitoring. Clicking or pressing a key directly in
@@ -330,8 +331,9 @@ The project-registration, configuration, Git, and configurable-launch
 workflows are implemented. The UI uses a dark, muted-turquoise theme; the
 dashboard shows project tools after project selection and terminal tabs when
 sessions exist. Terminal tabs, project rows, and the floating launcher use amber
-for starting sessions and red for failures; project and launcher summaries clear
-when their relevant sessions no longer need attention.
+for starting sessions and red for failures; project rows also use green for
+running project terminals. Project and launcher summaries clear when their
+relevant sessions no longer need attention.
 
 Version **1.1.0 is planned as a consolidation release**, focused on reliability,
 measured performance, repeatable verification, and hardening the existing

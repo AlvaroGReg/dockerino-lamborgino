@@ -1,9 +1,9 @@
 # Desktop experience specification
 
 **Baseline:** latest requested dashboard/navigation revision, project/action
-ordering, quick-launch, application startup option, and dashboard-column
-collapse controls are implemented. Some visual/manual acceptance evidence is
-still outstanding. The project-status presentation below is planned.
+ordering, quick-launch, application startup option, dashboard-column collapse
+controls, and project-status presentation are implemented. Some visual/manual
+acceptance evidence is still outstanding.
 
 ## 1. Window roles and navigation
 
@@ -71,7 +71,7 @@ still outstanding. The project-status presentation below is planned.
   indicator when no session is loading, failed, or has an unacknowledged
   configured-command failure. Loading is amber and error is red; the launcher exposes
   the state through its tooltip and accessible name.
-- **UI-017 — Project running-session summary (Planned).** In addition to its
+- **UI-017 — Project running-session summary (Implemented).** In addition to its
   existing error/loading status, a project row shows a green indicator when at
   least one associated terminal is running and none has a higher-priority error
   or loading status. Error takes precedence over loading, which takes precedence

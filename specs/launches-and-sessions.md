@@ -90,7 +90,7 @@ and UI acceptance evidence remains environment-dependent; see
   not. Actual terminal failure remains visible, and other sessions' errors
   continue to contribute to project and launcher indicators. Interactive
   commands are not monitored for subsequent failures.
-- **RUN-034 — Close all terminal sessions (Planned).** Provide a control beside
+- **RUN-034 — Close all terminal sessions (Implemented; interactive acceptance open).** Provide a control beside
   the add-terminal control that closes all currently open terminal tabs and
   stops their managed sessions. If one or more sessions are still running and
   will be interrupted, ask for confirmation before stopping any of them.
