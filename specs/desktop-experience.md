@@ -85,7 +85,7 @@ acceptance evidence is still outstanding.
   columns. Collapsing project tools hides that column and leaves a restore
   control in the project-list header. Collapsing the project list hides its
   contents but leaves a narrow rail with a visible restore control.
-- **UI-019 — Project folders (Planned).** Allow projects to be grouped in
+- **UI-019 — Project folders (Implemented; acceptance to verify).** Allow projects to be grouped in
   expandable and collapsible folders in the project-list column. Folders have
   one level only: they cannot contain other folders. A folder can contain
   multiple projects; a project belongs to at most one folder or remains at the
@@ -157,7 +157,7 @@ acceptance evidence is still outstanding.
      minimize and hide retain their distinct behavior.
 14. Verify Alt+Tab excludes the floating launcher while the visible dashboard
     remains selectable, and that clicking the launcher still opens the dashboard.
-15. After `UI-019` is implemented, verify folder creation, renaming and deletion
+15. Verify folder creation, renaming and deletion
     without deleting projects; move projects into, between and out of folders;
     and reorder both folder contents and mixed top-level folders and projects.
     Verify folders cannot be nested and projects appear in at most one folder.

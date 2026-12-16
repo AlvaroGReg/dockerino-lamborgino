@@ -168,6 +168,15 @@ restore control visible.
 Drag the dashboard title bar to move the window; double-click it to maximize or
 restore. The title-bar buttons minimize, maximize/restore, or hide the dashboard.
 
+Use the **Create project folder** button in the projects header to create a
+visual group. Folder options allow renaming or deleting it; deleting a folder
+returns its projects to the top level. Drag a project onto the middle of a
+folder row to add it, or onto an expanded folder's project rows to choose its
+position. Drop on the left edge of an indented project row to move to the top
+level. Drag folder and project handles to reorder the mixed top-level list.
+Folder names, membership, order and expansion are local presentation settings:
+they do not create directories or move project files.
+
 Select **Application options** at the bottom of the project list, alongside
 **New terminal** and **Add project**, to open application-level settings from
 any dashboard view. The **Start Dockerino Lamborgino with Windows** option

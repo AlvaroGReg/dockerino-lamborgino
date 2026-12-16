@@ -2,6 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:app="clr-namespace:DockerinoLamborgino.App"
+        xmlns:core="clr-namespace:DockerinoLamborgino.Core;assembly=DockerinoLamborgino.Core"
         Title="dockerino-lamborgino" Width="1170" Height="720" MinWidth="250" MinHeight="460"
         WindowStyle="None" ResizeMode="CanResize" Background="#101A1D" Foreground="#D9E8E6"
         Icon="/DockerinoLamborgino.App;component/Assets/dockerino-lamborgino-icon.png"
@@ -68,6 +69,8 @@
                         <DockPanel x:Name="ProjectsColumnContent">
                         <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                <Button Content="＋" ToolTip="Create folder" AutomationProperties.Name="Create project folder"
+                                        Click="CreateFolder_Click" Width="24" Height="22" Padding="0" Margin="2,0"/>
                                 <Button x:Name="CollapseProjectsButton" Content="‹" ToolTip="Collapse projects"
                                         AutomationProperties.Name="Collapse project list" Click="ToggleProjectsColumn_Click"
                                         Width="24" Height="22" Padding="0" Margin="2,0" FontSize="13"/>
@@ -109,9 +112,9 @@
                                     </Setter>
                                 </Style>
                             </ListBox.ItemContainerStyle>
-                            <ListBox.ItemTemplate>
-                                <DataTemplate>
-                                    <DockPanel LastChildFill="True">
+                            <ListBox.Resources>
+                                <DataTemplate DataType="{x:Type core:ProjectConfiguration}">
+                                    <DockPanel LastChildFill="True" Loaded="ProjectRow_Loaded">
                                         <ItemsControl DockPanel.Dock="Right" ItemsSource="{Binding QuickLaunchActions}">
                                             <ItemsControl.ItemsPanel>
                                                 <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
@@ -129,7 +132,7 @@
                                             </ItemsControl.ItemTemplate>
                                         </ItemsControl>
                                         <TextBlock DockPanel.Dock="Left" Text="⋮⋮" Foreground="#89A6A3" FontSize="16" Margin="0,0,8,0"
-                                                   Cursor="SizeAll" ToolTip="Drag to reorder project" Tag="{Binding}"
+                                                   Cursor="SizeAll" ToolTip="Drag to reorder or move. Drop on a folder to add; drop on the left edge of an indented row to move to the top level." Tag="{Binding}"
                                                    AutomationProperties.Name="Drag project to reorder"
                                                    PreviewMouseLeftButtonDown="OrderHandle_MouseDown" PreviewMouseLeftButtonUp="OrderHandle_MouseUp" PreviewMouseMove="OrderHandle_MouseMove"/>
                                         <TextBlock x:Name="ProjectStatusIndicator" Text="●" FontSize="11"
@@ -139,7 +142,27 @@
                                                    VerticalAlignment="Center"/>
                                     </DockPanel>
                                 </DataTemplate>
-                            </ListBox.ItemTemplate>
+                                <DataTemplate DataType="{x:Type app:ProjectFolderRow}">
+                                    <DockPanel LastChildFill="True">
+                                        <Button DockPanel.Dock="Right" Content="⋯" Width="24" Height="22" Padding="0"
+                                                ToolTip="Folder options" AutomationProperties.Name="Folder options"
+                                                Click="FolderOptions_Click"/>
+                                        <TextBlock DockPanel.Dock="Left" Text="⋮⋮" Foreground="#89A6A3" FontSize="16" Margin="0,0,8,0"
+                                                   Cursor="SizeAll" ToolTip="Drag to reorder folder" Tag="{Binding}"
+                                                   AutomationProperties.Name="Drag folder to reorder"
+                                                   PreviewMouseLeftButtonDown="OrderHandle_MouseDown" PreviewMouseLeftButtonUp="OrderHandle_MouseUp" PreviewMouseMove="OrderHandle_MouseMove"/>
+                                        <Button DockPanel.Dock="Left" Content="{Binding Chevron}" Width="22" Height="22" Padding="0"
+                                                Background="Transparent" BorderThickness="0" Click="ToggleFolder_Click"
+                                                ToolTip="Expand or collapse folder. Drop a project on the middle of this row to add it."
+                                                AutomationProperties.Name="Expand or collapse folder"/>
+                                        <TextBlock x:Name="FolderStatusIndicator" Text="●" FontSize="11"
+                                                   VerticalAlignment="Center" Margin="0,0,7,0"
+                                                   Visibility="Collapsed" Loaded="StatusIndicator_Loaded"/>
+                                        <TextBlock Text="{Binding Name}" ToolTip="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                                                   VerticalAlignment="Center"/>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ListBox.Resources>
                         </ListBox>
                         </DockPanel>
                         <Button x:Name="ExpandProjectsButton" Content="›" ToolTip="Show projects"

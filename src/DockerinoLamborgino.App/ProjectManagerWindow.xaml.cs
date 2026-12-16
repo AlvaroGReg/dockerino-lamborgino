@@ -155,8 +155,8 @@ public partial class ProjectManagerWindow : Window
     private bool ConfirmLeaving()
     {
         if (baseline == CurrentDraft()) return true;
-        var choice = MessageBox.Show(this, "Save changes to the current project before leaving?\n\nYes: save. No: discard changes. Cancel: keep editing.",
-            "Unsaved changes", MessageBoxButton.YesNoCancel, MessageBoxImage.Warning);
+        var choice = WarningDialog.Show(this, "Save changes to the current project before leaving?\n\nYes: save. No: discard changes. Cancel: keep editing.",
+            "Unsaved changes", allowCancel: true);
         if (choice == MessageBoxResult.Cancel) return false;
         if (choice == MessageBoxResult.Yes) return SaveDraft();
         return true;

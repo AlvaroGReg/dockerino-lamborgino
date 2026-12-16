@@ -207,8 +207,9 @@ does not expand the 1.1.0 consolidation scope:
 - Collapsible single-level project folders with persisted organization and
   aggregated terminal-status indicators: `UI-019`. The agreed management,
   ordering, persistence and status behavior is specified in
-  [Desktop experience](specs/desktop-experience.md). Implementation and
-  verification remain open.
+  [Desktop experience](specs/desktop-experience.md). Implemented; Core tests
+  and a desktop smoke cover persistence, management and dropping into a closed
+  folder. Full drag-and-drop and status-indicator acceptance remains open.
 
 Dashboard terminal control `RUN-034` is implemented; its interactive acceptance
 checks remain open.

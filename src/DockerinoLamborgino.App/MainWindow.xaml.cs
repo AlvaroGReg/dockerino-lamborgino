@@ -13,9 +13,12 @@ public partial class MainWindow : Window
     private readonly SessionRegistry registry = new();
     private readonly ObservableCollection<SessionItem> sessions = [];
     private readonly ObservableCollection<ProjectConfiguration> projects = [];
+    private readonly ObservableCollection<object> projectRows = [];
     private readonly IProjectConfigurationAdapter projectConfigurations;
     private readonly ProjectConfigurationService configurationService;
     private readonly DisplayOrderStore displayOrder;
+    private readonly ProjectLayoutStore projectLayoutStore;
+    private ProjectLayout? projectLayout;
     private readonly ApplicationOptionsStore applicationOptions = new();
     private readonly ObservableCollection<LaunchAction> displayedActions = [];
     private Point dragStart;
@@ -40,6 +43,7 @@ public partial class MainWindow : Window
         projectConfigurations = new CoreProjectConfigurationAdapter(storage);
         configurationService = new ProjectConfigurationService(storage);
         displayOrder = new DisplayOrderStore(configurationService.StorageDirectory);
+        projectLayoutStore = new ProjectLayoutStore(configurationService.StorageDirectory);
         InitializeComponent();
         StateChanged += (_, _) => UpdateMaximizeButton();
         UpdateMaximizeButton();
@@ -48,7 +52,7 @@ public partial class MainWindow : Window
         commandServer = new LocalCommandServer(DispatchCommandAsync);
         commandServer.Start();
         SessionsList.ItemsSource = sessions;
-        ProjectsList.ItemsSource = projects;
+        ProjectsList.ItemsSource = projectRows;
         RefreshProjects();
         launcher = new LauncherWindow();
         launcher.OpenRequested += ShowDashboard;
@@ -66,8 +70,8 @@ public partial class MainWindow : Window
             if ((registry.List().Any(s => s.State is SessionState.Starting or SessionState.Running or SessionState.Stopping) ||
                 managedViews.Values.Any(v => v.State is TerminalSessionState.Starting or TerminalSessionState.Running) ||
                 launchOrchestrator.List().Any(l => l.State == ManagedLaunchState.Running)) &&
-                MessageBox.Show(this, "Exiting will terminate running terminal sessions. Continue?",
-                    "Exit dockerino-lamborgino", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
+                WarningDialog.Show(this, "Exiting will terminate running terminal sessions. Continue?",
+                    "Exit dockerino-lamborgino") != MessageBoxResult.Yes)
             {
                 e.Cancel = true;
                 exiting = false;
@@ -103,23 +107,78 @@ public partial class MainWindow : Window
     private void RefreshProjects(Guid? preferredId = null)
     {
         var selectedId = preferredId ?? (ProjectsList.SelectedItem as ProjectConfiguration)?.Id;
+        string? layoutError = null;
         var loaded = configurationService.List().Where(r => r.Project is not null && r.Issues.All(i => i.IsResourceAvailability))
             .Select(r => r.Project!).ToArray();
         projects.Clear();
-        IReadOnlyList<ProjectConfiguration> ordered = loaded;
-        try { ordered = DisplayOrderStore.Apply(loaded, displayOrder.Read(), p => p.Id); }
+        foreach (var project in loaded) projects.Add(project);
+        try { projectLayout = projectLayoutStore.Read(loaded.Select(p => p.Id)); }
         catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException or System.Text.Json.JsonException)
-        { StatusText.Text = $"Could not load project order: {ex.Message}"; }
-        foreach (var project in ordered) projects.Add(project);
-        ProjectsList.SelectedItem = projects.FirstOrDefault(p => p.Id == selectedId);
+        {
+            projectLayout = null;
+            layoutError = $"Could not load project layout: {ex.Message}";
+        }
+        if (preferredId is Guid requested && projectLayout?.Entries.OfType<ProjectLayoutFolder>()
+                .FirstOrDefault(f => !f.IsExpanded && f.Projects.Contains(requested)) is { } containingFolder)
+            ChangeLayout(layout => layout.SetExpanded(containingFolder.Id, true));
+        RebuildProjectRows(selectedId);
         UpdateProjectDetails();
+        if (layoutError is not null) StatusText.Text = layoutError;
     }
 
     private void ProjectsList_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
     {
+        if (ProjectsList.SelectedItem is ProjectFolderRow)
+        {
+            ProjectsList.SelectedItem = e.RemovedItems.OfType<ProjectConfiguration>().FirstOrDefault();
+            return;
+        }
         if (ProjectsList.SelectedItem is ProjectConfiguration)
             projectToolsColumnCollapsed = false;
         UpdateProjectDetails();
+    }
+
+    private void ProjectRow_Loaded(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: ProjectConfiguration project } row)
+            row.Margin = projectRows.OfType<ProjectFolderRow>().Any(f => f.ProjectIds.Contains(project.Id))
+                ? new Thickness(20, 0, 0, 0) : new Thickness(0);
+    }
+
+    private void FolderOptions_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not System.Windows.Controls.Button { DataContext: ProjectFolderRow folder } button) return;
+        var menu = new System.Windows.Controls.ContextMenu { PlacementTarget = button };
+        var rename = new System.Windows.Controls.MenuItem { Header = "Rename folder" };
+        rename.Click += (_, _) =>
+        {
+            var name = FolderNameDialog.Show(this, "Rename folder", folder.Name);
+            if (name is not null) RenameFolder(folder.Id, name);
+        };
+        var delete = new System.Windows.Controls.MenuItem { Header = "Delete folder" };
+        delete.Click += (_, _) =>
+        {
+            if (WarningDialog.Show(this, "Delete this folder? Its projects will remain in the project list.",
+                    "Delete folder") == MessageBoxResult.Yes)
+                DeleteFolder(folder.Id);
+        };
+        menu.Items.Add(rename);
+        menu.Items.Add(delete);
+        menu.IsOpen = true;
+        e.Handled = true;
+    }
+
+    private void CreateFolder_Click(object sender, RoutedEventArgs e)
+    {
+        var name = FolderNameDialog.Show(this, "Create folder");
+        if (name is not null) CreateFolder(name);
+    }
+
+    private void ToggleFolder_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: ProjectFolderRow folder })
+            SetFolderExpanded(folder.Id, !folder.Expanded);
+        e.Handled = true;
     }
 
     private void ProjectsList_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
@@ -196,6 +255,15 @@ public partial class MainWindow : Window
             if (container is null || FindVisualChild(container, "ProjectStatusIndicator") is not { } indicator)
                 continue;
             var associated = sessions.Where(item => item.ProjectId == project.Id);
+            SetIndicator(indicator, HasError(associated), IsLoading(associated), IsRunning(associated));
+        }
+
+        foreach (var folder in projectRows.OfType<ProjectFolderRow>())
+        {
+            var container = ProjectsList.ItemContainerGenerator.ContainerFromItem(folder) as System.Windows.Controls.ListBoxItem;
+            if (container is null || FindVisualChild(container, "FolderStatusIndicator") is not { } indicator)
+                continue;
+            var associated = sessions.Where(item => item.ProjectId is Guid id && folder.ProjectIds.Contains(id));
             SetIndicator(indicator, HasError(associated), IsLoading(associated), IsRunning(associated));
         }
 
@@ -283,7 +351,8 @@ public partial class MainWindow : Window
 
     private void Order_DragOver(object sender, DragEventArgs e)
     {
-        bool valid = sender == ProjectsList && e.Data.GetDataPresent(typeof(ProjectConfiguration)) ||
+        bool valid = sender == ProjectsList && (e.Data.GetDataPresent(typeof(ProjectConfiguration)) ||
+            e.Data.GetDataPresent(typeof(ProjectFolderRow))) ||
             sender == LaunchActionsList && e.Data.GetDataPresent(typeof(LaunchAction));
         e.Effects = valid ? DragDropEffects.Move : DragDropEffects.None;
         e.Handled = true;
@@ -300,16 +369,36 @@ public partial class MainWindow : Window
 
     private void Projects_Drop(object sender, DragEventArgs e)
     {
-        if (e.Data.GetData(typeof(ProjectConfiguration)) is not ProjectConfiguration item) return;
-        var reordered = projects.ToList();
-        if (!DisplayOrderStore.Move(reordered, item, DropIndex(ProjectsList, e))) return;
-        try
+        var project = e.Data.GetData(typeof(ProjectConfiguration)) as ProjectConfiguration;
+        var folder = e.Data.GetData(typeof(ProjectFolderRow)) as ProjectFolderRow;
+        if (project is null && folder is null) return;
+        var container = e.OriginalSource is DependencyObject source
+            ? System.Windows.Controls.ItemsControl.ContainerFromElement(ProjectsList, source) as System.Windows.Controls.ListBoxItem
+            : null;
+        var target = container?.DataContext;
+        var point = container is null ? default : e.GetPosition(container);
+        bool after = container is not null && point.Y >= container.ActualHeight / 2;
+        if (project is not null && target is ProjectFolderRow destination &&
+            point.Y >= container!.ActualHeight * .25 && point.Y < container.ActualHeight * .75)
         {
-            displayOrder.Save(reordered.Select(p => p.Id).ToArray());
-            projects.Move(projects.IndexOf(item), reordered.IndexOf(item));
+            MoveProjectToFolder(project.Id, destination.Id, null, false);
         }
-        catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException or System.Text.Json.JsonException)
-        { StatusText.Text = $"Could not save project order: {ex.Message}"; }
+        else if (target is ProjectConfiguration targetProject &&
+                 projectRows.OfType<ProjectFolderRow>().FirstOrDefault(f => f.ProjectIds.Contains(targetProject.Id)) is { } parent &&
+                 project is not null && point.X >= 20)
+            MoveProjectToFolder(project.Id, parent.Id, targetProject.Id, after);
+        else
+        {
+            Guid? anchorId = target switch
+            {
+                ProjectFolderRow f => f.Id,
+                ProjectConfiguration p => projectRows.OfType<ProjectFolderRow>()
+                    .FirstOrDefault(f => f.ProjectIds.Contains(p.Id))?.Id ?? p.Id,
+                _ => null
+            };
+            if (project is not null) MoveProjectToRoot(project.Id, anchorId, after);
+            else if (folder is not null) MoveFolderToRoot(folder.Id, anchorId, after);
+        }
         e.Handled = true;
     }
 
@@ -465,8 +554,8 @@ public partial class MainWindow : Window
         var targets = sessions.ToArray();
         if (targets.Length == 0) return;
         if (targets.Any(item => item.View.State is null or TerminalSessionState.Starting or TerminalSessionState.Running) &&
-            MessageBox.Show(this, "Closing all terminal tabs will interrupt running terminal sessions. Continue?",
-                "Close all terminals", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
+            WarningDialog.Show(this, "Closing all terminal tabs will interrupt running terminal sessions. Continue?",
+                "Close all terminals") != MessageBoxResult.Yes)
             return;
 
         CloseAllTerminalsButton.IsEnabled = false;
