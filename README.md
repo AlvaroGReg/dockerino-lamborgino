@@ -62,13 +62,34 @@ Runtime to be installed on the target computer. Both variants still require:
 
 ## Build and run
 
-Run these commands from the repository root:
+On Windows, install the .NET 10 SDK to build and run from source. PowerShell 7
+(`pwsh.exe`) is required for terminal sessions, and Git is required for repository
+features. From the repository root, build and start the desktop application:
 
 ```powershell
 dotnet build DockerinoLamborgino.sln -c Debug
-dotnet build DockerinoLamborgino.sln -c Release
-dotnet test DockerinoLamborgino.sln
 dotnet run --project .\src\DockerinoLamborgino.App\DockerinoLamborgino.App.csproj
+```
+
+The app starts with its floating launcher; open the dashboard from that
+launcher. To run the CLI from source instead:
+
+```powershell
+dotnet run --project .\src\DockerinoLamborgino.Cli\DockerinoLamborgino.Cli.csproj -- --help
+```
+
+Run the solution's automated tests with:
+
+```powershell
+dotnet test DockerinoLamborgino.sln
+```
+
+For the full repeatable Windows verification (Debug and Release builds, solution
+tests, and standalone checks), run the repository's verification script from the
+root in PowerShell 7:
+
+```powershell
+pwsh -NoProfile -File scripts/verify-windows.ps1
 ```
 
 ## Publish a single-file executable
@@ -116,11 +137,11 @@ external requirements for their respective features in both variants.
 
 The intended distribution is a Windows x64 installer containing both the app
 and CLI with .NET included. PowerShell 7 and Git will remain external
-dependencies. An initial Inno Setup installer can be built locally; it has not
-yet completed installation and upgrade verification, and no WinGet package has
-been published. Windows ARM64 packaging is deferred. See
-[quality and delivery](specs/quality-and-delivery.md) and the
-[development plan](plan.md) for requirements and remaining work.
+dependencies. An Inno Setup installer can be built locally. The current
+1.2.0-specific packaging evidence and remaining checks are tracked in the
+[development plan](plan.md); no WinGet package has been published. Windows
+ARM64 packaging is deferred. See
+[quality and delivery](specs/quality-and-delivery.md) for requirements.
 
 To build the installer from source with the .NET 10 SDK and Inno Setup 7:
 
@@ -347,19 +368,10 @@ for starting sessions and red for failures; project rows also use green for
 running project terminals. Project and launcher summaries clear when their
 relevant sessions no longer need attention.
 
-Version **1.1.0 is planned as a consolidation release**, focused on reliability,
-measured performance, repeatable verification, and hardening the existing
-delivery path, with a targeted addition for the default working directory of
-standalone terminals and its application option; it is not a rewrite. See the
-[milestone scope and acceptance gates](plan.md#version-110-consolidation).
-WinGet remains future distribution work outside this milestone.
-
-The milestone's resource isolation, Git selection and incremental-read
-corrections have been implemented. A desktop smoke test now covers output and
-followers after closing both types of terminal tab. Deterministic checks and an
-in-process output benchmark have been added, but broader desktop, lifecycle,
-prerequisite and installer verification remain open; see the
-[release acceptance ledger](plan.md#release-acceptance-ledger).
+The project is in the **version 1.2.0 verification and correction phase**.
+Verification for previous versions is complete; the current branch still has
+release-specific checks to finish. See the [current phase and evidence](plan.md#current-phase-version-120-verification-and-corrections)
+for the status of the 1.2.0 work. WinGet remains future distribution work.
 
 The terminal integration uses EasyWindowsTerminalControl 1.0.38 (declared MIT)
 and depends directly on CI.Microsoft.Terminal.Wpf and

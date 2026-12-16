@@ -87,16 +87,17 @@ agent's resulting configuration must still be explicitly reviewed/saved.
   unrelated valid projects from being used.
 - **CFG-024 — Display order separation (Implemented).** Dashboard ordering is
   persisted separately from project configuration and its revision.
-- **CFG-025 — Operation-scoped availability (Implemented; integrated verification open).** Keep
+- **CFG-025 — Operation-scoped availability (Implemented; deterministic regression covered).** Keep
   structurally valid saved projects visible with resource diagnostics when an
   associated repository or a process working directory becomes unavailable.
   Validate availability for the selected operation; an unavailable resource
   used only by another action or by Git must not block a valid selected launch.
   This does not remove configuration/save validation in `CFG-021` or permit
   launching with missing required resources. Loading preserves availability
-  diagnostics and the selected launch rechecks its own process directories; see V110-01 in the
-  [consolidation plan](../plan.md#version-110-consolidation).
-- **CFG-026 — Direct project selection for editing (Implemented; interactive verification open).** In the
+  diagnostics and the selected launch rechecks its own process directories. The
+  regression is covered by
+  `ProjectConfigurationServiceTests.UnavailableResourcesAreDiagnosedButOnlySelectedActionBlocksLaunch`.
+- **CFG-026 — Direct project selection for editing (Implemented; current-release regression check pending).** In the
   instructions and configuration window, selecting a saved project selects it
   for editing; do not require a separate **Edit selected** button. When changing
   from a project with unsaved changes, offer **Save**, **Discard changes**, and

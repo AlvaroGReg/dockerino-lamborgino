@@ -65,7 +65,8 @@
   acceptance. Declare `Microsoft.PowerShell` and `Git.Git` as package
   dependencies; verify detection and installation behavior. Do not rely on
   automatic updates being enabled on the user's computer.
-  This remains future delivery work, outside the 1.1.0 consolidation milestone.
+  This remains future delivery work and is outside the current 1.2.0
+  verification/correction phase unless its release scope is explicitly changed.
 - **REL-027 — Upgrade safety (Partially implemented; acceptance open).** An
   upgrade replaces the installed
   application and CLI without deleting user project configuration or dashboard
@@ -95,14 +96,15 @@
   sequence checks, and coverage collection. Preserve results with revision,
   environment, and tool versions. Treat interactive desktop and clean-machine
   packaging checks as separate explicit release gates, not implied CI passes.
-- **REL-035 — Incremental output performance (Open; 1.1.0 correction).** Serve
+- **REL-035 — Incremental output performance (Implemented; performance acceptance open).** Serve
   requested session-output suffixes without repeatedly materializing the
   consumed history or requiring dispatcher-bound history reads. Preserve
   retained output and offset semantics. Before accepting the optimization,
   define representative workloads and budgets and record comparable
   before/after allocation and latency measurements, including large histories,
-  no-new-output polling, and concurrent followers. See V110-04 in the
-  [consolidation plan](../plan.md#version-110-consolidation).
+  no-new-output polling, and concurrent followers. An in-process benchmark and
+  provisional budgets exist; end-to-end performance acceptance remains open.
+  See the [development plan](../plan.md#current-phase-version-120-verification-and-corrections).
 
 ## 5. Out of scope
 
@@ -140,7 +142,6 @@
    uninstallation on a representative clean Windows x64 system. Exercise
    upgrade while the app is running and unattended installation and upgrade.
 
-For 1.1.0, the existing installer must pass those installation and upgrade
-checks even though publishing a WinGet package is deferred. The
-[milestone acceptance ledger](../plan.md#release-acceptance-ledger) tracks the
-open gates, including output performance and repeatable verification.
+The [current release phase](../plan.md#current-phase-version-120-verification-and-corrections)
+tracks applicable packaging and verification checks. WinGet distribution
+remains planned separately.

@@ -15,12 +15,74 @@ Implementation status is not the same as verification or user acceptance.
 Update this file only when supported by code, test results, or recorded user
 feedback.
 
-## Version 1.1.0: consolidation
+## Current phase: version 1.2.0 verification and corrections
+
+The project is in the verification and correction phase for version 1.2.0.
+The user has confirmed that testing for previous versions is complete; those
+results are historical and are not active release gates for this phase. Do not
+carry forward old open items as current without checking whether they apply to
+1.2.0.
+
+The current branch is `v1.2.0/beta` at `b8011a652d1deb92213deb16271d4bd548da9b34`.
+Recent 1.2.0 work includes excluding the floating launcher from Alt+Tab,
+project-configuration edit protection/navigation, and single-level project
+folders (`UI-019`). Core layout tests and interactive UI smoke scripts exist;
+those UI flows are not covered by the automated run recorded below.
+
+### Current automated verification
+
+On 2026-12-16, `pwsh -NoProfile -File scripts/verify-windows.ps1` passed against
+the current branch commit, with the documentation working tree dirty only for
+`README.md` at the time of the run. Environment: Windows 10.0.26300 x64,
+PowerShell 7.7.1, .NET SDK 11.0.101, Git 2.56.1. Results:
+
+- Debug and Release solution builds completed with zero warnings and errors.
+- 94 Core, 15 Terminal, and 1 local command server xUnit tests passed; none
+  failed or were skipped.
+- The standalone app sequence and Git panel selection checks passed.
+- `dotnet run --project tests/LauncherWindowStyleChecks/LauncherWindowStyleChecks.csproj -c Release`
+  passed against the current commit. This checks the native window style
+  without opening a visible window; it does not verify interactive Alt+Tab or
+  launcher activation.
+- Evidence: `artifacts/verification/20261216-142019-e71fbd863621412a85a1956842d69fe7/`.
+
+This run does not include interactive desktop acceptance, installer
+installation/upgrade/uninstall, clean-machine dependency checks, or an end-to-end
+performance acceptance. The automated test pass alone does not establish
+1.2.0 release readiness.
+
+### Current verification and correction checklist
+
+- Verify interactively that Alt+Tab excludes the launcher while the dashboard
+  remains selectable and launcher activation still opens it. The native-style
+  regression command passed on the current revision as recorded above.
+- Run and record `tests/UiSmoke/ProjectFoldersUiSmoke.ps1` on an interactive
+  desktop. It covers create/rename, moving a project into a closed folder,
+  collapse-state persistence, deletion, and project retention. Separately verify
+  ordering, multi-folder movement, drag/drop edge cases, and folder status
+  indicators; the script does not cover those scenarios.
+- Re-run `tests/UiSmoke/ProjectConfigurationPersistenceUiSmoke.ps1` for the
+  current edit-protection and configuration-navigation changes.
+- Re-run relevant UI and regression checks after any 1.2.0 correction; record
+  the tested commit, environment, exact command/scenario, result, and evidence.
+- Resolve the release-version metadata discrepancy before producing final
+  artifacts: `Directory.Build.props` currently declares `1.1.0`, while the
+  branch and prior installer build evidence target `1.2.0-beta`. Confirm the
+  intended assembly/CLI version and update it or document why it intentionally
+  differs.
+- Keep installation, upgrade, uninstall, dependency/PATH, and clean-machine
+  checks separate from build/automated test results. Consult
+  [quality and delivery](specs/quality-and-delivery.md) for the applicable
+  acceptance scenarios.
+
+Historical verification for earlier versions is retained below for traceability.
+
+<a id="version-110-consolidation"></a>
+## Historical phase: version 1.1.0 consolidation
 
 **Scope agreed on 2026-11-24:** reliability, measured performance, repeatable
-verification, and delivery hardening of the existing application. This is a
-planned milestone, not a claim that the findings below have been fixed or that
-release acceptance is complete.
+verification, and delivery hardening of the existing application. This records
+the historical milestone scope; it is not the active 1.2.0 plan.
 
 **Scope update:** include the requested standalone-terminal working-directory
 default and application option (`RUN-035`) as a targeted 1.1.0 addition. New
@@ -35,11 +97,11 @@ database migration, user features beyond `RUN-035`, and a new distribution
 channel are not milestone goals. WinGet remains planned under `REL-026`, but is
 deferred from 1.1.0; this does not waive installer safety or dependency checks.
 
-### Review findings at `26a05dd`
+### Historical review findings at `26a05dd`
 
 These findings came from code inspection at the stated baseline. Subsequent
-implementation and verification are tracked in the release ledger below; the
-Git selection race was not reproduced interactively at the baseline.
+implementation and verification are recorded in the historical evidence below;
+the Git selection race was not reproduced interactively at the baseline.
 
 | ID / priority | Finding and implementation evidence | Required regression / acceptance |
 |---|---|---|
@@ -48,7 +110,7 @@ Git selection race was not reproduced interactively at the baseline.
 | V110-03 / P2 | Closing a tab removes presentation entries in `MainWindow.CloseSessionTab_Click`, while `session.output` still locates output through those entries in `MainWindow.Launches.cs`. Independent sessions can throw; configured sessions can return empty output or reject a previously valid offset. | For both session types, retain CLI inspection/output after tab close and let an existing follower finish consistently. Separate retained history from visible tabs. See `RUN-014`, `RUN-015`, `RUN-022`. |
 | V110-04 / P2 | `TerminalSessionView.Output` copies the whole accumulated buffer; `session.output` calls it on the dispatcher before applying the offset. `LocalCommands` polls every 250 ms for `follow`. | Read only the requested suffix without dispatcher-bound history access. Benchmark large histories, no-new-output polling, and multiple followers. Preserve existing output/offset semantics; no silent truncation. See `REL-035`. |
 
-### Implementation sequence
+### Historical implementation sequence
 
 | Order | Workstream | Exit criteria |
 |---|---|---|
@@ -64,7 +126,8 @@ coverage while extending CLI, terminal, and application integration coverage.
 Choose and record performance workloads and budgets before accepting the
 optimization, rather than claiming improvement from code changes alone.
 
-### Review verification baseline
+<a id="historical-review-verification-baseline"></a>
+### Historical review verification baseline
 
 On 2026-11-24 at `26a05dd`, in the local Windows development environment:
 
@@ -92,7 +155,12 @@ No new interactive UI, installation, upgrade, clean-machine, or performance
 acceptance was performed during this review. Earlier evidence below remains
 historical and is not superseded by the newer test count.
 
-### Release acceptance ledger
+### Historical release evidence
+
+The following records are snapshots from earlier revisions/releases. Their
+open-gate labels describe the state at the recorded date and are not current
+1.2.0 status. The user has since confirmed that testing of previous versions is
+complete.
 
 On 2026-12-16, against base `7199cd1` with uncommitted changes, the
 `LauncherWindowStyleChecks` regression verified the native extended style for
@@ -172,7 +240,7 @@ both single-file publish variants subsequently succeeded with `IL3000`
 treated as an error, and command construction has isolated tests. Execution
 and actual sign-in startup of those newer builds have not been verified.
 
-| Gate | Current evidence / gap | Status |
+| Gate | Evidence at historical snapshot | Status at snapshot |
 |---|---|---|
 | Functional regressions (`CFG-025`, `GIT-002`, `GIT-034`, `RUN-014`, `RUN-022`) | Operation-scoped resource validation and selection-consistent Git refresh have deterministic checks. The closed-tab desktop smoke passed for both session types and followers; broader integrated launch acceptance remains open. | Open |
 | Output performance (`REL-035`) | [Output benchmark](tests/SessionOutputBenchmark/RESULTS.md) records provisional budgets and comparable measurements. [Idle terminal benchmark](tests/DrainingTerminalIdleBenchmark/README.md) measures 60 ConPTY sessions, but does not isolate reader cost, child CPU, UI or end-to-end performance. | Open |
@@ -184,7 +252,7 @@ and actual sign-in startup of those newer builds have not been verified.
 | Dependency notices (`REL-003`) | The user reported the dependency/license review and notice bundle review completed in depth. See [third-party notices](THIRD-PARTY-NOTICES.md). | Completed, user-reported |
 | Documentation and acceptance (`REL-031`, `REL-032`) | The user reported the documentation and status reconciliation completed. Explicit acceptance of the overall release remains dependent on the other open gates. | Reconciliation completed, user-reported |
 
-## Baseline status before consolidation
+### Historical baseline status before consolidation
 
 | Area | Implementation | Verification / acceptance | Specification |
 |---|---|---|---|
@@ -196,103 +264,14 @@ and actual sign-in startup of those newer builds have not been verified.
 | Dashboard/navigation revisions | Latest requested revision implemented, including terminal-status color indicators and dashboard title-bar controls (`UI-009`) | The terminal lifecycle smoke passed on 2026-11-24; title-bar double-click and state feedback have not had interactive acceptance. Color rendering still needs visual acceptance, and explicit design acceptance was not separately stated. | [Desktop experience](specs/desktop-experience.md) |
 | Delivery hardening | Partial | Release checklist and environment-specific checks remain. | [Quality and delivery](specs/quality-and-delivery.md) |
 
-## Planned UI improvements (outside version 1.1.0)
+### Previous-release verification status
 
-The following requested behavior is documented for future implementation and
-does not expand the 1.1.0 consolidation scope:
-
-- Direct project selection and unsaved-change handling (`CFG-026`) and
-  Actions-first configuration navigation (`CFG-027`) are implemented;
-  interactive verification remains open.
-- Collapsible single-level project folders with persisted organization and
-  aggregated terminal-status indicators: `UI-019`. The agreed management,
-  ordering, persistence and status behavior is specified in
-  [Desktop experience](specs/desktop-experience.md). Implemented; Core tests
-  and a desktop smoke cover persistence, management and dropping into a closed
-  folder. Full drag-and-drop and status-indicator acceptance remains open.
-
-Dashboard terminal control `RUN-034` is implemented; its interactive acceptance
-checks remain open.
-
-## Outstanding checks and historical evidence
-
-The 1.1.0 workstreams and release ledger above govern milestone closure. This
-list retains earlier checks and qualified reports; WinGet-specific work is
-future delivery work, not an additional 1.1.0 feature.
-
-1. Complete and record Git acceptance cases, especially authentication outcomes,
-   ambiguous remotes, local modifications, divergent pulls, and partial batch
-   failures. See `GIT-*`.
-2. Complete multi-monitor launcher and Windows sign-in startup checks. See
-   `UI-*`.
-3. Complete process-tree containment and application-shutdown verification in
-   the integrated app, including representative descendants and creation
-   failures. See `RUN-*`.
-4. Verify and, where needed, implement launch preflight for missing selected
-   action directories, commands, shell, terminal components, and required tools.
-   See `RUN-007`.
-5. The user reported the third-party dependency/license and notice review
-   completed. See `THIRD-PARTY-NOTICES.md` for the notices.
-6. Run the release checklist in
-   [quality and delivery](specs/quality-and-delivery.md) and record environment,
-   outcomes, and any unresolved gaps here.
-7. Visually verify terminal-status colors and accessible labels for terminal
-   tabs, project rows, and the floating launcher, including error precedence and
-   indicator clearing. See `RUN-017`, `UI-015`, and `UI-016`.
-8. Complete verification of the asynchronous reset contract. Core tests cover reservation, inspection,
-   replay, failures, retries, stop races, and asynchronous sequence failure
-   before readiness; CLI tests cover syntax, pipe requests and an unavailable
-   app. On 2026-11-24, `dotnet test DockerinoLamborgino.sln --no-restore`
-   passed 66 Core and 1 Terminal tests, and the standalone sequence checks
-   passed. On 2026-11-24, `ResetIntegration.ps1` passed twice with the real app,
-   CLI and ConPTY: self-reset and external reset, replay, inspection, stale ID
-   rejection and an independent session. It does not deterministically verify
-   acceptance before completion or failed response delivery. The user reported
-   expected reset behavior on 2026-11-24 after the manual testing instructions;
-   the exact scenarios exercised were not specified. Remaining contract and
-   stop/tab-close race verification is still open. See `RUN-019`.
-9. Verify direct terminal interaction clears only that session's configured
-   command error indicator, including the project and launcher summaries.
-   See `RUN-018`.
- 10. The corrected terminal UI smoke passed on an interactive desktop on
-     2026-11-24; visual color acceptance remains separate.
-11. Verify `RUN-035` interactively: default-directory behavior, application
-    option persistence, unavailable-directory diagnostics, and no impact on
-    configured launch directories. Automated store tests cover default,
-    persistence, normalization, and unavailable-directory diagnostics.
- 12. Complete Windows x64 installer hardening and, separately, future WinGet
-     distribution (`REL-025`–`REL-027`): package the app and CLI with .NET,
-     expose the CLI,
-     declare and verify PowerShell 7 and Git dependencies, and support safe
-     upgrades. Finish the initial Inno Setup per-user installer, add GitHub Actions
-     artifact builds, publish versioned GitHub releases, and initially submit
-     WinGet manifest updates manually. Check acceptance of the selected package
-     ID; test dependency detection for absent, existing and portable installs,
-     executable availability, interactive and unattended running-app upgrade
-     handling, and Windows trust warnings without signing. Verify installation,
-     upgrades, uninstall and persistence before release. WinGet dependency
-     support has been researched, but end-to-end behavior has not been tested.
-     `scripts/publish-windows.ps1` prepares separate versioned self-contained
-     app and CLI outputs. An initial Inno Setup installer and build script
-     compile, but installation, upgrades, uninstall, PATH handling, and
-     running-app protection have not yet been verified. WinGet packaging and
-     release automation are not yet implemented. On 2026-11-24, both publish commands succeeded
-     for a test version, the published CLI printed usage, and the solution
-     tests passed (66 Core, 1 Terminal). The app publish emitted IL3000 for
-     `WindowsStartupSetting.cs` and needs review and single-file verification.
-     The user subsequently reported a successful fresh installation and
-     provided screenshots showing the installed app, existing projects,
-     `dockerino --help` in an app terminal and an external PowerShell, and a
-     successful `dockerino dashboard open` response. The screenshots do not
-     establish a clean Windows environment or verification of the remaining
-     installation, dependency, upgrade and uninstall cases.
-     The user also reported successful uninstall and reinstall; the exact
-     persistence and PATH checks performed were not specified.
-     The user reported that without PowerShell 7 an installed app's terminal
-     fails to start; a screenshot shows the generic message "Terminal failed:
-     Could not create the terminal process." Missing-shell detection and an
-     actionable error remain open under `RUN-007`. This does not verify WinGet
-     dependency installation.
+Testing for previous versions is complete, as confirmed by the user. Historical
+per-run logs above are retained as evidence of what was tested at the time, not
+as a current list of open work. Current 1.2.0 checks and corrections are tracked
+only in the [current phase](#current-phase-version-120-verification-and-corrections)
+section. WinGet distribution remains planned and is not part of this phase unless
+the release scope is explicitly changed.
 
 ## Change workflow
 

@@ -16,8 +16,9 @@ behavior may have changed.
 - The Inno Setup installer and local build scripts exist, but full installation,
   upgrade, uninstall, dependency, and clean-machine acceptance remain open.
   WinGet packaging and release automation are planned, not implemented; WinGet
-  is outside the 1.1.0 consolidation milestone. Check current evidence rather
-  than assuming these statements are still current.
+  is outside the current 1.2.0 verification/correction phase unless release
+  scope changes. Check the current phase and evidence in `plan.md` rather than
+  assuming these statements are still current.
 - The planned package identifier is `AlvaroGReg.DockerinoLamborgino`, subject to
   acceptance by the community repository. Check whether it already exists and
   whether another submission is in progress before submitting.

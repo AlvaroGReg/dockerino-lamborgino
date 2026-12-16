@@ -85,7 +85,7 @@ acceptance evidence is still outstanding.
   columns. Collapsing project tools hides that column and leaves a restore
   control in the project-list header. Collapsing the project list hides its
   contents but leaves a narrow rail with a visible restore control.
-- **UI-019 — Project folders (Implemented; acceptance to verify).** Allow projects to be grouped in
+- **UI-019 — Project folders (Implemented; interactive acceptance open).** Allow projects to be grouped in
   expandable and collapsible folders in the project-list column. Folders have
   one level only: they cannot contain other folders. A folder can contain
   multiple projects; a project belongs to at most one folder or remains at the
@@ -170,7 +170,9 @@ acceptance evidence is still outstanding.
 ## 5. Verification references and gaps
 
 Window/session smoke coverage is in
-`tests/UiSmoke/WindowAndTerminalSessionsUiSmoke.ps1`. Persistence is exercised
-by `tests/DockerinoLamborgino.Core.Tests/Configuration/DisplayOrderStoreTests.cs`.
-The remaining multi-monitor, sign-in, and full visual acceptance checks must be
-recorded as manual evidence in `plan.md` when performed.
+`tests/UiSmoke/WindowAndTerminalSessionsUiSmoke.ps1`. Project-folder persistence
+and layout behavior are covered by
+`tests/DockerinoLamborgino.Core.Tests/ProjectLayoutTests.cs`; an interactive
+folder smoke test is available at `tests/UiSmoke/ProjectFoldersUiSmoke.ps1` but
+has not been recorded as run for the current release phase. Current acceptance
+gaps and evidence belong in `plan.md`.

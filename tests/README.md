@@ -60,7 +60,8 @@ The Windows GitHub Actions workflow runs this same entry point on pushes, pull
 requests, and manual dispatches. It uploads available evidence even on failure
 and retains it for 30 days; an artifact's presence does not mean the run passed.
 CI evidence is tied to the checked-out revision in the transcript; the
-[release ledger](../plan.md#release-acceptance-ledger) records a successful run.
+[current phase](../plan.md#current-phase-version-120-verification-and-corrections)
+records local and release-specific status.
 Neither local nor CI execution includes
 the interactive desktop or clean-machine packaging gates below.
 
@@ -84,7 +85,7 @@ The local command server test project is not in the solution. Run it separately:
 dotnet test tests/DockerinoLamborgino.LocalCommandServer.Tests/DockerinoLamborgino.LocalCommandServer.Tests.csproj -c Release
 ```
 
-## Coverage and the 1.1.0 baseline
+## Coverage and historical baseline
 
 After building Release, collect the xUnit coverage report with:
 
@@ -94,9 +95,9 @@ dotnet test DockerinoLamborgino.sln --no-build --no-restore -c Release `
   --results-directory artifacts/audit-coverage
 ```
 
-The review's measured results and revision are recorded in the
-[development plan](../plan.md#review-verification-baseline), not maintained as
-a second coverage table here. That run measured Core, CLI, and Terminal;
+Historical measured results and their revision are recorded in the
+[development plan](../plan.md#historical-review-verification-baseline), not
+maintained as a second coverage table here. That run measured Core, CLI, and Terminal;
 App/WPF was not included. Test assemblies also appear in the collector's
 output: exclude them when calculating product metrics. Do not interpret the
 report's aggregate as whole-product coverage, or treat the standalone and
@@ -105,21 +106,21 @@ The repeatable entry point also collects the separate server project's coverage.
 That project compiles `LocalCommandServer.cs` into its test assembly, so its
 coverage is not App/WPF assembly coverage and needs separate interpretation.
 
-### Requirement mapping and planned regressions
+### Requirement mapping and verification boundaries
 
 These pointers and scenario mappings identify checks, not claims that each
 acceptance case is covered or has passed.
 
-| Existing suite / execution model | Related requirements | 1.1.0 gaps to close |
+| Existing suite / execution model | Related requirements | Current coverage boundary |
 |---|---|---|
-| `DockerinoLamborgino.Core.Tests/Configuration/` — xUnit | `CFG-*`, `UI-011`, `UI-012` | `CFG-025`: save a valid project, make an unrelated resource unavailable, and verify operation-scoped eligibility and diagnostics through the app integration. |
-| `DockerinoLamborgino.Core.Tests/Git/` — xUnit; `GitPanelSelectionChecks/` — standalone; Git UI smoke — interactive | `GIT-*` | `GIT-034`: deterministic panel checks cover delayed selection changes; interactive and broader integration evidence remains separate. |
-| `DockerinoLamborgino.Core.Tests/Launch/` and `Sessions/` — xUnit; reset integration and terminal smoke — interactive desktop | `RUN-001`–`RUN-007`, `RUN-012`–`RUN-015`, `RUN-019`–`RUN-025`, `RUN-031`, `RUN-032` | `RUN-014`/`RUN-022`: terminal smoke covers output/follow after closing both session types; `RUN-019`: integrated stop/tab-close races remain open. |
-| `DockerinoLamborgino.Terminal.Tests/` — real ConPTY without a window | `RUN-013`, `RUN-030`, `REL-033` | Tests cover isolated roots and descendant trees; creation failures and application shutdown need integrated verification. |
+| `DockerinoLamborgino.Core.Tests/Configuration/` — xUnit | `CFG-*`, `UI-011`, `UI-012` | `CFG-025` has deterministic operation-scoped availability coverage; UI integration is a separate check. |
+| `DockerinoLamborgino.Core.Tests/Git/` — xUnit; `GitPanelSelectionChecks/` — standalone; Git UI smoke — interactive | `GIT-*` | `GIT-034` delayed selection checks run in the standalone verification; authentication and interactive Git scenarios are environment-specific. |
+| `DockerinoLamborgino.Core.Tests/Launch/` and `Sessions/` — xUnit; reset integration and terminal smoke — interactive desktop | `RUN-001`–`RUN-007`, `RUN-012`–`RUN-015`, `RUN-019`–`RUN-025`, `RUN-031`, `RUN-032` | Automated coverage does not replace integrated lifecycle, prerequisite, and desktop acceptance. |
+| `DockerinoLamborgino.Terminal.Tests/` — real ConPTY without a window | `RUN-013`, `RUN-030`, `REL-033` | Tests cover isolated roots and descendants; creation-failure and integrated application-shutdown scenarios are separate. |
 | `DockerinoLamborgino.App.SequenceChecks/` — standalone executable | `RUN-003`, `RUN-004`, `RUN-019` | Direct PowerShell protocol checks do not establish real ConPTY/UI lifecycle behavior. |
 | `DockerinoLamborgino.LocalCommandServer.Tests/` — xUnit, linked server source | `RUN-019` | Disconnected response delivery is exercised at the pipe handler; full application reset and integrated lifecycle races remain separate. |
-| `UiSmoke/` and `TerminalTabIntegration/` — interactive desktop | `UI-*`, `RUN-010`, `RUN-017`, `RUN-018`, `REL-033` | Run and record remaining visual, interaction, multi-monitor, sign-in, and lifecycle cases. |
-| No dedicated output benchmark or installer acceptance suite yet | `REL-022`, `REL-025`, `REL-027`, `REL-035` | Record output workloads/budgets and comparable measurements; verify installation/upgrades/uninstall, dependencies, PATH, and persistence on clean Windows x64. |
+| `UiSmoke/` and `TerminalTabIntegration/` — interactive desktop | `UI-*`, `RUN-010`, `RUN-017`, `RUN-018`, `REL-033` | Includes `ProjectFoldersUiSmoke.ps1` for `UI-019`; run and record release-specific visual and interaction checks separately. |
+| `SessionOutputBenchmark/` — in-process benchmark; installer scripts — build only | `REL-022`, `REL-025`, `REL-027`, `REL-035` | Output microbenchmark results exist; they are not end-to-end performance acceptance. Installer build success does not verify installation, upgrades, uninstall, dependencies, PATH, or persistence. |
 
 #### Scenario-level examples
 
@@ -143,9 +144,10 @@ is limited to the stated scenario, not every aspect of the requirement.
 | `RUN-019`, `REL-033` | Real application contextual and explicit reset with an independent session: `UiSmoke/ResetIntegration.ps1` (interactive desktop, separately invoked). |
 | `RUN-010`, `REL-033` | Real keyboard Tab/focus behavior: `TerminalTabIntegration` (interactive desktop, separately invoked); this alone does not verify all terminal behaviors. |
 
-The [1.1.0 release ledger](../plan.md#release-acceptance-ledger) owns closure
-status and evidence. A local xUnit pass does not close the interactive or
-packaging gates. Consult the gaps above before treating any scenario as complete.
+The [current phase](../plan.md#current-phase-version-120-verification-and-corrections)
+owns active status and evidence. A local xUnit pass does not close interactive
+or packaging checks. Consult the boundaries above before treating a scenario as
+complete.
 
 ## Launcher window style check
 
@@ -186,6 +188,7 @@ powershell.exe -NoProfile -STA -File tests/UiSmoke/WindowAndTerminalSessionsUiSm
 pwsh.exe -NoProfile -STA -File tests/UiSmoke/ProjectConfigurationPersistenceUiSmoke.ps1
 pwsh.exe -NoProfile -STA -File tests/UiSmoke/ResetIntegration.ps1
 powershell.exe -NoProfile -STA -File tests/UiSmoke/GitRepositoryManagementUiSmoke.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -STA -File tests/UiSmoke/ProjectFoldersUiSmoke.ps1
 ```
 
 `WindowAndTerminalSessionsUiSmoke.ps1` checks window controls and independent
@@ -203,6 +206,15 @@ replaced ID, and survival of an independent session. It requires PowerShell 7
 and an interactive Windows desktop, but does not send mouse or keyboard input.
 It does not deterministically hold the reset pending or test a disconnected
 client, and does not replace manual visual or interaction acceptance.
+
+`ProjectFoldersUiSmoke.ps1` builds and starts the application with an isolated
+project store, then uses UI Automation and mouse input to exercise folder
+creation and rename, moving a project into a closed folder, collapse-state
+persistence, deletion, and project retention. It does not cover ordering,
+multi-folder movement, or folder status indicators. The script requires an
+interactive desktop, moves the cursor, and leaves its uniquely named temporary
+fixture for inspection; do not run it if that would disrupt the current desktop
+session.
 
 ## Real terminal Tab integration
 

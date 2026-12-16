@@ -33,5 +33,7 @@ The application retains each session's `SessionOutputHistory` separately from
 its tab, and reads suffixes using UTF-16 offsets. Closing a tab stops the session;
 completion is reported after its output reader finishes. A desktop smoke test
 checks closed-tab output and followers for both session types. Further release
-verification is tracked in the
-[1.1.0 consolidation plan](../../plan.md#version-110-consolidation).
+verification from that milestone is recorded in the historical
+[1.1.0 plan](../../plan.md#version-110-consolidation). Current release checks
+are tracked in the
+[active phase](../../plan.md#current-phase-version-120-verification-and-corrections).

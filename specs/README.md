@@ -24,10 +24,12 @@ product behavior. The implementation and its tests should conform to them.
 - A requirement marked **Open** or **Planned** is not a claim about current
   behavior. Historical decisions and their rationale live in
   [decisions.md](../decisions.md); they do not override these specs.
-- The [1.1.0 consolidation plan](../plan.md#version-110-consolidation) records
-  the selected stabilization work, review evidence, and release gates. Known
-  implementation gaps are labeled here without weakening the required behavior
-  to match a defect; completing this documentation does not close those gaps.
+- The [current release phase](../plan.md#current-phase-version-120-verification-and-corrections)
+  records 1.2.0 verification and correction status. Prior-release evidence is
+  historical and does not replace current release checks. Known implementation
+  gaps are labeled here without weakening the required behavior to match a
+  defect. A requirement's verification note is not by itself an active release
+  gate; use `plan.md` for the checks that apply to 1.2.0.
 
 ## Specification index
 

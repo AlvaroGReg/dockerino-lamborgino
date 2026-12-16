@@ -1,10 +1,10 @@
 # Git repository operations specification
 
 **Baseline:** repository association, status, branch operations, fetch, and
-fast-forward-only pull are implemented. Resource isolation and selection-refresh
-correctness have known gaps targeted by the
-[1.1.0 plan](../plan.md#version-110-consolidation). User acceptance and some
-environment-specific checks remain outstanding.
+fast-forward-only pull are implemented. Operation-scoped resource isolation and
+selection-consistent refresh have deterministic regression coverage. Current
+release verification status is tracked in the
+[development plan](../plan.md#current-phase-version-120-verification-and-corrections).
 
 ## 1. Repository association and visibility
 
@@ -12,12 +12,11 @@ environment-specific checks remain outstanding.
   zero or more repository roots with a project through UI or CLI. A repository
   can be outside the project directory. Never discover repositories
   automatically.
-- **GIT-002 — Repository validation (Partially implemented; isolation defect
-  open).** Validate associated paths.
+- **GIT-002 — Repository validation (Implemented).** Validate associated paths.
   Projects with no valid repositories remain usable for non-Git features.
-  An associated directory becoming unavailable currently blocks unrelated
-  operations through project-wide validation; correction is tracked by
-  `CFG-025` and V110-01 in the consolidation plan.
+  An unavailable associated directory does not block unrelated operations;
+  availability is checked for the operation that needs the resource. See
+  `CFG-025`.
 - **GIT-003 — Per-repository status (Implemented).** For each valid associated
   repository, show current branch and working-tree status.
 - **GIT-004 — Branch list (Implemented).** Show local and remote branches as
@@ -72,11 +71,11 @@ environment-specific checks remain outstanding.
 - **GIT-033 — No extra Git mutations (Implemented).** Do not implement push,
   commit, stash, reset, automatic conflict resolution, or implicit
   synchronization.
-- **GIT-034 — Selection-consistent refresh (Implemented; deterministic regression checks added).** Publish
+- **GIT-034 — Selection-consistent refresh (Implemented; deterministic regressions verified).** Publish
   asynchronous repository results and errors only for the current project
   selection. Switching or clearing selection during a query must discard stale
-  responses and must not lose the new selection's refresh. See V110-02 in the
-  consolidation plan.
+  responses and must not lose the new selection's refresh. The standalone
+  `GitPanelSelectionChecks` exercise delayed successes and errors.
 
 ## 5. Acceptance scenarios
 
@@ -104,6 +103,7 @@ environment-specific checks remain outstanding.
 
 Automated service and Git command behavior is covered by
 `tests/DockerinoLamborgino.Core.Tests/Git/`. UI workflows are covered by
-`tests/UiSmoke/GitRepositoryManagementUiSmoke.ps1`. Acceptance for the user's
-Git authentication environment and all edge-case combinations remains
-environment-dependent and is tracked in `plan.md`.
+`tests/UiSmoke/GitRepositoryManagementUiSmoke.ps1`. Authentication and some
+edge-case scenarios depend on the user's Git environment. Previous-version
+testing is reported complete; re-run these scenarios for 1.2.0 only when they
+are affected by a correction, and record any such release check in `plan.md`.

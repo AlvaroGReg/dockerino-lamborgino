@@ -97,8 +97,7 @@ and UI acceptance evidence remains environment-dependent; see
   Confirming stops all targeted sessions; cancelling leaves all sessions and
   tabs unchanged. Do not target processes outside those managed sessions, and
   do not imply that detached Docker containers are stopped.
-- **RUN-019 — Reset a configured terminal (Implemented; integrated concurrency
-  and delivery verification open).** A user can request
+- **RUN-019 — Reset a configured terminal (Implemented).** A user can request
   `dockerino reset` from a terminal created by a configured launch to close
   that terminal and start a new terminal for that configured process. Run the
   complete original sequence again, in order and with the same working
@@ -145,11 +144,13 @@ context required by the shorthand and cannot itself be reset.
 #### Reset request and outcome contract
 
 Reservation, asynchronous acceptance, replay, and inspection outcomes are
-implemented. This contract is not fully release-verified: deterministic
+implemented. Earlier release notes identified gaps in deterministic
 acceptance-before-completion, failed response delivery, and integrated
-stop/tab-close races remain open. Existing test runs and qualified user
-reports are recorded in [plan.md](../plan.md); they do not establish acceptance
-of every case below. The legacy anchor above is retained for existing links.
+stop/tab-close race checks. The user has since confirmed that testing for
+previous versions is complete; those notes are historical, not active 1.2.0
+gates. Re-test these cases for 1.2.0 if a correction affects reset behavior.
+Current phase status is in [plan.md](../plan.md). The legacy anchor above is
+retained for existing links.
 
 - `dockerino reset` uses `DOCKERINO_SESSION_ID` and the configured pipe for the
   current terminal. `dockerino session reset <session-id>` explicitly targets a
