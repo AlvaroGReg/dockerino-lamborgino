@@ -117,6 +117,8 @@ public partial class MainWindow : Window
 
     private void ProjectsList_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
     {
+        if (ProjectsList.SelectedItem is ProjectConfiguration)
+            projectToolsColumnCollapsed = false;
         UpdateProjectDetails();
     }
 
@@ -130,7 +132,13 @@ public partial class MainWindow : Window
             System.Windows.Controls.ItemsControl.ContainerFromElement(ProjectsList, source) is not System.Windows.Controls.ListBoxItem item ||
             !item.IsSelected) return;
 
-        ProjectsList.SelectedItem = null;
+        if (projectToolsColumnCollapsed)
+        {
+            projectToolsColumnCollapsed = false;
+            UpdateColumns();
+        }
+        else
+            ProjectsList.SelectedItem = null;
         e.Handled = true;
     }
 
@@ -506,10 +514,6 @@ public partial class MainWindow : Window
         ProjectsColumnContent.Visibility = projectsColumnCollapsed ? Visibility.Collapsed : Visibility.Visible;
         ExpandProjectsButton.Visibility = projectsColumnCollapsed ? Visibility.Visible : Visibility.Collapsed;
         ProjectsColumnSurface.Padding = projectsColumnCollapsed ? new Thickness(5) : new Thickness(14);
-        RestoreProjectToolsButton.Visibility =
-            !projectsColumnCollapsed && hasProject && projectToolsColumnCollapsed
-                ? Visibility.Visible
-                : Visibility.Collapsed;
         ProjectToolsColumn.Width = hasProject && !projectToolsColumnCollapsed
             ? new GridLength(ToolsColumnWidth)
             : new GridLength(0);

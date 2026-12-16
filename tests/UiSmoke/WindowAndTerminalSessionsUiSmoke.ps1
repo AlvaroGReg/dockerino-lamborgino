@@ -1,6 +1,13 @@
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
+Add-Type @'
+using System.Runtime.InteropServices;
+public static class ProjectToolsSmokeMouse {
+    [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+    [DllImport("user32.dll")] public static extern void mouse_event(uint flags, uint dx, uint dy, uint data, System.UIntPtr extraInfo);
+}
+'@
 
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $projectFile = Join-Path $repoRoot 'src\DockerinoLamborgino.App\DockerinoLamborgino.App.csproj'
@@ -144,6 +151,16 @@ try {
     } | ConvertTo-Json -Depth 10
     [System.IO.File]::WriteAllText(
         (Join-Path $store "$projectId.json"), $configuration, [System.Text.UTF8Encoding]::new($false))
+    $otherId = [guid]::NewGuid()
+    $otherConfiguration = @{
+        id = $otherId
+        name = 'Other smoke project'
+        directory = $fixture
+        repositories = @()
+        actions = @()
+    } | ConvertTo-Json -Depth 10
+    [System.IO.File]::WriteAllText(
+        (Join-Path $store "$otherId.json"), $otherConfiguration, [System.Text.UTF8Encoding]::new($false))
 
     $app = Start-Process -FilePath $exe `
         -ArgumentList @('--project-storage', "`"$store`"") -PassThru
@@ -158,10 +175,17 @@ try {
     Invoke-Element (Find-ById $main 'ExpandProjectsButton')
     Wait-For { Find-ById $main 'ProjectsList' } 'restored project list'
     Invoke-Element (Find-ById $main 'CollapseProjectToolsButton')
-    Wait-For { Find-ById $main 'RestoreProjectToolsButton' } 'project-tools restore control'
     if (Find-ById $main 'LaunchActionsList') { throw 'Project tools remained visible after collapse.' }
-    Invoke-Element (Find-ById $main 'RestoreProjectToolsButton')
+    if (Find-ById $main 'RestoreProjectToolsButton') { throw 'Unexpected project-tools restore control.' }
+    $rect = (Find-ByName (Find-ById $main 'ProjectsList') 'Terminal session smoke').Current.BoundingRectangle
+    [ProjectToolsSmokeMouse]::SetCursorPos([int]($rect.Left + $rect.Width / 2), [int]($rect.Top + $rect.Height / 2)) | Out-Null
+    [ProjectToolsSmokeMouse]::mouse_event(2, 0, 0, 0, [UIntPtr]::Zero)
+    [ProjectToolsSmokeMouse]::mouse_event(4, 0, 0, 0, [UIntPtr]::Zero)
     Wait-For { Find-ById $main 'LaunchActionsList' } 'restored project tools'
+    Invoke-Element (Find-ById $main 'CollapseProjectToolsButton')
+    Select-Item (Find-ByName (Find-ById $main 'ProjectsList') 'Other smoke project')
+    Wait-For { Find-ById $main 'LaunchActionsList' } 'project tools after selecting another project'
+    Select-Item (Find-ByName (Find-ById $main 'ProjectsList') 'Terminal session smoke')
 
     # These are the actual "New terminal" commands exposed by the dashboard.
     Invoke-Element (Find-ById $main 'NewTerminalButton')
