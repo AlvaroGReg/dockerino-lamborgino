@@ -59,7 +59,7 @@
             </Border>
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition x:Name="ProjectsColumn" Width="258"/>
+                    <ColumnDefinition x:Name="ProjectsColumn" Width="300"/>
                     <ColumnDefinition x:Name="ProjectToolsColumn" Width="0"/>
                     <ColumnDefinition x:Name="TerminalColumn" Width="0"/>
                 </Grid.ColumnDefinitions>
@@ -87,6 +87,7 @@
                         <ListBox x:Name="ProjectsList" SelectionChanged="ProjectsList_SelectionChanged"
                                  PreviewMouseLeftButtonDown="ProjectsList_PreviewMouseLeftButtonDown"
                                  Background="Transparent" BorderThickness="0" Foreground="#D9E8E6"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                  AllowDrop="True" DragOver="Order_DragOver" Drop="Projects_Drop">
                             <ListBox.ItemContainerStyle>
                                 <Style TargetType="ListBoxItem">
@@ -97,7 +98,7 @@
                                         <Setter.Value>
                                             <ControlTemplate TargetType="ListBoxItem">
                                                 <Border x:Name="ItemSurface" Background="Transparent" CornerRadius="5" Padding="{TemplateBinding Padding}">
-                                                    <ContentPresenter/>
+                                                    <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
                                                 </Border>
                                                 <ControlTemplate.Triggers>
                                                     <Trigger Property="IsSelected" Value="True"><Setter TargetName="ItemSurface" Property="Background" Value="#284340"/></Trigger>
@@ -134,7 +135,7 @@
                                         <TextBlock x:Name="ProjectStatusIndicator" Text="●" FontSize="11"
                                                    VerticalAlignment="Center" Margin="0,0,7,0"
                                                    Visibility="Collapsed" Loaded="StatusIndicator_Loaded"/>
-                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                                        <TextBlock Text="{Binding Name}" ToolTip="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
                                                    VerticalAlignment="Center"/>
                                     </DockPanel>
                                 </DataTemplate>

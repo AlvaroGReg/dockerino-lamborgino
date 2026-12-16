@@ -8,7 +8,7 @@ namespace DockerinoLamborgino.App;
 public partial class MainWindow : Window
 {
     private const double ToolsColumnWidth = 310;
-    private const double ProjectsColumnWidth = 258;
+    private const double ProjectsColumnWidth = 300;
     private const double CollapsedProjectsColumnWidth = 42;
     private readonly SessionRegistry registry = new();
     private readonly ObservableCollection<SessionItem> sessions = [];
