@@ -85,12 +85,26 @@ acceptance evidence is still outstanding.
   columns. Collapsing project tools hides that column and leaves a restore
   control in the project-list header. Collapsing the project list hides its
   contents but leaves a narrow rail with a visible restore control.
-- **UI-019 — Project folders (Planned).** Allow projects to be grouped inside
-  folders in the project-list column. Folders can be expanded and collapsed to
-  reduce visual clutter. A folder displays colored status indicators when a
-  contained project has running terminals, including while the folder is
-  collapsed. Folder hierarchy, management, persistence, and the precise
-  aggregation of multiple terminal states remain to be defined.
+- **UI-019 — Project folders (Planned).** Allow projects to be grouped in
+  expandable and collapsible folders in the project-list column. Folders have
+  one level only: they cannot contain other folders. A folder can contain
+  multiple projects; a project belongs to at most one folder or remains at the
+  top level.
+  - Users can create and rename folders, drag projects into and between folders
+    or back to the top level, and reorder projects within folders. Top-level
+    folders and ungrouped projects can be mixed and reordered freely.
+  - Deleting a folder preserves its projects and returns them to the top level.
+    Dragging over a closed folder or dropping a project into it must not open it;
+    placing a project at a specific position inside requires opening it first.
+  - Persist folder names, membership, ordering and expanded/collapsed state
+    across restarts as local presentation settings independent of project
+    configuration. These are visual groups: they do not create filesystem
+    directories or move project files.
+  - Show at most one status indicator per folder, whether expanded or
+    collapsed, summarizing the most severe current status of its projects:
+    error takes precedence over loading, which takes precedence over running.
+    Show no indicator when none of the contained projects has one. Apply the
+    project status semantics in `UI-015` and `UI-017`.
 
 ## 3. Application options and CLI activation
 
@@ -143,9 +157,15 @@ acceptance evidence is still outstanding.
      minimize and hide retain their distinct behavior.
 14. Verify Alt+Tab excludes the floating launcher while the visible dashboard
     remains selectable, and that clicking the launcher still opens the dashboard.
-15. After `UI-019` is implemented, verify projects can be grouped in folders,
-    folders expand and collapse, and a collapsed folder displays colored status
-    indicators for contained projects with running terminals.
+15. After `UI-019` is implemented, verify folder creation, renaming and deletion
+    without deleting projects; move projects into, between and out of folders;
+    and reorder both folder contents and mixed top-level folders and projects.
+    Verify folders cannot be nested and projects appear in at most one folder.
+    Drag over and drop into a closed folder and verify it stays closed.
+    Restart and verify names, membership, order and expanded states are restored.
+    For open and closed folders, verify a single indicator follows error >
+    loading > running precedence and clears when no contained project has a
+    status.
 
 ## 5. Verification references and gaps
 

@@ -204,9 +204,11 @@ does not expand the 1.1.0 consolidation scope:
 - Direct project selection and unsaved-change handling (`CFG-026`) and
   Actions-first configuration navigation (`CFG-027`) are implemented;
   interactive verification remains open.
-- Collapsible project folders with terminal-status indicators: `UI-019`.
-  Folder management, hierarchy, persistence, and status aggregation need
-  further definition before implementation.
+- Collapsible single-level project folders with persisted organization and
+  aggregated terminal-status indicators: `UI-019`. The agreed management,
+  ordering, persistence and status behavior is specified in
+  [Desktop experience](specs/desktop-experience.md). Implementation and
+  verification remain open.
 
 Dashboard terminal control `RUN-034` is implemented; its interactive acceptance
 checks remain open.
