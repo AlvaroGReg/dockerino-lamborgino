@@ -137,7 +137,6 @@ try {
         (Join-Path $store "$seedId.json"), $seed, [System.Text.UTF8Encoding]::new($false))
     $manager = Start-TestApp
     Select-Project $manager 'Phase3 original'
-    Click (By-Name $manager 'Edit selected')
     Set-Value (By-Id $manager 'NameBox') 'Phase3 original'
     Set-Value (By-Id $manager 'DirectoryBox') $project
     (By-Name $manager 'Actions').GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
@@ -152,7 +151,6 @@ try {
     Set-Value (By-Id $manager 'CommandBox') "cmd /c echo executed > `"$marker`""
     Save-Draft $manager
     Select-Project $manager 'Phase3 original'
-    Click (By-Name $manager 'Edit selected')
     $actionItem = By-Name (By-Id $manager 'ActionsList') 'Marker action'
     while ($actionItem.Current.ControlType -ne [System.Windows.Automation.ControlType]::ListItem) {
         $actionItem = [System.Windows.Automation.TreeWalker]::ControlViewWalker.GetParent($actionItem)
@@ -162,7 +160,6 @@ try {
     Set-Value (By-Id $manager 'ActionNameBox') 'Edited marker action'
     Save-Draft $manager
     Select-Project $manager 'Phase3 edited'
-    Click (By-Name $manager 'Edit selected')
     if (-not (By-Name (By-Id $manager 'ActionsList') 'Edited marker action')) { throw 'Edited action was not persisted.' }
     # Change the file behind the editor and verify the stale revision is rejected.
     $files = @(Get-ChildItem -LiteralPath $store -Filter '*.json' -File)
@@ -178,13 +175,13 @@ try {
     if ((Value (By-Id $manager 'NameBox')) -ne 'Stale edit') { throw 'Conflict discarded the unsaved edit.' }
     Assert-NoMarker
     Click (By-Name $manager 'Close')
+    Click (By-Name (Window-ForProcess 'Unsaved changes') 'No')
     Stop-TestApp
     # A corrupt sibling must not suppress a valid project.
     Set-Content -LiteralPath (Join-Path $store 'broken.json') -Value '{' -Encoding UTF8
     $manager = Start-TestApp 'Phase3 edited'
     Select-Project $manager 'Phase3 edited'
     if ((Value (By-Id $manager 'ErrorsBox')) -notmatch 'broken.json') { throw 'Corrupt project error was not displayed.' }
-    Click (By-Name $manager 'Edit selected')
     (By-Name $manager 'Actions').GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
     if (-not (By-Name (By-Id $manager 'ActionsList') 'Edited marker action')) { throw 'Restart lost edited action.' }
     Assert-NoMarker

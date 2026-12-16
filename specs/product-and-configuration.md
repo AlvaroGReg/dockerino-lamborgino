@@ -96,13 +96,17 @@ agent's resulting configuration must still be explicitly reviewed/saved.
   launching with missing required resources. Loading preserves availability
   diagnostics and the selected launch rechecks its own process directories; see V110-01 in the
   [consolidation plan](../plan.md#version-110-consolidation).
-- **CFG-026 — Direct project selection for editing (Planned).** In the
+- **CFG-026 — Direct project selection for editing (Implemented; interactive verification open).** In the
   instructions and configuration window, selecting a saved project selects it
   for editing; do not require a separate **Edit selected** button. When changing
   from a project with unsaved changes, offer **Save**, **Discard changes**, and
   **Cancel**. Save persists the current edits before switching; if saving fails,
   remain on the current project with its edits intact. Discard changes switches
   without persisting those edits. Cancel keeps the current project and edits.
+  Compare the complete form with its loaded or saved state. Also prompt before
+  starting a new project, closing the configuration window, or minimizing it.
+  Discarding before minimizing restores the loaded or saved form before the
+  window is minimized. A failed or cancelled save keeps the form visible.
 - **CFG-027 — Actions as the primary configuration tab (Planned).** Place
   **Actions** before **Repositories** in the instructions and configuration
   window, and select **Actions** by default when that window opens.

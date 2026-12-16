@@ -119,9 +119,8 @@
             <StackPanel DockPanel.Dock="Bottom">
                 <Button Content="Refresh" Click="Refresh_Click" Margin="0,6,0,0" Padding="6"/>
                 <Button Content="New project…" Click="New_Click" Margin="0,6,0,0" Padding="6"/>
-                <Button x:Name="EditSelectedButton" Content="Edit selected" Click="Edit_Click" Margin="0,6,0,0" Padding="6"/>
             </StackPanel>
-            <ListBox x:Name="ProjectsList" DisplayMemberPath="Name" AutomationProperties.Name="Saved projects"/>
+            <ListBox x:Name="ProjectsList" DisplayMemberPath="Name" SelectionChanged="ProjectsList_SelectionChanged" AutomationProperties.Name="Saved projects"/>
         </DockPanel>
         <DockPanel Grid.Column="2">
             <StackPanel DockPanel.Dock="Top">

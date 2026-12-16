@@ -141,8 +141,10 @@ open **Project instructions & configuration…**. Enter the project name and dir
 **Repositories** and **Actions** tabs to add explicit repositories and launch
 actions. Each action contains one or more processes, each with ordered command
 steps. A project can also be saved without actions. Select **Review and save…**
-to inspect the values before confirming. Select a saved project and
-**Edit selected** to change it later.
+to inspect the values before confirming. Select a saved project to edit it.
+Unsaved changes are checked when switching projects, starting a new project,
+closing or minimizing the configuration window; choose whether to save, discard,
+or continue editing.
 Validation and storage errors appear in the window; a conflicting edit must be
 reloaded.
 

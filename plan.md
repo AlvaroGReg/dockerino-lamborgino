@@ -201,8 +201,9 @@ and actual sign-in startup of those newer builds have not been verified.
 The following requested behavior is documented for future implementation and
 does not expand the 1.1.0 consolidation scope:
 
-- Direct project selection, unsaved-change handling, and Actions-first
-  configuration navigation: `CFG-026` and `CFG-027`.
+- Direct project selection and unsaved-change handling (`CFG-026`) are
+  implemented; interactive verification remains open. Actions-first
+  configuration navigation (`CFG-027`) remains planned.
 - Collapsible project folders with terminal-status indicators: `UI-019`.
   Folder management, hierarchy, persistence, and status aggregation need
   further definition before implementation.

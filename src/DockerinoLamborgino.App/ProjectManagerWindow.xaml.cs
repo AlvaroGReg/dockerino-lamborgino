@@ -1,4 +1,5 @@
 using System.IO;
+using System.ComponentModel;
 using System.Text;
 using System.Text.Json;
 using System.Windows;
@@ -15,6 +16,10 @@ public partial class ProjectManagerWindow : Window
     private string? revision;
     private List<LaunchAction> actions = [];
     private List<string> repositories = [];
+    private ProjectConfigurationDraft? baseline;
+    private bool changingSelection;
+    private bool changingWindowState;
+    private WindowState previousWindowState = WindowState.Normal;
 
     public ProjectManagerWindow(
         IProjectConfigurationAdapter adapter,
@@ -28,17 +33,22 @@ public partial class ProjectManagerWindow : Window
         RefreshProjects();
         DirectoryBox.Text = directory ?? "";
         RefreshEditor();
+        baseline = CurrentDraft();
         if (projectId is Guid selectedId)
         {
             var entry = ProjectsList.Items.Cast<ProjectConfigurationEntry>()
                 .FirstOrDefault(project => Guid.TryParse(project.Id, out var id) && id == selectedId);
             if (entry is not null)
             {
-                ProjectsList.SelectedItem = entry;
                 try { LoadDraft(adapter.Load(entry.Id)); }
                 catch (Exception ex) { ErrorsBox.Text = ex.Message; }
+                changingSelection = true;
+                ProjectsList.SelectedItem = entry;
+                changingSelection = false;
             }
         }
+        Closing += OnClosing;
+        StateChanged += OnStateChanged;
     }
 
     private void RefreshProjects()
@@ -57,7 +67,10 @@ public partial class ProjectManagerWindow : Window
             {
                 errors.Insert(0, $"Could not load project order: {ex.Message}");
             }
+            changingSelection = true;
             ProjectsList.ItemsSource = ordered;
+            ProjectsList.SelectedItem = ordered.FirstOrDefault(p => p.Id == projectId);
+            changingSelection = false;
             ErrorsBox.Text = string.Join(Environment.NewLine, errors);
         }
         catch (Exception ex) { ErrorsBox.Text = ex.Message; }
@@ -77,14 +90,18 @@ public partial class ProjectManagerWindow : Window
     {
         var dialog = new Microsoft.Win32.OpenFolderDialog { Title = "Select one project directory" };
         if (dialog.ShowDialog(this) != true) return;
+        if (!ConfirmLeaving()) return;
         projectId = null;
         revision = null;
         NameBox.Clear();
         DirectoryBox.Text = dialog.FolderName;
         actions = [];
         repositories = [];
+        changingSelection = true;
         ProjectsList.SelectedItem = null;
+        changingSelection = false;
         RefreshEditor();
+        baseline = CurrentDraft();
     }
 
     private void Browse_Click(object sender, RoutedEventArgs e)
@@ -93,11 +110,26 @@ public partial class ProjectManagerWindow : Window
         if (dialog.ShowDialog(this) == true) DirectoryBox.Text = dialog.FolderName;
     }
 
-    private void Edit_Click(object sender, RoutedEventArgs e)
+    private void ProjectsList_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
+        if (changingSelection) return;
         if (ProjectsList.SelectedItem is not ProjectConfigurationEntry entry) return;
-        try { LoadDraft(adapter.Load(entry.Id)); }
-        catch (Exception ex) { ErrorsBox.Text = ex.Message; }
+        if (entry.Id == projectId) return;
+        if (ConfirmLeaving())
+        {
+            try
+            {
+                LoadDraft(adapter.Load(entry.Id));
+                changingSelection = true;
+                ProjectsList.SelectedItem = ProjectsList.Items.Cast<ProjectConfigurationEntry>().FirstOrDefault(p => p.Id == entry.Id);
+                changingSelection = false;
+                return;
+            }
+            catch (Exception ex) { ErrorsBox.Text = ex.Message; }
+        }
+        changingSelection = true;
+        ProjectsList.SelectedItem = ProjectsList.Items.Cast<ProjectConfigurationEntry>().FirstOrDefault(p => p.Id == projectId);
+        changingSelection = false;
     }
 
     private void LoadDraft(ProjectConfigurationDraft draft)
@@ -113,6 +145,41 @@ public partial class ProjectManagerWindow : Window
         actions = loadedActions;
         repositories = loadedRepositories;
         RefreshEditor();
+        baseline = CurrentDraft();
+    }
+
+    private ProjectConfigurationDraft CurrentDraft() => new(projectId, revision, NameBox.Text, DirectoryBox.Text,
+        JsonSerializer.Serialize(actions, ProjectConfigurationService.JsonOptions),
+        JsonSerializer.Serialize(repositories, ProjectConfigurationService.JsonOptions));
+
+    private bool ConfirmLeaving()
+    {
+        if (baseline == CurrentDraft()) return true;
+        var choice = MessageBox.Show(this, "Save changes to the current project before leaving?\n\nYes: save. No: discard changes. Cancel: keep editing.",
+            "Unsaved changes", MessageBoxButton.YesNoCancel, MessageBoxImage.Warning);
+        if (choice == MessageBoxResult.Cancel) return false;
+        if (choice == MessageBoxResult.Yes) return SaveDraft();
+        return true;
+    }
+
+    private void OnClosing(object? sender, CancelEventArgs e) => e.Cancel = !ConfirmLeaving();
+
+    private void OnStateChanged(object? sender, EventArgs e)
+    {
+        if (changingWindowState) return;
+        if (WindowState != WindowState.Minimized)
+        {
+            previousWindowState = WindowState;
+            return;
+        }
+        changingWindowState = true;
+        WindowState = previousWindowState;
+        if (ConfirmLeaving())
+        {
+            if (baseline != CurrentDraft() && baseline is not null) LoadDraft(baseline);
+            WindowState = WindowState.Minimized;
+        }
+        changingWindowState = false;
     }
 
     private void AddRepository_Click(object sender, RoutedEventArgs e)
@@ -247,7 +314,9 @@ public partial class ProjectManagerWindow : Window
         StepsList.SelectedItem = step;
     }
 
-    private void Save_Click(object sender, RoutedEventArgs e)
+    private void Save_Click(object sender, RoutedEventArgs e) => SaveDraft();
+
+    private bool SaveDraft()
     {
         try
         {
@@ -277,16 +346,17 @@ public partial class ProjectManagerWindow : Window
             DockPanel.SetDock(buttons, Dock.Bottom); panel.Children.Add(buttons);
             panel.Children.Add(new TextBox { Text = summary.ToString(), IsReadOnly = true, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
             review.Content = panel;
-            if (review.ShowDialog() != true) return;
+            if (review.ShowDialog() != true) return false;
             var result = adapter.Save(draft);
-            if (!result.Saved) { ErrorsBox.Text = string.Join(Environment.NewLine, result.Errors); return; }
+            if (!result.Saved) { ErrorsBox.Text = string.Join(Environment.NewLine, result.Errors); return false; }
             revision = null;
             projectId = result.Id;
             LoadDraft(adapter.Load(result.Id!));
             RefreshProjects();
             if (string.IsNullOrEmpty(ErrorsBox.Text)) ErrorsBox.Text = "Configuration saved.";
+            return true;
         }
-        catch (Exception ex) { ErrorsBox.Text = ex.Message; }
+        catch (Exception ex) { ErrorsBox.Text = ex.Message; return false; }
     }
 
     private void Close_Click(object sender, RoutedEventArgs e) => Close();
