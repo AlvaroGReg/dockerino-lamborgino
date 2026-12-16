@@ -85,6 +85,12 @@ acceptance evidence is still outstanding.
   columns. Collapsing project tools hides that column and leaves a restore
   control in the project-list header. Collapsing the project list hides its
   contents but leaves a narrow rail with a visible restore control.
+- **UI-019 — Project folders (Planned).** Allow projects to be grouped inside
+  folders in the project-list column. Folders can be expanded and collapsed to
+  reduce visual clutter. A folder displays colored status indicators when a
+  contained project has running terminals, including while the folder is
+  collapsed. Folder hierarchy, management, persistence, and the precise
+  aggregation of multiple terminal states remain to be defined.
 
 ## 3. Application options and CLI activation
 
@@ -137,6 +143,9 @@ acceptance evidence is still outstanding.
      minimize and hide retain their distinct behavior.
 14. Verify Alt+Tab excludes the floating launcher while the visible dashboard
     remains selectable, and that clicking the launcher still opens the dashboard.
+15. After `UI-019` is implemented, verify projects can be grouped in folders,
+    folders expand and collapse, and a collapsed folder displays colored status
+    indicators for contained projects with running terminals.
 
 ## 5. Verification references and gaps
 
