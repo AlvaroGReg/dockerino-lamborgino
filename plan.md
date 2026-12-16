@@ -65,15 +65,53 @@ performance acceptance. The automated test pass alone does not establish
   current edit-protection and configuration-navigation changes.
 - Re-run relevant UI and regression checks after any 1.2.0 correction; record
   the tested commit, environment, exact command/scenario, result, and evidence.
-- Resolve the release-version metadata discrepancy before producing final
-  artifacts: `Directory.Build.props` currently declares `1.1.0`, while the
-  branch and prior installer build evidence target `1.2.0-beta`. Confirm the
-  intended assembly/CLI version and update it or document why it intentionally
-  differs.
+- Keep assembly/package version metadata aligned with the active beta release;
+  the 1.2.0-beta.2 correction and observed CLI assembly version are recorded
+  below.
 - Keep installation, upgrade, uninstall, dependency/PATH, and clean-machine
   checks separate from build/automated test results. Consult
   [quality and delivery](specs/quality-and-delivery.md) for the applicable
   acceptance scenarios.
+
+### Beta.2 build correction
+
+On 2026-12-16, `dotnet build DockerinoLamborgino.sln -c Debug` succeeded with
+zero warnings and errors on Windows 10.0.26300 x64 with .NET SDK 11.0.101.
+`dotnet run --project .\src\DockerinoLamborgino.App.csproj` failed because that
+file does not exist: the WPF project file is
+`src\DockerinoLamborgino.App\DockerinoLamborgino.App.csproj`. This was a
+project-path invocation error, not a solution compilation failure. The README
+now distinguishes the valid command from the invalid shortened path.
+
+`Directory.Build.props` declared version `1.1.0`, inconsistent with the active
+1.2.0 beta release. It now declares `1.2.0-beta.2`. On Windows 10.0.26300 x64
+with PowerShell 7.7.1, .NET SDK 11.0.101 and Inno Setup 7.1.1, the repeatable
+verification command passed at source revision `aaa50bb60b1f0c2d00d70013020767669edf45ab`
+with these uncommitted changes included:
+
+- Debug and Release builds completed with zero warnings/errors; 94 Core, 15
+  Terminal and 1 local command-server tests passed, with no failures or skips.
+- Standalone app sequence and Git panel selection checks passed.
+- The corrected `dotnet run --project
+  .\src\DockerinoLamborgino.App\DockerinoLamborgino.App.csproj` started the app.
+  The self-contained packaged app also started with isolated project storage.
+- The published CLI's `--version` output is `1.2.0.0` (assembly version; the
+  CLI reports `Assembly.GetName().Version`, which does not include prerelease
+  labels).
+- `pwsh -NoProfile -File scripts/build-installer.ps1 -Version 1.2.0-beta.2
+  -OutputRoot artifacts/release/1.2.0-beta.2-rebuilt-20261216 -Compiler
+  "$env:LOCALAPPDATA\Programs\Inno Setup 7\ISCC.exe"` succeeded. The unsigned
+  installer is
+  `artifacts/release/1.2.0-beta.2-rebuilt-20261216/installer/DockerinoLamborgino-Setup-1.2.0-beta.2-win-x64.exe`
+  (68,970,061 bytes), SHA-256
+  `D6A03F0B8E1397C0D40EB637A384A14FE4A5F71C9CF1C525E0021807E2ECC75C`.
+
+Verification evidence is under
+`artifacts/verification/20261216-143758-9cf2b35b7b804b338a116c60c14ebf6d/`.
+The pre-existing `artifacts/release/1.2.0-beta.2` directory was preserved.
+The installer was built but not installed; installation/upgrade/uninstall,
+dependency/PATH, and clean-machine acceptance remain open. A successful build
+and app startup do not close those release gates.
 
 Historical verification for earlier versions is retained below for traceability.
 

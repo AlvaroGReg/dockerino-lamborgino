@@ -71,6 +71,11 @@ dotnet build DockerinoLamborgino.sln -c Debug
 dotnet run --project .\src\DockerinoLamborgino.App\DockerinoLamborgino.App.csproj
 ```
 
+The application project file is inside the `src\DockerinoLamborgino.App`
+directory. Passing `.\src\DockerinoLamborgino.App.csproj` instead points to a
+nonexistent file and makes `dotnet run` report that the supplied path does not
+exist.
+
 The app starts with its floating launcher; open the dashboard from that
 launcher. To run the CLI from source instead:
 
@@ -146,12 +151,14 @@ ARM64 packaging is deferred. See
 To build the installer from source with the .NET 10 SDK and Inno Setup 7:
 
 ```powershell
-.\scripts\build-installer.ps1 -Version 0.1.0
+.\scripts\build-installer.ps1 -Version 1.2.0-beta.2 `
+  -OutputRoot .\artifacts\release\1.2.0-beta.2-new-build
 ```
 
-The script creates a new `artifacts\release\0.1.0` directory and refuses to
-overwrite an existing output directory. Pass `-Compiler <path-to-ISCC.exe>`
-when the compiler is not on `PATH` or in the default per-user location.
+The script refuses to overwrite an existing output directory; choose a new
+`-OutputRoot` when rebuilding the same version. Pass
+`-Compiler <path-to-ISCC.exe>` when the compiler is not on `PATH` or in the
+default per-user location.
 The installer is not signed. Direct installation does not automatically
 install Git or PowerShell 7.
 
