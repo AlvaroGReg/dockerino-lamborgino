@@ -47,6 +47,21 @@ This run independently verifies the automated checks listed above; it does not
 record interactive desktop or installer acceptance scenarios. The user's
 release-completion confirmation remains the record for those tests.
 
+### Version 1.2.0 installer build
+
+On 2026-12-17, after commit `001875da4bd7d82fba6eae79def17a7d601859c0` was
+pushed, `pwsh -NoProfile -File scripts/build-installer.ps1 -Version 1.2.0`
+completed successfully on Windows 10.0.26300 x64 with .NET SDK 11.0.101 and
+Inno Setup 7.1.1. The published CLI reported assembly version `1.2.0.0`.
+
+- Installer:
+  `artifacts/release/1.2.0/installer/DockerinoLamborgino-Setup-1.2.0-win-x64.exe`
+- Size: 68,960,869 bytes.
+- SHA-256: `565C741FA9082308FA54C4F8FE0AD0E235B4E7C39D0621A49955AACA6E31A39B`.
+
+The installer is unsigned. It was built locally, not installed or publicly
+published; this build does not itself verify installation, upgrade, or uninstall.
+
 Testing for previous versions was also confirmed complete by the user; their
 results are historical and are not active release gates.
 
