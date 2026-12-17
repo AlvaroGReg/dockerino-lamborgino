@@ -59,8 +59,14 @@ Inno Setup 7.1.1. The published CLI reported assembly version `1.2.0.0`.
 - Size: 68,960,869 bytes.
 - SHA-256: `565C741FA9082308FA54C4F8FE0AD0E235B4E7C39D0621A49955AACA6E31A39B`.
 
-The installer is unsigned. It was built locally, not installed or publicly
-published; this build does not itself verify installation, upgrade, or uninstall.
+The installer is unsigned. It was published as the stable GitHub release
+[v1.2.0](https://github.com/AlvaroGReg/dockerino-lamborgino/releases/tag/v1.2.0)
+on 2026-12-17. The uploaded
+[installer asset](https://github.com/AlvaroGReg/dockerino-lamborgino/releases/download/v1.2.0/DockerinoLamborgino-Setup-1.2.0-win-x64.exe)
+was downloaded from GitHub and its SHA-256 matched the local build:
+`565C741FA9082308FA54C4F8FE0AD0E235B4E7C39D0621A49955AACA6E31A39B`.
+This verifies the published file's integrity, not installation, upgrade, or
+uninstall behavior.
 
 Testing for previous versions was also confirmed complete by the user; their
 results are historical and are not active release gates.

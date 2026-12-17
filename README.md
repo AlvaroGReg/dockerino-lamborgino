@@ -140,13 +140,13 @@ external requirements for their respective features in both variants.
 
 ## Planned Windows installation
 
-The intended distribution is a Windows x64 installer containing both the app
-and CLI with .NET included. PowerShell 7 and Git will remain external
-dependencies. An Inno Setup installer can be built locally. The current
-1.2.0 release tests have been completed, as confirmed by the user; the available
-test record and evidence limits are documented in the
-[development plan](plan.md). No WinGet package has been published. Windows
-ARM64 packaging is deferred. See
+The Windows x64 installer contains both the app and CLI with .NET included.
+PowerShell 7 and Git remain external dependencies. The
+[1.2.0 installer is available in GitHub Releases](https://github.com/AlvaroGReg/dockerino-lamborgino/releases/tag/v1.2.0);
+it is unsigned. The 1.2.0 release tests were confirmed complete by the user;
+the test record and evidence limits are documented in the [development
+plan](plan.md). No WinGet package has been published. Windows ARM64 packaging
+is deferred. See
 [quality and delivery](specs/quality-and-delivery.md) for requirements.
 
 To build the installer from source with the .NET 10 SDK and Inno Setup 7:
