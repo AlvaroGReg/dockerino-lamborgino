@@ -15,25 +15,50 @@ Implementation status is not the same as verification or user acceptance.
 Update this file only when supported by code, test results, or recorded user
 feedback.
 
-## Current phase: version 1.2.0 verification and corrections
+## Completed release: version 1.2.0
 
-The project is in the verification and correction phase for version 1.2.0.
-The user has confirmed that testing for previous versions is complete; those
-results are historical and are not active release gates for this phase. Do not
-carry forward old open items as current without checking whether they apply to
-1.2.0.
+On 2026-12-17, the user confirmed that version 1.2.0 testing was completed and
+closed the release. This is a user-reported completion, not a newly reproduced
+verification run. The confirmation did not include a final tested revision,
+individual scenarios, environment/tool versions, or evidence locations; the
+repository therefore does not claim independent verification of those details.
+The last detailed verification record available below is the 2026-12-16 beta.2
+snapshot and must not be mistaken for the final release test run.
 
-The current branch is `v1.2.0/beta` at `b8011a652d1deb92213deb16271d4bd548da9b34`.
-Recent 1.2.0 work includes excluding the floating launcher from Alt+Tab,
+The source version metadata is now `1.2.0`. WinGet distribution remains future
+work. This release closure does not claim that every separately specified
+performance or packaging criterion has a detailed, auditable evidence record.
+
+### Automated verification run on 2026-12-17
+
+`pwsh -NoProfile -File scripts/verify-windows.ps1` passed at baseline revision
+`740a7c2420d207e1d4ce8c091666283bf2b164f5`, with the 1.2.0 version metadata
+and documentation updates uncommitted. Environment: Windows 10.0.26300 x64,
+PowerShell 7.7.1, .NET SDK 11.0.101, and Git 2.56.1.windows.2.
+
+- Locked restore and Debug/Release solution builds passed with zero warnings
+  and errors.
+- 94 Core, 15 Terminal, and 1 local command-server xUnit tests passed; none
+  failed or were skipped.
+- Standalone app sequence and Git panel selection checks passed.
+- Evidence: `artifacts/verification/20261217-132413-fe7a85788bab4653949dbc3939bcb7fc/`.
+
+This run independently verifies the automated checks listed above; it does not
+record interactive desktop or installer acceptance scenarios. The user's
+release-completion confirmation remains the record for those tests.
+
+Testing for previous versions was also confirmed complete by the user; their
+results are historical and are not active release gates.
+
+The beta implementation included excluding the floating launcher from Alt+Tab,
 project-configuration edit protection/navigation, and single-level project
-folders (`UI-019`). Core layout tests and interactive UI smoke scripts exist;
-those UI flows are not covered by the automated run recorded below.
+folders (`UI-019`).
 
-### Current automated verification
+### Detailed verification record before release closure
 
 On 2026-12-16, `pwsh -NoProfile -File scripts/verify-windows.ps1` passed against
-the current branch commit, with the documentation working tree dirty only for
-`README.md` at the time of the run. Environment: Windows 10.0.26300 x64,
+the then-current beta branch commit, with the documentation working tree dirty
+only for `README.md` at the time of the run. Environment: Windows 10.0.26300 x64,
 PowerShell 7.7.1, .NET SDK 11.0.101, Git 2.56.1. Results:
 
 - Debug and Release solution builds completed with zero warnings and errors.
@@ -46,12 +71,13 @@ PowerShell 7.7.1, .NET SDK 11.0.101, Git 2.56.1. Results:
   launcher activation.
 - Evidence: `artifacts/verification/20261216-142019-e71fbd863621412a85a1956842d69fe7/`.
 
-This run does not include interactive desktop acceptance, installer
+This recorded run did not include interactive desktop acceptance, installer
 installation/upgrade/uninstall, clean-machine dependency checks, or an end-to-end
-performance acceptance. The automated test pass alone does not establish
-1.2.0 release readiness.
+performance acceptance. The user's subsequent confirmation above records that
+the release tests were completed, but supplies no run-specific results to amend
+this historical record.
 
-### Current verification and correction checklist
+### Checklist status at the 2026-12-16 snapshot (historical)
 
 - Verify interactively that Alt+Tab excludes the launcher while the dashboard
   remains selectable and launcher activation still opens it. The native-style
@@ -109,9 +135,10 @@ with these uncommitted changes included:
 Verification evidence is under
 `artifacts/verification/20261216-143758-9cf2b35b7b804b338a116c60c14ebf6d/`.
 The pre-existing `artifacts/release/1.2.0-beta.2` directory was preserved.
-The installer was built but not installed; installation/upgrade/uninstall,
-dependency/PATH, and clean-machine acceptance remain open. A successful build
-and app startup do not close those release gates.
+At this 2026-12-16 snapshot, the installer had been built but not installed and
+installation/upgrade/uninstall, dependency/PATH, and clean-machine acceptance
+had not been recorded. This is historical status; the user's 2026-12-17 release
+closure confirmation is recorded above, without detailed scenario evidence.
 
 Historical verification for earlier versions is retained below for traceability.
 
@@ -306,10 +333,9 @@ and actual sign-in startup of those newer builds have not been verified.
 
 Testing for previous versions is complete, as confirmed by the user. Historical
 per-run logs above are retained as evidence of what was tested at the time, not
-as a current list of open work. Current 1.2.0 checks and corrections are tracked
-only in the [current phase](#current-phase-version-120-verification-and-corrections)
-section. WinGet distribution remains planned and is not part of this phase unless
-the release scope is explicitly changed.
+as a current list of open work. Version 1.2.0 closure is recorded in the
+[completed release](#completed-release-version-120) section. WinGet distribution
+remains planned and was not part of this release.
 
 ## Change workflow
 

@@ -36,4 +36,4 @@ checks closed-tab output and followers for both session types. Further release
 verification from that milestone is recorded in the historical
 [1.1.0 plan](../../plan.md#version-110-consolidation). Current release checks
 are tracked in the
-[active phase](../../plan.md#current-phase-version-120-verification-and-corrections).
+[completed 1.2.0 release record](../../plan.md#completed-release-version-120).

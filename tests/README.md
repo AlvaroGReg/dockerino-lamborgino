@@ -60,8 +60,8 @@ The Windows GitHub Actions workflow runs this same entry point on pushes, pull
 requests, and manual dispatches. It uploads available evidence even on failure
 and retains it for 30 days; an artifact's presence does not mean the run passed.
 CI evidence is tied to the checked-out revision in the transcript; the
-[current phase](../plan.md#current-phase-version-120-verification-and-corrections)
-records local and release-specific status.
+[release record](../plan.md#completed-release-version-120) records local and
+release-specific status.
 Neither local nor CI execution includes
 the interactive desktop or clean-machine packaging gates below.
 
@@ -144,8 +144,8 @@ is limited to the stated scenario, not every aspect of the requirement.
 | `RUN-019`, `REL-033` | Real application contextual and explicit reset with an independent session: `UiSmoke/ResetIntegration.ps1` (interactive desktop, separately invoked). |
 | `RUN-010`, `REL-033` | Real keyboard Tab/focus behavior: `TerminalTabIntegration` (interactive desktop, separately invoked); this alone does not verify all terminal behaviors. |
 
-The [current phase](../plan.md#current-phase-version-120-verification-and-corrections)
-owns active status and evidence. A local xUnit pass does not close interactive
+The [release record](../plan.md#completed-release-version-120) owns release
+status and evidence. A local xUnit pass does not close interactive
 or packaging checks. Consult the boundaries above before treating a scenario as
 complete.
 

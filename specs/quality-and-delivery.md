@@ -50,24 +50,26 @@
 - **REL-024 — In-memory runtime state.** Active launches, sessions, and output
   are not persisted across app restarts. Project configuration and dashboard
   ordering are persisted.
-- **REL-025 — Windows installer (Partially implemented; release verification
-  open).** Distribute the desktop application
+- **REL-025 — Windows installer (Partially implemented; 1.2.0 verification
+  completion user-reported).** Distribute the desktop application
   and CLI together in one Windows x64 installer, with .NET 10 included so a
   separate .NET installation is not required. Make `dockerino` available from
   a new terminal and ensure the application and CLI can locate each other.
   PowerShell 7 and Git are external dependencies, not bundled components.
   Windows ARM64 packaging is deferred.
-  An initial Inno Setup installer and publish/build scripts exist; clean-machine
-  and full installation/upgrade acceptance remain open in [plan.md](../plan.md).
+  An initial Inno Setup installer and publish/build scripts exist. The user
+  confirmed completion of 1.2.0 testing on 2026-12-17; detailed scenario results
+  were not provided in the repository. See the release record in
+  [plan.md](../plan.md#completed-release-version-120).
 - **REL-026 — WinGet distribution and upgrades (Planned).** Publish the
   installer through WinGet and distribute subsequent versions as WinGet
   upgrades under `AlvaroGReg.DockerinoLamborgino`, subject to repository
   acceptance. Declare `Microsoft.PowerShell` and `Git.Git` as package
   dependencies; verify detection and installation behavior. Do not rely on
   automatic updates being enabled on the user's computer.
-  This remains future delivery work and is outside the current 1.2.0
-  verification/correction phase unless its release scope is explicitly changed.
-- **REL-027 — Upgrade safety (Partially implemented; acceptance open).** An
+  This remains future delivery work and was outside the closed 1.2.0 release.
+- **REL-027 — Upgrade safety (Partially implemented; 1.2.0 verification
+  completion user-reported).** An
   upgrade replaces the installed
   application and CLI without deleting user project configuration or dashboard
   ordering. If the app is running, ask the user to close it before an interactive
@@ -75,8 +77,10 @@
   detached Docker containers. For a non-interactive upgrade, fail safely with
   an actionable result rather than closing the app or waiting for input.
   Unattended upgrades must succeed when the app is not running.
-  The installer includes running-app guards and detached-container guidance;
-  their integrated acceptance remains incomplete.
+  The installer includes running-app guards and detached-container guidance.
+  The user confirmed completion of 1.2.0 testing on 2026-12-17; detailed
+  scenario results were not provided in the repository. See the release record
+  in [plan.md](../plan.md#completed-release-version-120).
 
 ## 4. Verification policy
 
@@ -104,7 +108,7 @@
   before/after allocation and latency measurements, including large histories,
   no-new-output polling, and concurrent followers. An in-process benchmark and
   provisional budgets exist; end-to-end performance acceptance remains open.
-  See the [development plan](../plan.md#current-phase-version-120-verification-and-corrections).
+  See the [development plan](../plan.md#completed-release-version-120).
 
 ## 5. Out of scope
 
@@ -142,6 +146,5 @@
    uninstallation on a representative clean Windows x64 system. Exercise
    upgrade while the app is running and unattended installation and upgrade.
 
-The [current release phase](../plan.md#current-phase-version-120-verification-and-corrections)
-tracks applicable packaging and verification checks. WinGet distribution
-remains planned separately.
+The [completed release record](../plan.md#completed-release-version-120)
+documents 1.2.0 testing status. WinGet distribution remains planned separately.

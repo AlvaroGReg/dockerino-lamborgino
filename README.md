@@ -143,16 +143,16 @@ external requirements for their respective features in both variants.
 The intended distribution is a Windows x64 installer containing both the app
 and CLI with .NET included. PowerShell 7 and Git will remain external
 dependencies. An Inno Setup installer can be built locally. The current
-1.2.0-specific packaging evidence and remaining checks are tracked in the
-[development plan](plan.md); no WinGet package has been published. Windows
+1.2.0 release tests have been completed, as confirmed by the user; the available
+test record and evidence limits are documented in the
+[development plan](plan.md). No WinGet package has been published. Windows
 ARM64 packaging is deferred. See
 [quality and delivery](specs/quality-and-delivery.md) for requirements.
 
 To build the installer from source with the .NET 10 SDK and Inno Setup 7:
 
 ```powershell
-.\scripts\build-installer.ps1 -Version 1.2.0-beta.2 `
-  -OutputRoot .\artifacts\release\1.2.0-beta.2-new-build
+.\scripts\build-installer.ps1 -Version 1.2.0
 ```
 
 The script refuses to overwrite an existing output directory; choose a new
@@ -375,10 +375,10 @@ for starting sessions and red for failures; project rows also use green for
 running project terminals. Project and launcher summaries clear when their
 relevant sessions no longer need attention.
 
-The project is in the **version 1.2.0 verification and correction phase**.
-Verification for previous versions is complete; the current branch still has
-release-specific checks to finish. See the [current phase and evidence](plan.md#current-phase-version-120-verification-and-corrections)
-for the status of the 1.2.0 work. WinGet remains future distribution work.
+**Version 1.2.0 testing is complete and the release is closed**, as confirmed
+by the user on 2026-12-17. See the [release record](plan.md#completed-release-version-120)
+for the confirmation and the limits of the recorded evidence. WinGet remains
+future distribution work.
 
 The terminal integration uses EasyWindowsTerminalControl 1.0.38 (declared MIT)
 and depends directly on CI.Microsoft.Terminal.Wpf and

@@ -173,6 +173,7 @@ Window/session smoke coverage is in
 `tests/UiSmoke/WindowAndTerminalSessionsUiSmoke.ps1`. Project-folder persistence
 and layout behavior are covered by
 `tests/DockerinoLamborgino.Core.Tests/ProjectLayoutTests.cs`; an interactive
-folder smoke test is available at `tests/UiSmoke/ProjectFoldersUiSmoke.ps1` but
-has not been recorded as run for the current release phase. Current acceptance
-gaps and evidence belong in `plan.md`.
+folder smoke test is available at `tests/UiSmoke/ProjectFoldersUiSmoke.ps1`.
+Although the user confirmed overall 1.2.0 testing completion, this specific
+script's execution is not independently documented. The release record and
+evidence limits belong in `plan.md`.

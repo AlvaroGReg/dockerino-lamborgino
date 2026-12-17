@@ -4,7 +4,7 @@
 fast-forward-only pull are implemented. Operation-scoped resource isolation and
 selection-consistent refresh have deterministic regression coverage. Current
 release verification status is tracked in the
-[development plan](../plan.md#current-phase-version-120-verification-and-corrections).
+[development plan](../plan.md#completed-release-version-120).
 
 ## 1. Repository association and visibility
 

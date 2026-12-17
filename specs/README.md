@@ -24,8 +24,8 @@ product behavior. The implementation and its tests should conform to them.
 - A requirement marked **Open** or **Planned** is not a claim about current
   behavior. Historical decisions and their rationale live in
   [decisions.md](../decisions.md); they do not override these specs.
-- The [current release phase](../plan.md#current-phase-version-120-verification-and-corrections)
-  records 1.2.0 verification and correction status. Prior-release evidence is
+- The [completed release](../plan.md#completed-release-version-120) section
+  records 1.2.0 closure and its user-reported test status. Prior-release evidence is
   historical and does not replace current release checks. Known implementation
   gaps are labeled here without weakening the required behavior to match a
   defect. A requirement's verification note is not by itself an active release
