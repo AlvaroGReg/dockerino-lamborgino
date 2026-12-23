@@ -127,7 +127,9 @@ still outstanding.
   contraste**, and **Oscuro suave** presets, with **Oscuro suave** selected for
   a first installation and used to recover invalid appearance settings.
   **Predeterminado** represents the pre-feature terminal appearance. Allow
-  choosing an installed font family, selecting a font size from 10 through 28
+  choosing an installed font family, with each option showing its name in the
+  interface font and the sample `Dockerino-Lamborgino123!` in that family;
+  selecting a font size from 10 through 28
   in steps of one, and customizing foreground and background colors with
   validated `#RRGGBB` values and visible swatches. Do not reject custom colors
   based on contrast. Preserve settings outside the appearance group when

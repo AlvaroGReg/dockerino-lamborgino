@@ -161,6 +161,25 @@ internal static class Program
                         await WaitUntil(() => options.AppearancePreset.IsVisible, "Themes controls");
                         if (options.StartWithWindowsCheckBox.IsVisible || options.TerminalWorkingDirectoryTextBox.IsVisible)
                             throw new Exception("System controls are visible on the Themes tab.");
+                        var fonts = options.AppearanceFont.Items.OfType<string>().Take(2).ToArray();
+                        if (fonts.Length == 0) throw new Exception("No installed fonts were available to test the selector.");
+                        foreach (var font in fonts)
+                        {
+                            if (options.AppearanceFont.ItemTemplate.LoadContent() is not System.Windows.Controls.Grid preview ||
+                                preview.Children.Count != 2 ||
+                                preview.Children[0] is not System.Windows.Controls.TextBlock name ||
+                                preview.Children[1] is not System.Windows.Controls.TextBlock sample)
+                                throw new Exception("Font selector does not provide both a name and a sample.");
+                            preview.DataContext = font;
+                            await options.Dispatcher.InvokeAsync(() => { }, System.Windows.Threading.DispatcherPriority.ContextIdle);
+                            if (name.Text != font || sample.Text != "Dockerino-Lamborgino123!" ||
+                                !string.Equals(sample.FontFamily.Source, font, StringComparison.OrdinalIgnoreCase))
+                                throw new Exception($"Font selector preview mismatch for {font}: name='{name.Text}', sample='{sample.Text}', family='{sample.FontFamily.Source}'.");
+                        }
+                        var selectedFont = fonts[0];
+                        options.AppearanceFont.SelectedItem = selectedFont;
+                        if (!Equals(options.AppearanceFont.SelectedItem, selectedFont))
+                            throw new Exception("Font selector no longer retains the selected font family.");
                         options.AppearancePreset.SelectedIndex = 2;
                         if (options.ForegroundColor.Text != "#FFFFFF" || options.BackgroundColor.Text != "#000000")
                             throw new Exception("Selecting Alto contraste did not restore its colors.");
@@ -172,7 +191,7 @@ internal static class Program
                         if (options.TerminalWorkingDirectoryTextBox.Text != @"C:\Tab test" ||
                             !Equals(options.AppearanceSize.SelectedItem, 17))
                             throw new Exception("Switching tabs lost unsaved option edits.");
-                        Console.WriteLine("PASS: options tabs separate controls and retain unsaved edits; preset editing selects Personalizado.");
+                        Console.WriteLine("PASS: font selector shows the name and a sample in each tested font; options tabs retain edits.");
                     }
                     finally { options.Close(); }
                 });

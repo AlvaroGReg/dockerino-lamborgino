@@ -171,7 +171,8 @@ ClearType foreground evidence, resets, a font-family rendering comparison when
 Courier New is installed, and grid dimensions after a font-size change. It
 also checks the **Sistem** and **Themes** tabs, preservation of unsaved edits
 when switching tabs, and that selecting Alto contraste populates its colors and
-editing the size selects Personalizado. A nonzero exit indicates at least one check failed;
+editing the size selects Personalizado. It checks the font selector's name,
+sample text and bound font for up to two installed families. A nonzero exit indicates at least one check failed;
 this is an investigative experiment, not full acceptance coverage. It does not
 test Save/Cancel, persistence through the UI, installed font fallback, ANSI
 foregrounds, or per-monitor DPI. It is not run by `dotnet test` or

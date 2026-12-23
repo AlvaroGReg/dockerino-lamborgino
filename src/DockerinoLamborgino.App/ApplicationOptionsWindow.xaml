@@ -91,7 +91,30 @@
                                 <ComboBoxItem Content="Personalizado" Tag="custom"/>
                             </ComboBox>
                             <TextBlock Text="Installed font family"/>
-                            <ComboBox x:Name="AppearanceFont" AutomationProperties.Name="Terminal font family" SelectionChanged="AppearanceField_Changed" Margin="0,4,0,8"/>
+                            <ComboBox x:Name="AppearanceFont" AutomationProperties.Name="Terminal font family"
+                                      SelectionChanged="AppearanceField_Changed" Margin="0,4,0,8"
+                                      ScrollViewer.CanContentScroll="True"
+                                      VirtualizingPanel.IsVirtualizing="True"
+                                      VirtualizingPanel.VirtualizationMode="Recycling">
+                                <ComboBox.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <VirtualizingStackPanel/>
+                                    </ItemsPanelTemplate>
+                                </ComboBox.ItemsPanel>
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="150"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding}" TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
+                                            <TextBlock Grid.Column="1" Text="Dockerino-Lamborgino123!"
+                                                       FontFamily="{Binding}" TextTrimming="CharacterEllipsis"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
                             <TextBlock Text="Font size (points)"/>
                             <ComboBox x:Name="AppearanceSize" AutomationProperties.Name="Terminal font size in points" SelectionChanged="AppearanceField_Changed" Margin="0,4,0,8"/>
                             <TextBlock Text="Foreground (#RRGGBB)"/>

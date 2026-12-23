@@ -223,6 +223,9 @@ Dockerino Lamborgino with Windows** option starts the application when the
 current Windows user signs in. It does not select a project or run any configured
 actions or processes.
 
+The terminal font selector shows each installed family's name and a
+`Dockerino-Lamborgino123!` sample in that font.
+
 Terminal foreground and background are defaults: programs can still request
 explicit ANSI or RGB colors. The existing 16-color ANSI palette is preserved
 and is not currently editable in the application. An explicit color may have

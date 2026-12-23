@@ -41,8 +41,8 @@ does not identify the built source.
 - This is a local build, not a published release. Installation, upgrade,
   uninstall and clean-machine acceptance were not run.
 - This installer predates the subsequent **Sistem** and **Themes** options-tab
-  change and therefore does not contain it; a new installer build is needed to
-  distribute that change.
+  and font-preview changes and therefore does not contain them; a new installer
+  build is needed to distribute those changes.
 
 After the options-tab change, on 2026-12-23 in the same Windows environment and
 base revision with uncommitted changes, the interactive
@@ -51,6 +51,18 @@ check passed, including tab separation and retention of unsaved edits when
 switching tabs. `dotnet test DockerinoLamborgino.sln -c Release --no-restore
 --verbosity quiet` also passed (94 Core and 29 Terminal tests). Evidence is
 the command output; no interactive screenshot or report was retained.
+
+On 2026-12-23, Windows 10.0.26300 x64 with .NET SDK 11.0.101, base revision
+`435e00add65dca93e74c85a6daefe31b171976c7` plus uncommitted font-preview
+changes, the interactive `dotnet run --project
+tests/TerminalAppearanceFeasibility/TerminalAppearanceFeasibility.csproj -c
+Release` check passed, including the preview template for two installed fonts
+and selection retention. An earlier run of the same check passed the preview
+assertions but failed an ANSI red screen-pixel assertion; a subsequent run
+passed it. The cause was not established. The solution's `dotnet test
+DockerinoLamborgino.sln -c Release --no-restore --verbosity quiet` also passed
+(94 Core and 29 Terminal tests). Evidence is command output; no screenshots or
+test reports were retained.
 
 ## Post-1.2.0 change: terminal scrollback
 
