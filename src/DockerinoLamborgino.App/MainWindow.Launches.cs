@@ -145,7 +145,7 @@ public partial class MainWindow
             await window.Dispatcher.InvokeAsync(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
-                var view = new TerminalSessionView { Visibility = Visibility.Collapsed };
+                var view = new TerminalSessionView(window.ReadTerminalAppearance()) { Visibility = Visibility.Collapsed };
                 window.sessionOutput.TryAdd(request.SessionId, view.OutputHistory);
                 window.managedViews.Add(request.SessionId, view);
                 window.TerminalHost.Children.Add(view);

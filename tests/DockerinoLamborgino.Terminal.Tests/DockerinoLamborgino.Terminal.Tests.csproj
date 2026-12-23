@@ -18,5 +18,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/DockerinoLamborgino.Terminal/DockerinoLamborgino.Terminal.csproj" />
+    <Compile Include="../../src/DockerinoLamborgino.App/ApplicationOptionsStore.cs" Link="ApplicationOptionsStore.cs" />
+    <Compile Include="../../src/DockerinoLamborgino.App/TerminalAppearance.cs" Link="TerminalAppearance.cs" />
   </ItemGroup>
 </Project>

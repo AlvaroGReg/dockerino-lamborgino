@@ -29,7 +29,7 @@ product behavior. The implementation and its tests should conform to them.
   historical and does not replace current release checks. Known implementation
   gaps are labeled here without weakening the required behavior to match a
   defect. A requirement's verification note is not by itself an active release
-  gate; use `plan.md` for the checks that apply to 1.2.0.
+  gate; use `plan.md` for the active 1.3.0-beta.1 release checks.
 
 ## Specification index
 

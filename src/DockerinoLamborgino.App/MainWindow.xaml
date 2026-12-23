@@ -221,6 +221,7 @@
                 <Grid x:Name="TerminalPanel" Grid.Column="2" Visibility="Collapsed" Margin="14">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
                     <DockPanel Grid.Row="0" Margin="0,0,0,10">
@@ -273,7 +274,9 @@
                             </ListBox.ItemTemplate>
                         </ListBox>
                     </DockPanel>
-                    <Border Grid.Row="1" BorderBrush="#29413F" BorderThickness="1" CornerRadius="6" Background="#0B1416" ClipToBounds="True">
+                    <TextBlock x:Name="TerminalAppearanceWarning" Grid.Row="1" Foreground="#F0A99C"
+                               TextWrapping="Wrap" Margin="0,0,0,8"/>
+                    <Border Grid.Row="2" BorderBrush="#29413F" BorderThickness="1" CornerRadius="6" Background="#0B1416" ClipToBounds="True">
                         <Grid x:Name="TerminalHost"/>
                     </Border>
                 </Grid>

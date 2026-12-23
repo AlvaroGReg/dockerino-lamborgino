@@ -25,7 +25,9 @@ tests/
   UiSmoke/
                   Interactive Windows UI Automation smoke tests
   TerminalTabIntegration/
-                  Interactive real-terminal keyboard integration check
+                   Interactive real-terminal keyboard integration check
+  TerminalAppearanceFeasibility/
+                  Interactive renderer and ANSI feasibility experiment
 ```
 
 `UiSmoke/IsolatedApplicationShutdownSmoke.ps1` starts an isolated application
@@ -60,8 +62,9 @@ The Windows GitHub Actions workflow runs this same entry point on pushes, pull
 requests, and manual dispatches. It uploads available evidence even on failure
 and retains it for 30 days; an artifact's presence does not mean the run passed.
 CI evidence is tied to the checked-out revision in the transcript; the
-[release record](../plan.md#completed-release-version-120) records local and
-release-specific status.
+[active prerelease record](../plan.md#active-prerelease-130-beta1) records
+current local and release-specific status. The
+[1.2.0 release record](../plan.md#completed-release-version-120) is historical.
 Neither local nor CI execution includes
 the interactive desktop or clean-machine packaging gates below.
 
@@ -145,10 +148,34 @@ is limited to the stated scenario, not every aspect of the requirement.
 | `RUN-010`, `REL-033` | Real keyboard Tab/focus behavior: `TerminalTabIntegration` (interactive desktop, separately invoked); this alone does not verify all terminal behaviors. |
 | `RUN-036` | Windows Terminal documents a default `historySize` of 9,001; the wrapper does not expose an override. The interactive test that exceeds this limit and checks retained CLI output remains to be run. |
 
-The [release record](../plan.md#completed-release-version-120) owns release
-status and evidence. A local xUnit pass does not close interactive
+The [development plan](../plan.md) owns release status and evidence.
+A local xUnit pass does not close interactive
 or packaging checks. Consult the boundaries above before treating a scenario as
 complete.
+
+## Terminal appearance feasibility experiment
+
+Run separately on an interactive Windows desktop with .NET 10, PowerShell 7
+and ConPTY:
+
+```powershell
+dotnet run --project tests/TerminalAppearanceFeasibility/TerminalAppearanceFeasibility.csproj -c Release
+```
+
+This opens a temporarily topmost WPF window and samples actual screen pixels,
+so it must be visible and unobscured. It starts a real `TerminalSessionView`
+initially collapsed and applies appearance through the production adapter when
+shown. It checks all 16 ANSI backgrounds,
+256-color and true-color backgrounds, the default background, approximate
+ClearType foreground evidence, resets, a font-family rendering comparison when
+Courier New is installed, and grid dimensions after a font-size change. It
+also checks the **Sistem** and **Themes** tabs, preservation of unsaved edits
+when switching tabs, and that selecting Alto contraste populates its colors and
+editing the size selects Personalizado. A nonzero exit indicates at least one check failed;
+this is an investigative experiment, not full acceptance coverage. It does not
+test Save/Cancel, persistence through the UI, installed font fallback, ANSI
+foregrounds, or per-monitor DPI. It is not run by `dotnet test` or
+`verify-windows.ps1`.
 
 ## Launcher window style check
 

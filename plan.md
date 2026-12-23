@@ -4,6 +4,54 @@ The product contract and acceptance scenarios live in the
 [specifications](specs/README.md). This file tracks implementation sequencing,
 verified status, and remaining work; it is not a second requirements document.
 
+## Active prerelease: 1.3.0-beta.1
+
+The source version is `1.3.0-beta.1`. This prerelease includes the terminal
+appearance work described below and the post-1.2.0 scrollback change. The local
+installer build does not by itself establish release readiness or publication.
+Open checks include terminal appearance acceptance, the observed terminal
+shutdown race, scrollback runtime verification, and clean-machine installer,
+upgrade, uninstall, dependency, and interoperability checks. Historical 1.2.0
+verification below is not evidence that these current checks passed.
+
+On 2026-12-23, `pwsh -NoProfile -File scripts/verify-windows.ps1` passed
+on Windows 10.0.26300 x64 with .NET SDK 11.0.101 and PowerShell 7.7.1:
+locked restore, Debug and Release builds, 94 Core, 29 Terminal and one local
+command-server test, plus the standalone sequence and Git panel checks. The
+base revision was `125e3b7de6ece769d003cfb44858c8bfc3f08197` with uncommitted
+appearance and version changes; the revision alone does not identify the tested
+source. Transcript, TRX and coverage evidence:
+`artifacts/verification/20261223-145840-37c17220257c41e78667c425d97d4e85/`.
+This does not cover the separate interactive and clean-machine checks.
+
+On 2026-12-23, `pwsh -NoProfile -File scripts/build-installer.ps1 -Version
+1.3.0-beta.1` successfully published the self-contained Windows x64 app and CLI
+and compiled an installer with Inno Setup 7.1.1 on the same environment. The
+build used base revision `125e3b7de6ece769d003cfb44858c8bfc3f08197` with
+uncommitted source and documentation changes; the embedded revision alone
+does not identify the built source.
+
+- Installer: `artifacts/release/1.3.0-beta.1/installer/DockerinoLamborgino-Setup-1.3.0-beta.1-win-x64.exe`
+- Size: 68,962,741 bytes; SHA-256:
+  `A3A009E425BE5AEA01CF92784856736F9A1CACA4A3789B29464B3CC60A6125FD`.
+- The installer is unsigned. Its product version is `1.3.0-beta.1`; the published
+  app and CLI product versions include the prerelease plus the base revision.
+  The published CLI's `--version` reports the numeric assembly version
+  `1.3.0.0`, without the prerelease suffix; its `--help` also ran successfully.
+- This is a local build, not a published release. Installation, upgrade,
+  uninstall and clean-machine acceptance were not run.
+- This installer predates the subsequent **Sistem** and **Themes** options-tab
+  change and therefore does not contain it; a new installer build is needed to
+  distribute that change.
+
+After the options-tab change, on 2026-12-23 in the same Windows environment and
+base revision with uncommitted changes, the interactive
+`dotnet run --project tests/TerminalAppearanceFeasibility/TerminalAppearanceFeasibility.csproj -c Release`
+check passed, including tab separation and retention of unsaved edits when
+switching tabs. `dotnet test DockerinoLamborgino.sln -c Release --no-restore
+--verbosity quiet` also passed (94 Core and 29 Terminal tests). Evidence is
+the command output; no interactive screenshot or report was retained.
+
 ## Post-1.2.0 change: terminal scrollback
 
 The embedded Windows Terminal core uses its default 9,001-line visual scrollback
@@ -18,16 +66,51 @@ On 2026-12-23, `dotnet test DockerinoLamborgino.sln -c Release --no-restore
 and 15 Terminal tests passed, with none failed or skipped. This verifies the
 solution build and automated tests, not the interactive visual scrollback limit.
 
-## Proposed feature: terminal appearance configuration
+## Terminal appearance configuration
 
-**Status: specification written; implementation and technical investigation not
-started.** Normative behavior is defined in
+**Status: implemented; automated and interactive acceptance remains open.**
+Normative behavior is defined in
 [RUN-037](specs/launches-and-sessions.md#terminal-and-session-behavior) and
 [UI-023](specs/desktop-experience.md#application-options-and-cli-activation).
 Appearance settings do not change shell behavior, command output, or the CLI's
 retained session output.
 
-### Scope and proposed behavior
+On 2026-12-23, an interactive feasibility experiment on Windows, at base
+revision `125e3b7de6ece769d003cfb44858c8bfc3f08197` with uncommitted test
+changes, observed the pinned control rendering ANSI red, bright blue,
+256-color red and 24-bit backgrounds after `SetTheme`, and reducing its grid
+from 85×24 to 42×12 when the font size changed from 12 to 24. In that run,
+`SetTheme` alone did not produce the requested default background or a
+measurable requested foreground. Sending OSC 10/11 made the requested
+background visible while ANSI red remained unchanged; foreground measurement
+remained inconclusive in that initial experiment. A later run using the
+production adapter observed the requested background after `SGR 0` and a full
+reset, ANSI red after reset, and ClearType pixels compatible with the requested
+foreground; this is not an exact foreground-color measurement. The experiment is
+[`TerminalAppearanceFeasibility`](tests/README.md#terminal-appearance-feasibility-experiment).
+These observations are not full feature acceptance or a guarantee across DPI,
+fonts, resets, or terminal applications.
+
+On the same Windows environment and base revision with uncommitted changes,
+`dotnet run --project tests/TerminalAppearanceFeasibility/TerminalAppearanceFeasibility.csproj -c Release`
+passed after showing an initially collapsed production terminal: all 16 ANSI
+backgrounds, selected 256-color and RGB backgrounds, default background and
+reset, approximate foreground evidence, font-size grid change, a Consolas vs.
+Courier New pixel comparison, and preset/edit UI checks. Evidence is the
+command output; no screenshot or test report was retained.
+An earlier failed experiment closed its host window immediately after stopping
+the session and the process exited with a native access violation while
+`TermPTY.Start` was sending output. The experiment now keeps the window alive
+briefly after stopping; this is not proof that the underlying shutdown race is
+fixed. Reproduction and lifecycle investigation remain open.
+
+The initial implementation uses Consolas at 14 pt, `#CCCCCC` on `#0C0C0C`
+for **Predeterminado**; the same colors at 18 pt for **Texto grande**;
+14 pt `#FFFFFF` on `#000000` for **Alto contraste**; and 14 pt `#D9E8E6`
+on `#101A1D` for **Oscuro suave**. Predeterminado leaves the original
+control theme untouched. Visual acceptance and high-DPI verification remain open.
+
+### Scope
 
 - Provide **Predeterminado**, **Texto grande**, **Alto contraste**, and
   **Oscuro suave**. **Predeterminado** represents the pre-feature terminal
@@ -43,38 +126,19 @@ retained session output.
   corresponding **Oscuro suave** default and surface a warning without
   preventing terminal startup or discarding other valid application options.
 
-### Implementation sequence
+### Verification and remaining work
 
-1. **Validate terminal-control capabilities.** Inspect the pinned
-   EasyWindowsTerminalControl/Windows Terminal APIs and package source to find
-   supported configuration for font size, font family, foreground/background,
-   and ANSI preservation. Confirm how installed fonts can be enumerated and
-   settings passed to each terminal instance.
-   Record any wrapper limitation and compare extending/forking the adapter with
-   upgrading or replacing the package; do not assume Windows Terminal's
-   standalone settings automatically apply to the embedded control.
-2. **Define the settings model and preset values.** Map the specified behavior
-   to stable persisted fields, define exact values for each preset, and preserve
-   compatibility with existing `application-options.json` files. Define how
-   custom values are represented and how invalid or unavailable values produce
-   diagnostics and fall back.
-3. **Implement persistence and application-options UI.** Extend the existing
-   application options store and window with preset selection and custom
-   controls: an installed-font selector, bounded font-size selector, and
-   foreground/background hex fields with swatches. Make it clear when custom
-   values are active and provide a way to return to a preset.
-4. **Apply configuration at the terminal boundary.** Pass validated appearance
-   settings when creating every terminal session, independently of whether it
-   came from a configured launch or **New terminal**. Keep the existing
-   terminal adapter boundary so package-specific configuration does not spread
-   through the application.
-5. **Add automated and interactive verification.** Test defaults, every preset,
-   custom values, persistence across restart, legacy options-file loading,
-   invalid values, and consistent settings across session types. Manually
-   verify actual rendering, ANSI color preservation, font fallback, resizing,
-   and high-DPI behavior. Acceptance scenarios are RUN-037 and UI-023.
-6. **Update user documentation and record evidence.** When implemented, document
-   the options in the README and record only checks that have actually been run.
+On 2026-12-23, Windows 10.0.26300, .NET SDK 11.0.101, base revision
+`125e3b7de6ece769d003cfb44858c8bfc3f08197` with uncommitted changes,
+`dotnet test DockerinoLamborgino.sln -c Release --no-restore --verbosity quiet`
+passed: 94 Core and 29 Terminal tests. This includes fourteen appearance storage
+cases, not full WPF or session acceptance.
+
+Open: exercise every preset and session type, Save/Cancel and persisted settings
+through the UI; verify missing-font warnings, exact foreground rendering,
+Unicode, ANSI styles, window resizing, and per-monitor DPI on a real desktop.
+Investigate the shutdown observation above. Record the revision and evidence
+when those checks are run.
 
 ## Status vocabulary
 
@@ -97,8 +161,8 @@ repository therefore does not claim independent verification of those details.
 The last detailed verification record available below is the 2026-12-16 beta.2
 snapshot and must not be mistaken for the final release test run.
 
-The source version metadata is now `1.2.0`. WinGet distribution remains future
-work. This release closure does not claim that every separately specified
+At that release, the source version metadata was `1.2.0`. WinGet distribution
+remains future work. This release closure does not claim that every separately specified
 performance or packaging criterion has a detailed, auditable evidence record.
 
 ### Automated verification run on 2026-12-17

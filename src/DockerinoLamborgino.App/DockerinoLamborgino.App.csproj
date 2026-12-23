@@ -8,6 +8,7 @@
     <ApplicationIcon>..\..\assets\dockerino-lamborgino-icon.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="TerminalAppearanceFeasibility" />
     <Resource Include="..\..\assets\dockerino-lamborgino-icon.png" Link="Assets\dockerino-lamborgino-icon.png" />
     <ProjectReference Include="..\DockerinoLamborgino.Core\DockerinoLamborgino.Core.csproj" />
     <ProjectReference Include="..\DockerinoLamborgino.Terminal\DockerinoLamborgino.Terminal.csproj" />

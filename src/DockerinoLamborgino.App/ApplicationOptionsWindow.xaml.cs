@@ -1,5 +1,7 @@
 using System.IO;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
 
 namespace DockerinoLamborgino.App;
 
@@ -7,10 +9,26 @@ public partial class ApplicationOptionsWindow : Window
 {
     private readonly WindowsStartupSetting startupSetting = new();
     private readonly ApplicationOptionsStore applicationOptions = new();
+    private bool updatingAppearance;
 
     public ApplicationOptionsWindow()
     {
         InitializeComponent();
+        updatingAppearance = true;
+        AppearanceFont.ItemsSource = TerminalAppearanceFonts.Installed();
+        AppearanceSize.ItemsSource = Enumerable.Range(10, 19).ToArray();
+        try
+        {
+            var appearance = applicationOptions.GetTerminalAppearance(TerminalAppearanceFonts.IsInstalled);
+            SetAppearance(appearance.Appearance);
+            if (appearance.Warnings.Count > 0) StatusText.Text = string.Join(" ", appearance.Warnings);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Text.Json.JsonException or InvalidOperationException)
+        {
+            SetAppearance(TerminalAppearance.SoftDark);
+            StatusText.Text = $"Could not read terminal appearance: {ex.Message}";
+        }
+        updatingAppearance = false;
         try
         {
             TerminalWorkingDirectoryTextBox.Text = applicationOptions.GetTerminalWorkingDirectory();
@@ -38,7 +56,13 @@ public partial class ApplicationOptionsWindow : Window
     {
         try
         {
-            applicationOptions.SaveTerminalWorkingDirectory(TerminalWorkingDirectoryTextBox.Text);
+            if (AppearanceFont.SelectedItem is not string font || AppearanceSize.SelectedItem is not int size ||
+                !TerminalAppearance.IsColor(ForegroundColor.Text) || !TerminalAppearance.IsColor(BackgroundColor.Text))
+                throw new ArgumentException("Choose an installed font, size, and two colors in #RRGGBB format.");
+            var preset = (AppearancePreset.SelectedItem as ComboBoxItem)?.Tag as string ?? "custom";
+            var appearance = new TerminalAppearance(preset, font, size,
+                ForegroundColor.Text.ToUpperInvariant(), BackgroundColor.Text.ToUpperInvariant());
+            applicationOptions.SaveOptions(TerminalWorkingDirectoryTextBox.Text, appearance);
             startupSetting.SetEnabled(StartWithWindowsCheckBox.IsChecked == true);
             DialogResult = true;
         }
@@ -63,4 +87,51 @@ public partial class ApplicationOptionsWindow : Window
     }
 
     private void Cancel_Click(object sender, RoutedEventArgs e) => DialogResult = false;
+
+    private void SetAppearance(TerminalAppearance appearance)
+    {
+        AppearancePreset.SelectedItem = AppearancePreset.Items.OfType<ComboBoxItem>()
+            .First(item => (string)item.Tag == appearance.Preset);
+        AppearanceFont.SelectedItem = AppearanceFont.Items.OfType<string>()
+            .FirstOrDefault(name => string.Equals(name, appearance.FontFamily, StringComparison.OrdinalIgnoreCase));
+        AppearanceSize.SelectedItem = appearance.FontSize;
+        ForegroundColor.Text = appearance.Foreground;
+        BackgroundColor.Text = appearance.Background;
+        UpdateSwatches();
+    }
+
+    private void AppearancePreset_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (updatingAppearance || !IsInitialized) return;
+        var id = (AppearancePreset.SelectedItem as ComboBoxItem)?.Tag as string;
+        if (id is null || TerminalAppearance.PresetById(id) is not { } preset) return;
+        updatingAppearance = true;
+        SetAppearance(preset);
+        updatingAppearance = false;
+    }
+
+    private void AppearanceField_Changed(object sender, SelectionChangedEventArgs e) => MarkCustom();
+
+    private void AppearanceColor_Changed(object sender, TextChangedEventArgs e)
+    {
+        if (!IsInitialized) return;
+        UpdateSwatches();
+        MarkCustom();
+    }
+
+    private void MarkCustom()
+    {
+        if (updatingAppearance || !IsInitialized) return;
+        AppearancePreset.SelectedItem = AppearancePreset.Items.OfType<ComboBoxItem>()
+            .First(item => (string)item.Tag == "custom");
+    }
+
+    private void UpdateSwatches()
+    {
+        if (ForegroundSwatch is null || BackgroundSwatch is null) return;
+        ForegroundSwatch.Background = TerminalAppearance.IsColor(ForegroundColor.Text)
+            ? new SolidColorBrush((Color)ColorConverter.ConvertFromString(ForegroundColor.Text)!) : Brushes.Transparent;
+        BackgroundSwatch.Background = TerminalAppearance.IsColor(BackgroundColor.Text)
+            ? new SolidColorBrush((Color)ColorConverter.ConvertFromString(BackgroundColor.Text)!) : Brushes.Transparent;
+    }
 }

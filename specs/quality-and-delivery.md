@@ -50,8 +50,8 @@
 - **REL-024 — In-memory runtime state.** Active launches, sessions, and output
   are not persisted across app restarts. Project configuration and dashboard
   ordering are persisted.
-- **REL-025 — Windows installer (Partially implemented; 1.2.0 verification
-  completion user-reported).** Distribute the desktop application
+- **REL-025 — Windows installer (Partially implemented; current release
+  verification open).** Distribute the desktop application
   and CLI together in one Windows x64 installer, with .NET 10 included so a
   separate .NET installation is not required. Make `dockerino` available from
   a new terminal and ensure the application and CLI can locate each other.
@@ -68,8 +68,8 @@
   dependencies; verify detection and installation behavior. Do not rely on
   automatic updates being enabled on the user's computer.
   This remains future delivery work and was outside the closed 1.2.0 release.
-- **REL-027 — Upgrade safety (Partially implemented; 1.2.0 verification
-  completion user-reported).** An
+- **REL-027 — Upgrade safety (Partially implemented; current release
+  verification open).** An
   upgrade replaces the installed
   application and CLI without deleting user project configuration or dashboard
   ordering. If the app is running, ask the user to close it before an interactive

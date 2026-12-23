@@ -105,5 +105,5 @@ Automated service and Git command behavior is covered by
 `tests/DockerinoLamborgino.Core.Tests/Git/`. UI workflows are covered by
 `tests/UiSmoke/GitRepositoryManagementUiSmoke.ps1`. Authentication and some
 edge-case scenarios depend on the user's Git environment. Previous-version
-testing is reported complete; re-run these scenarios for 1.2.0 only when they
-are affected by a correction, and record any such release check in `plan.md`.
+testing is reported complete; use `plan.md` for current-release checks and
+record their results there.

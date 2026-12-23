@@ -61,7 +61,7 @@ configuration is planned, not implemented; see
   only to the rendered terminal view; session output retained for CLI inspection
   and following remains untruncated. See the [Windows Terminal history-size
   setting](https://learn.microsoft.com/en-us/windows/terminal/customize-settings/profile-advanced#history-size).
-- **RUN-037 — Terminal appearance (Planned).** Provide an application-level
+- **RUN-037 — Terminal appearance (Implemented; runtime acceptance open).** Provide an application-level
   setting for the current Windows user's embedded terminal sessions. Offer
   the **Predeterminado**, **Texto grande**, **Alto contraste**, and **Oscuro
   suave** presets. **Predeterminado** represents the terminal appearance that
@@ -176,8 +176,8 @@ Reservation, asynchronous acceptance, replay, and inspection outcomes are
 implemented. Earlier release notes identified gaps in deterministic
 acceptance-before-completion, failed response delivery, and integrated
 stop/tab-close race checks. The user has since confirmed that testing for
-previous versions is complete; those notes are historical, not active 1.2.0
-gates. Re-test these cases for 1.2.0 if a correction affects reset behavior.
+previous versions is complete; those notes are historical, not evidence for
+the current prerelease. Re-test cases affected by current changes.
 Current phase status is in [plan.md](../plan.md). The legacy anchor above is
 retained for existing links.
 

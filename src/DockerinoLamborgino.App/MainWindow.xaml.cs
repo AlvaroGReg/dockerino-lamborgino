@@ -433,7 +433,7 @@ public partial class MainWindow : Window
             return;
         }
 
-        var view = new TerminalSessionView { Visibility = Visibility.Collapsed };
+        var view = new TerminalSessionView(ReadTerminalAppearance()) { Visibility = Visibility.Collapsed };
         view.WorkingDirectory = workingDirectory;
         TerminalHost.Children.Add(view);
         Guid? sessionId = null;
@@ -474,6 +474,23 @@ public partial class MainWindow : Window
         SessionsList.SelectedItem = item;
         UpdateStatusIndicators();
         ShowTerminalPanel();
+    }
+
+    private TerminalAppearance ReadTerminalAppearance()
+    {
+        try
+        {
+            var result = applicationOptions.GetTerminalAppearance(TerminalAppearanceFonts.IsInstalled);
+            TerminalAppearanceWarning.Text = string.Join(" ", result.Warnings);
+            return result.Appearance;
+        }
+        catch (Exception ex) when (ex is UnauthorizedAccessException or System.Security.SecurityException or
+                                   InvalidOperationException or System.IO.IOException or
+                                   System.Text.Json.JsonException or ArgumentException or NotSupportedException)
+        {
+            TerminalAppearanceWarning.Text = $"Could not read terminal appearance; using Oscuro suave: {ex.Message}";
+            return TerminalAppearance.SoftDark;
+        }
     }
 
     private void SessionsList_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)

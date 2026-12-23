@@ -9,6 +9,7 @@ using DockerinoLamborgino.Core;
 using DockerinoLamborgino.Terminal;
 using EasyWindowsTerminalControl;
 using EasyWindowsTerminalControl.Internals;
+using Microsoft.Terminal.Wpf;
 
 namespace DockerinoLamborgino.App;
 
@@ -41,9 +42,14 @@ public sealed class TerminalSessionView : UserControl, IDisposable
     private bool _isStopped;
     private TerminalCommandSequence? _sequence;
     private HwndHost? _terminalHost;
+    private readonly TerminalAppearance? _appearance;
+    private bool _appearanceApplied;
 
-    public TerminalSessionView()
+    public TerminalSessionView() : this(null) { }
+
+    internal TerminalSessionView(TerminalAppearance? appearance)
     {
+        _appearance = appearance;
         // EasyWindowsTerminalControl does not override Windows Terminal's
         // historySize setting, whose default is 9001 scrollback lines.
         _terminal.StartupCommandLine = "pwsh.exe -NoLogo -NoProfile -NoExit";
@@ -51,6 +57,8 @@ public sealed class TerminalSessionView : UserControl, IDisposable
         Content = _terminal;
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
+        _terminal.Terminal.Loaded += OnTerminalLoaded;
+        _terminal.Terminal.LayoutUpdated += OnTerminalLayoutUpdated;
     }
 
     public event Action<string>? StatusChanged;
@@ -156,6 +164,7 @@ public sealed class TerminalSessionView : UserControl, IDisposable
 
             // The control must not attach until Start has created the process.
             _terminal.ConPTYTerm = term;
+            ApplyAppearance();
             lock (_outputLock)
             {
                 if (_earlyOutput.Length > 0) term.WriteToUITerminal(_earlyOutput.ToString());
@@ -249,6 +258,8 @@ public sealed class TerminalSessionView : UserControl, IDisposable
         if (_window is not null) _window.Closed -= OnWindowClosed;
         Loaded -= OnLoaded;
         Unloaded -= OnUnloaded;
+        _terminal.Terminal.Loaded -= OnTerminalLoaded;
+        _terminal.Terminal.LayoutUpdated -= OnTerminalLayoutUpdated;
         ComponentDispatcher.ThreadFilterMessage -= FilterTerminalTab;
         IsEnabled = false;
         var factory = _factory;
@@ -280,6 +291,50 @@ public sealed class TerminalSessionView : UserControl, IDisposable
         if (_window is not null) _window.Closed -= OnWindowClosed;
         _window = window;
         if (_window is not null) _window.Closed += OnWindowClosed;
+    }
+
+    private void OnTerminalLoaded(object sender, RoutedEventArgs e) => ApplyAppearance();
+    private void OnTerminalLayoutUpdated(object? sender, EventArgs e) => ApplyAppearance();
+
+    private void ApplyAppearance()
+    {
+        if (_appearanceApplied || _appearance is null || _term is null || _terminal.ConPTYTerm != _term ||
+            !_terminal.Terminal.IsLoaded || PresentationSource.FromVisual(_terminal.Terminal) is null ||
+            FindTerminalHost(_terminal) is not { Handle: var handle } || handle == IntPtr.Zero)
+            return;
+        if (_appearance == TerminalAppearance.Default)
+        {
+            // Preserve the unmodified control's cursor, selection, and palette.
+            _appearanceApplied = true;
+            _terminal.Terminal.LayoutUpdated -= OnTerminalLayoutUpdated;
+            return;
+        }
+
+        static uint ConvertColor(string value) =>
+            EasyTerminalControl.ColorToVal((Color)ColorConverter.ConvertFromString(value)!);
+        var theme = new TerminalTheme
+        {
+            DefaultForeground = ConvertColor(_appearance.Foreground),
+            DefaultBackground = ConvertColor(_appearance.Background),
+            DefaultSelectionBackground = ConvertColor("#CCCCCC"),
+            CursorStyle = CursorStyle.BlinkingBar,
+            ColorTable =
+            [
+                0x0C0C0C, 0x1F0FC5, 0x0EA113, 0x009CC1, 0xDA3700, 0x981788, 0xDD963A, 0xCCCCCC,
+                0x767676, 0x5648E7, 0x0CC616, 0xA5F1F9, 0xFF783B, 0x9E00B4, 0xD6D661, 0xF2F2F2
+            ]
+        };
+        _terminal.FontFamilyWhenSettingTheme = new FontFamily(_appearance.FontFamily);
+        _terminal.FontSizeWhenSettingTheme = _appearance.FontSize;
+        _terminal.Theme = theme;
+        // The pinned core's connection reset restores aliases to ANSI entries.
+        // OSC 10/11 point them back to the separate default-color entries.
+        static string OscColor(string value) => $"rgb:{value[1..3]}/{value[3..5]}/{value[5..7]}";
+        _term.WriteToUITerminal($"\u001b]10;{OscColor(_appearance.Foreground)}\u001b\\\u001b]11;{OscColor(_appearance.Background)}\u001b\\");
+        // Save those aliases as defaults for subsequent terminal resets.
+        _terminal.Theme = theme;
+        _appearanceApplied = true;
+        _terminal.Terminal.LayoutUpdated -= OnTerminalLayoutUpdated;
     }
 
     private void OnUnloaded(object sender, RoutedEventArgs e)

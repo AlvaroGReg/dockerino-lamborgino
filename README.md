@@ -31,6 +31,12 @@ saved commands are run.
 - Inspect launch/session state and output, and stop an application-managed
   session or launch through the UI or CLI.
 - Keep terminal sessions visible and manageable from the application dashboard.
+- Configure terminal appearance per Windows user in **Application options**.
+  Choose a preset or customize an installed font, 10–28 point size, and
+  `#RRGGBB` foreground/background colors. Changes apply to terminals opened
+  after saving; already-open sessions are unchanged. Missing saved fonts and
+  invalid appearance fields fall back with a warning; other saved options are
+  retained. The control's ANSI palette is retained.
 
 This is a local Windows development tool, not a deployment service. Sessions
 and their output are held in memory for the application lifetime. Stopping a
@@ -138,7 +144,7 @@ Both commands target x64; publish separately with the appropriate runtime
 identifier for other Windows architectures. PowerShell 7 and Git remain
 external requirements for their respective features in both variants.
 
-## Planned Windows installation
+## Windows installation
 
 The Windows x64 installer contains both the app and CLI with .NET included.
 PowerShell 7 and Git remain external dependencies. The
@@ -148,11 +154,14 @@ the test record and evidence limits are documented in the [development
 plan](plan.md). No WinGet package has been published. Windows ARM64 packaging
 is deferred. See
 [quality and delivery](specs/quality-and-delivery.md) for requirements.
+The current source version is `1.3.0-beta.1`; its local installer build and
+remaining acceptance checks are recorded in the [development plan](plan.md).
+It is a prerelease, not a claim that a public release or WinGet package exists.
 
 To build the installer from source with the .NET 10 SDK and Inno Setup 7:
 
 ```powershell
-.\scripts\build-installer.ps1 -Version 1.2.0
+.\scripts\build-installer.ps1 -Version 1.3.0-beta.1
 ```
 
 The script refuses to overwrite an existing output directory; choose a new
@@ -207,15 +216,24 @@ they do not create directories or move project files.
 
 Select **Application options** at the bottom of the project list, alongside
 **New terminal** and **Add project**, to open application-level settings from
-any dashboard view. The **Start Dockerino Lamborgino with Windows** option
-starts the application when the current Windows user signs in. It does not
-select a project or run any configured actions or processes.
+any dashboard view. The **Sistem** tab contains the Windows sign-in startup
+and new-terminal working-directory settings; **Themes** contains terminal
+appearance settings. **Save** and **Cancel** apply to both tabs. The **Start
+Dockerino Lamborgino with Windows** option starts the application when the
+current Windows user signs in. It does not select a project or run any configured
+actions or processes.
+
+Terminal foreground and background are defaults: programs can still request
+explicit ANSI or RGB colors. The existing 16-color ANSI palette is preserved
+and is not currently editable in the application. An explicit color may have
+low contrast against a custom background.
 
 ## Configure projects with the CLI
 
 Run the CLI with `--help` to display its command syntax. From a source checkout,
 use `dotnet run --project .\src\DockerinoLamborgino.Cli -- --help`.
-Use `--version` to display the CLI assembly version.
+Use `--version` to display the CLI assembly version. Assembly versions are
+numeric, so the prerelease suffix is not included in that output.
 
 The CLI and application use the shared project configuration service. Projects
 are stored individually under
@@ -378,7 +396,9 @@ for starting sessions and red for failures; project rows also use green for
 running project terminals. Project and launcher summaries clear when their
 relevant sessions no longer need attention.
 
-**Version 1.2.0 testing is complete and the release is closed**, as confirmed
+The current version is **1.3.0-beta.1**; its verification and remaining
+release checks are tracked in the [development plan](plan.md). **Version 1.2.0
+testing is complete and the release is closed**, as confirmed
 by the user on 2026-12-17. See the [release record](plan.md#completed-release-version-120)
 for the confirmation and the limits of the recorded evidence. WinGet remains
 future distribution work.

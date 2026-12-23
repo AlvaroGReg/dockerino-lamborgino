@@ -18,3 +18,9 @@ This checks process isolation, not GUI rendering, keyboard input, terminal outpu
 correctness, descendant processes, or the application's `TerminalSessionView`.
 The test references the production terminal library. A live process is observed
 for 500 ms after the first exit, not indefinitely.
+
+The project also links the application options store and appearance model for
+automated persistence, validation, preset, and font-fallback checks. These do
+not exercise the application-options window or actual terminal rendering; see
+the separately invoked
+[terminal appearance feasibility experiment](../README.md#terminal-appearance-feasibility-experiment).
