@@ -120,7 +120,7 @@ still outstanding.
 - **UI-022 — Dashboard activation by CLI (Implemented).** Provide a CLI
   equivalent to opening/activating the dashboard. Floating launcher placement
   and application exit do not require CLI operations.
-- **UI-023 — Terminal appearance options (Implemented; user reports manual whole-app testing and accepts for 1.3.0-beta.1 closure; per-scenario evidence not recorded).** Provide terminal
+- **UI-023 — Terminal appearance options (Implemented; user reports manual whole-app testing and accepts for 1.3.0 closure; per-scenario evidence not recorded).** Provide terminal
   appearance controls in **Application options** and persist them for the
   current Windows user. Place these controls on a separate **Themes** tab.
   Offer the **Predeterminado**, **Texto grande**, **Alto

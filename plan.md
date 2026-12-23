@@ -4,24 +4,44 @@ The product contract and acceptance scenarios live in the
 [specifications](specs/README.md). This file tracks implementation sequencing,
 verified status, and remaining work; it is not a second requirements document.
 
-## Version 1.3.0-beta.1: ready for closure
+## Completed version: 1.3.0
 
-The source version is `1.3.0-beta.1`. This prerelease includes the terminal
-appearance work described below and the post-1.2.0 scrollback change. On
-2026-12-23, the user confirmed that the current state is ready for version
-closure and reported manually testing the whole application through the current
-state. This is user-reported manual testing and readiness; no scenario-by-
-scenario results, tested revision, environment, or evidence location were
-provided, so independent verification of each release scenario is not claimed.
-This does not claim publication of a release.
+The source version is `1.3.0`. On 2026-12-23, the user reported manually testing
+the whole application through the current state and confirmed version closure.
+This is user-reported manual testing and acceptance; no scenario-by-scenario
+results, tested revision, environment, or evidence location were provided, so
+independent verification of each release scenario is not claimed. Version
+closure does not claim that a public release or a 1.3.0 installer has been
+published.
 
-The previously tracked evidence limitations remain documented below: detailed
-terminal appearance acceptance, investigation of the observed terminal shutdown
-race, scrollback runtime verification, and clean-machine installer, upgrade,
-uninstall, dependency, and interoperability checks. These are not blockers to
-the user-confirmed version closure, but their individual outcomes are not
-established by the available records. Historical 1.2.0 verification is not
-evidence that these current checks passed.
+The evidence limitations recorded below remain: detailed terminal appearance
+acceptance, investigation of the observed terminal shutdown race, scrollback
+runtime verification, and clean-machine installer, upgrade, uninstall,
+dependency, and interoperability checks. These do not block the user-confirmed
+version closure, but their individual outcomes are not established by the
+available records. Historical 1.2.0 verification is not evidence that these
+1.3.0 checks passed.
+
+### Recorded verification and evidence limits
+
+After updating source version metadata to `1.3.0`, on 2026-12-23,
+`dotnet test DockerinoLamborgino.sln -c Release --no-restore --verbosity quiet`
+passed on Windows 10.0.26300 with .NET SDK 11.0.101: 94 Core and 29 Terminal
+tests passed, none failed or skipped. Base revision `9751155` with uncommitted
+version and documentation changes; command output was not retained as a separate
+artifact. On the same source and environment, `dotnet build
+DockerinoLamborgino.sln -c Release --no-restore` passed with zero warnings and
+errors. The Release CLI's `--version` printed `1.3.0.0`. These checks do not
+verify the interactive UI or packaging.
+
+On 2026-12-23, the complete `pwsh -NoProfile -File
+scripts/verify-windows.ps1` run passed against base revision `9751155` with the
+1.3.0 version and documentation changes uncommitted. Windows 10.0.26300 x64,
+.NET SDK 11.0.101, PowerShell 7.7.1, and Git 2.56.1.windows.2. Debug and Release
+builds passed with zero warnings/errors; 94 Core, 29 Terminal, and one local
+command-server test passed; standalone sequence and Git panel checks passed.
+Evidence: `artifacts/verification/20261223-155555-c3559f0518a24a058b56c55f57f4b4eb/`.
+This does not cover interactive desktop or clean-machine installer acceptance.
 
 On 2026-12-23, `pwsh -NoProfile -File scripts/verify-windows.ps1` passed
 on Windows 10.0.26300 x64 with .NET SDK 11.0.101 and PowerShell 7.7.1:
@@ -32,6 +52,8 @@ appearance and version changes; the revision alone does not identify the tested
 source. Transcript, TRX and coverage evidence:
 `artifacts/verification/20261223-145840-37c17220257c41e78667c425d97d4e85/`.
 This does not cover the separate interactive and clean-machine checks.
+
+#### Historical prerelease installer build
 
 On 2026-12-23, `pwsh -NoProfile -File scripts/build-installer.ps1 -Version
 1.3.0-beta.1` successfully published the self-contained Windows x64 app and CLI
@@ -89,8 +111,8 @@ solution build and automated tests, not the interactive visual scrollback limit.
 
 ## Terminal appearance configuration
 
-**Status: implemented; user reports whole-application manual testing and
-accepts for 1.3.0-beta.1 closure; detailed per-scenario runtime evidence is not
+**Status: implemented; the user reports whole-application manual testing and
+accepts it for 1.3.0 closure. Detailed per-scenario runtime evidence is not
 recorded.**
 Normative behavior is defined in
 [RUN-037](specs/launches-and-sessions.md#terminal-and-session-behavior) and
@@ -131,7 +153,8 @@ The initial implementation uses Consolas at 14 pt, `#CCCCCC` on `#0C0C0C`
 for **Predeterminado**; the same colors at 18 pt for **Texto grande**;
 14 pt `#FFFFFF` on `#000000` for **Alto contraste**; and 14 pt `#D9E8E6`
 on `#101A1D` for **Oscuro suave**. Predeterminado leaves the original
-control theme untouched. Visual acceptance and high-DPI verification remain open.
+control theme untouched. Detailed visual and high-DPI verification evidence was
+not recorded.
 
 ### Scope
 
@@ -150,7 +173,7 @@ control theme untouched. Visual acceptance and high-DPI verification remain open
   corresponding **Oscuro suave** default and surface a warning without
   preventing terminal startup or discarding other valid application options.
 
-### Verification and remaining work
+### Verification evidence and known gaps
 
 On 2026-12-23, Windows 10.0.26300, .NET SDK 11.0.101, base revision
 `125e3b7de6ece769d003cfb44858c8bfc3f08197` with uncommitted changes,
@@ -158,11 +181,11 @@ On 2026-12-23, Windows 10.0.26300, .NET SDK 11.0.101, base revision
 passed: 94 Core and 29 Terminal tests. This includes fourteen appearance storage
 cases, not full WPF or session acceptance.
 
-Open: exercise every preset and session type, Save/Cancel and persisted settings
-through the UI; verify missing-font warnings, exact foreground rendering,
-Unicode, ANSI styles, window resizing, and per-monitor DPI on a real desktop.
-Investigate the shutdown observation above. Record the revision and evidence
-when those checks are run.
+Detailed evidence is not recorded for every preset and session type, Save/Cancel
+and persisted settings through the UI, missing-font warnings, exact foreground
+rendering, Unicode, ANSI styles, window resizing, and per-monitor DPI. The
+shutdown observation above also remains without a recorded root-cause result.
+These limitations remain documented after user-reported version closure.
 
 ## Status vocabulary
 

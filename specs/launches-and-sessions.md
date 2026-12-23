@@ -61,7 +61,7 @@ configuration is planned, not implemented; see
   only to the rendered terminal view; session output retained for CLI inspection
   and following remains untruncated. See the [Windows Terminal history-size
   setting](https://learn.microsoft.com/en-us/windows/terminal/customize-settings/profile-advanced#history-size).
-- **RUN-037 — Terminal appearance (Implemented; user reports manual whole-app testing and accepts for 1.3.0-beta.1 closure; per-scenario evidence not recorded).** Provide an application-level
+- **RUN-037 — Terminal appearance (Implemented; user reports manual whole-app testing and accepts for 1.3.0 closure; per-scenario evidence not recorded).** Provide an application-level
   setting for the current Windows user's embedded terminal sessions. Offer
   the **Predeterminado**, **Texto grande**, **Alto contraste**, and **Oscuro
   suave** presets. **Predeterminado** represents the terminal appearance that

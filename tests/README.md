@@ -62,7 +62,7 @@ The Windows GitHub Actions workflow runs this same entry point on pushes, pull
 requests, and manual dispatches. It uploads available evidence even on failure
 and retains it for 30 days; an artifact's presence does not mean the run passed.
 CI evidence is tied to the checked-out revision in the transcript; the
-[version closure record](../plan.md#version-130-beta1-ready-for-closure)
+[version closure record](../plan.md#completed-version-130)
 records current local and release-specific status. The
 [1.2.0 release record](../plan.md#completed-release-version-120) is historical.
 Neither local nor CI execution includes
