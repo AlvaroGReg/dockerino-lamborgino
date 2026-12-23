@@ -53,6 +53,13 @@ and UI acceptance evidence remains environment-dependent; see
   and report an actionable error if it is unavailable; do not silently choose a
   different directory. This setting applies only to standalone new terminals
   and does not change configured process working directories.
+- **RUN-036 — Terminal scrollback limit (Implemented; runtime acceptance open).**
+  The embedded terminal retains 9,001 lines above the visible screen for visual
+  scrollback, matching the default `historySize` of the Windows Terminal core
+  used by the control. This default is not user-configurable. The limit applies
+  only to the rendered terminal view; session output retained for CLI inspection
+  and following remains untruncated. See the [Windows Terminal history-size
+  setting](https://learn.microsoft.com/en-us/windows/terminal/customize-settings/profile-advanced#history-size).
 - **RUN-012 — Managed identity (Implemented).** Every session and launch is
   addressed by application-managed identifiers. UI/CLI must not accept an
   arbitrary PID as a stop target.
@@ -303,6 +310,10 @@ projects refresh [project-id]
     unavailable configured directory produces an actionable error without
     silently falling back, and that changing this setting does not alter
     configured launch working directories.
+17. **RUN-036:** produce more than 9,001 lines in a terminal and verify the
+    visual scrollback above the visible screen is capped at the Windows Terminal
+    default while the session's complete output remains available through CLI
+    inspection/follow.
 
 ## 6. Verification references and gaps
 

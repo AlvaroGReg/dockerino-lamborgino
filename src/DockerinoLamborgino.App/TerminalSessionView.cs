@@ -44,6 +44,8 @@ public sealed class TerminalSessionView : UserControl, IDisposable
 
     public TerminalSessionView()
     {
+        // EasyWindowsTerminalControl does not override Windows Terminal's
+        // historySize setting, whose default is 9001 scrollback lines.
         _terminal.StartupCommandLine = "pwsh.exe -NoLogo -NoProfile -NoExit";
         _terminal.DisconnectConPTYTerm();
         Content = _terminal;

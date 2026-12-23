@@ -119,7 +119,7 @@ acceptance case is covered or has passed.
 | `DockerinoLamborgino.Terminal.Tests/` — real ConPTY without a window | `RUN-013`, `RUN-030`, `REL-033` | Tests cover isolated roots and descendants; creation-failure and integrated application-shutdown scenarios are separate. |
 | `DockerinoLamborgino.App.SequenceChecks/` — standalone executable | `RUN-003`, `RUN-004`, `RUN-019` | Direct PowerShell protocol checks do not establish real ConPTY/UI lifecycle behavior. |
 | `DockerinoLamborgino.LocalCommandServer.Tests/` — xUnit, linked server source | `RUN-019` | Disconnected response delivery is exercised at the pipe handler; full application reset and integrated lifecycle races remain separate. |
-| `UiSmoke/` and `TerminalTabIntegration/` — interactive desktop | `UI-*`, `RUN-010`, `RUN-017`, `RUN-018`, `REL-033` | Includes `ProjectFoldersUiSmoke.ps1` for `UI-019`; run and record release-specific visual and interaction checks separately. |
+| `UiSmoke/` and `TerminalTabIntegration/` — interactive desktop | `UI-*`, `RUN-010`, `RUN-017`, `RUN-018`, `RUN-036`, `REL-033` | Includes `ProjectFoldersUiSmoke.ps1` for `UI-019`; `RUN-036` visual scrollback enforcement still needs an interactive runtime check. Run and record release-specific visual and interaction checks separately. |
 | `SessionOutputBenchmark/` — in-process benchmark; installer scripts — build only | `REL-022`, `REL-025`, `REL-027`, `REL-035` | Output microbenchmark results exist; they are not end-to-end performance acceptance. Installer build success does not verify installation, upgrades, uninstall, dependencies, PATH, or persistence. |
 
 #### Scenario-level examples
@@ -143,6 +143,7 @@ is limited to the stated scenario, not every aspect of the requirement.
 | `RUN-019` | A disconnected pipe still invokes the post-response callback once: `ResponseDeliveryTests.AfterResponseRunsWhenClientDisconnectsBeforeResponse` (server handler, not full application integration). |
 | `RUN-019`, `REL-033` | Real application contextual and explicit reset with an independent session: `UiSmoke/ResetIntegration.ps1` (interactive desktop, separately invoked). |
 | `RUN-010`, `REL-033` | Real keyboard Tab/focus behavior: `TerminalTabIntegration` (interactive desktop, separately invoked); this alone does not verify all terminal behaviors. |
+| `RUN-036` | Windows Terminal documents a default `historySize` of 9,001; the wrapper does not expose an override. The interactive test that exceeds this limit and checks retained CLI output remains to be run. |
 
 The [release record](../plan.md#completed-release-version-120) owns release
 status and evidence. A local xUnit pass does not close interactive

@@ -325,7 +325,10 @@ independent **New terminal**. The explicit form does not require that context.
 
 Launches and sessions, including terminal output, are held in memory for the
 application lifetime. Exiting the application stops its managed sessions.
-Stopping a terminal does not stop detached Docker containers.
+The embedded terminal's visual scrollback keeps 9,001 lines above the visible
+screen, matching the default of its Windows Terminal core; this does not
+truncate output retained for CLI inspection or following. Stopping a terminal
+does not stop detached Docker containers.
 
 ## Git repository operations
 

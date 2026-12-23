@@ -4,6 +4,20 @@ The product contract and acceptance scenarios live in the
 [specifications](specs/README.md). This file tracks implementation sequencing,
 verified status, and remaining work; it is not a second requirements document.
 
+## Post-1.2.0 change: terminal scrollback
+
+The embedded Windows Terminal core uses its default 9,001-line visual scrollback
+history above the visible screen (`RUN-036`). The application does not override
+this setting; the EasyWindowsTerminalControl wrapper exposes no scrollback-size
+option. CLI session output remains untruncated. Runtime verification that the
+rendered scrollback enforces this limit and that CLI output remains complete is
+still open.
+
+On 2026-12-23, `dotnet test DockerinoLamborgino.sln -c Release --no-restore
+--verbosity quiet` passed on Windows 10.0.26300 with .NET SDK 11.0.101: 94 Core
+and 15 Terminal tests passed, with none failed or skipped. This verifies the
+solution build and automated tests, not the interactive visual scrollback limit.
+
 ## Status vocabulary
 
 - **Implemented:** the behavior is present in the code.
