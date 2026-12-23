@@ -111,7 +111,7 @@ still outstanding.
 
 - **UI-020 — Windows sign-in startup (Implemented).** Provide an
   application-level option accessible from the bottom of the dashboard's
-  project-list column, under the **Sistem** tab in **Application options**.
+  project-list column, under the **System** tab in **Application options**.
   The new-terminal working directory is also on this tab. When enabled,
   start the application for the current Windows user's sign-in only. Do not
   select a project or launch actions/processes automatically.
@@ -120,7 +120,7 @@ still outstanding.
 - **UI-022 — Dashboard activation by CLI (Implemented).** Provide a CLI
   equivalent to opening/activating the dashboard. Floating launcher placement
   and application exit do not require CLI operations.
-- **UI-023 — Terminal appearance options (Implemented; runtime acceptance open).** Provide terminal
+- **UI-023 — Terminal appearance options (Implemented; user reports manual whole-app testing and accepts for 1.3.0-beta.1 closure; per-scenario evidence not recorded).** Provide terminal
   appearance controls in **Application options** and persist them for the
   current Windows user. Place these controls on a separate **Themes** tab.
   Offer the **Predeterminado**, **Texto grande**, **Alto
@@ -130,8 +130,9 @@ still outstanding.
   choosing an installed font family, with each option showing its name in the
   interface font and the sample `Dockerino-Lamborgino123!` in that family;
   selecting a font size from 10 through 28
-  in steps of one, and customizing foreground and background colors with
-  validated `#RRGGBB` values and visible swatches. Do not reject custom colors
+  in steps of one, and customizing foreground and background colors through a
+  `#RRGGBB` text field or clickable color swatch that opens a color picker. Do
+  not reject custom colors
   based on contrast. Preserve settings outside the appearance group when
   appearance data is invalid. The existing **Save** and **Cancel** actions
   govern persistence: cancel discards edits; save persists them. Saved
@@ -189,8 +190,9 @@ still outstanding.
     status.
 16. **UI-023:** open **Application options** and verify all four appearance
     presets, installed-font selection, font sizes 10 through 28, and foreground
-    and background hex fields with swatches. Verify invalid hex and out-of-range
-    size cannot be saved, while valid low-contrast custom colors can be saved.
+    and background text fields and clickable color swatches. Verify valid colors
+    can be entered either as hex or through the picker, and low-contrast colors
+    can be saved.
     Verify **Cancel** discards edits and **Save** persists them. Restart the
     app and verify the saved selection is restored. With a terminal open, save
     different appearance settings and verify the existing terminal is unchanged

@@ -44,6 +44,34 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <Style x:Key="ColorSwatchButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="#6A8582"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="SwatchSurface" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3" SnapsToDevicePixels="True"/>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="SwatchSurface" Property="BorderBrush" Value="#A6F0E5"/>
+                                <Setter TargetName="SwatchSurface" Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="SwatchSurface" Property="BorderBrush" Value="#A6F0E5"/>
+                                <Setter TargetName="SwatchSurface" Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="SwatchSurface" Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </Window.Resources>
     <Border BorderBrush="#365C59" BorderThickness="1" Padding="20">
         <DockPanel LastChildFill="True">
@@ -57,7 +85,7 @@
             <TextBlock DockPanel.Dock="Top" Text="APPLICATION OPTIONS" Foreground="#78AAA5" FontSize="10"
                        FontWeight="SemiBold" Margin="0,0,0,14"/>
             <TabControl x:Name="OptionsTabs" AutomationProperties.Name="Application options sections">
-                <TabItem Header="Sistem">
+                <TabItem Header="System">
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
                         <StackPanel Margin="12">
                             <CheckBox x:Name="StartWithWindowsCheckBox" Content="Start Dockerino Lamborgino with Windows"
@@ -117,15 +145,25 @@
                             </ComboBox>
                             <TextBlock Text="Font size (points)"/>
                             <ComboBox x:Name="AppearanceSize" AutomationProperties.Name="Terminal font size in points" SelectionChanged="AppearanceField_Changed" Margin="0,4,0,8"/>
-                            <TextBlock Text="Foreground (#RRGGBB)"/>
+                            <TextBlock Text="Foreground"/>
                             <DockPanel Margin="0,4,0,8">
-                                <Border x:Name="ForegroundSwatch" DockPanel.Dock="Right" Width="32" Margin="8,0,0,0" BorderBrush="Gray" BorderThickness="1"/>
-                                <TextBox x:Name="ForegroundColor" TextChanged="AppearanceColor_Changed" AutomationProperties.Name="Terminal foreground color"/>
+                                <Button x:Name="ForegroundSwatch" Style="{StaticResource ColorSwatchButton}"
+                                        DockPanel.Dock="Right" Width="32" Height="28" Padding="0"
+                                        Click="ChooseForegroundColor_Click" ToolTip="Choose foreground color"
+                                        Margin="8,0,0,0"
+                                        AutomationProperties.Name="Choose terminal foreground color"/>
+                                <TextBox x:Name="ForegroundColor" TextChanged="AppearanceColor_Changed"
+                                         AutomationProperties.Name="Terminal foreground color"/>
                             </DockPanel>
-                            <TextBlock Text="Background (#RRGGBB)"/>
+                            <TextBlock Text="Background"/>
                             <DockPanel Margin="0,4,0,8">
-                                <Border x:Name="BackgroundSwatch" DockPanel.Dock="Right" Width="32" Margin="8,0,0,0" BorderBrush="Gray" BorderThickness="1"/>
-                                <TextBox x:Name="BackgroundColor" TextChanged="AppearanceColor_Changed" AutomationProperties.Name="Terminal background color"/>
+                                <Button x:Name="BackgroundSwatch" Style="{StaticResource ColorSwatchButton}"
+                                        DockPanel.Dock="Right" Width="32" Height="28" Padding="0"
+                                        Click="ChooseBackgroundColor_Click" ToolTip="Choose background color"
+                                        Margin="8,0,0,0"
+                                        AutomationProperties.Name="Choose terminal background color"/>
+                                <TextBox x:Name="BackgroundColor" TextChanged="AppearanceColor_Changed"
+                                         AutomationProperties.Name="Terminal background color"/>
                             </DockPanel>
                             <TextBlock Text="Changes apply to terminals opened after saving." Foreground="#89A6A3" TextWrapping="Wrap"/>
                         </StackPanel>

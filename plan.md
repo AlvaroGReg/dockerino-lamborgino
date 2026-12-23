@@ -4,15 +4,24 @@ The product contract and acceptance scenarios live in the
 [specifications](specs/README.md). This file tracks implementation sequencing,
 verified status, and remaining work; it is not a second requirements document.
 
-## Active prerelease: 1.3.0-beta.1
+## Version 1.3.0-beta.1: ready for closure
 
 The source version is `1.3.0-beta.1`. This prerelease includes the terminal
-appearance work described below and the post-1.2.0 scrollback change. The local
-installer build does not by itself establish release readiness or publication.
-Open checks include terminal appearance acceptance, the observed terminal
-shutdown race, scrollback runtime verification, and clean-machine installer,
-upgrade, uninstall, dependency, and interoperability checks. Historical 1.2.0
-verification below is not evidence that these current checks passed.
+appearance work described below and the post-1.2.0 scrollback change. On
+2026-12-23, the user confirmed that the current state is ready for version
+closure and reported manually testing the whole application through the current
+state. This is user-reported manual testing and readiness; no scenario-by-
+scenario results, tested revision, environment, or evidence location were
+provided, so independent verification of each release scenario is not claimed.
+This does not claim publication of a release.
+
+The previously tracked evidence limitations remain documented below: detailed
+terminal appearance acceptance, investigation of the observed terminal shutdown
+race, scrollback runtime verification, and clean-machine installer, upgrade,
+uninstall, dependency, and interoperability checks. These are not blockers to
+the user-confirmed version closure, but their individual outcomes are not
+established by the available records. Historical 1.2.0 verification is not
+evidence that these current checks passed.
 
 On 2026-12-23, `pwsh -NoProfile -File scripts/verify-windows.ps1` passed
 on Windows 10.0.26300 x64 with .NET SDK 11.0.101 and PowerShell 7.7.1:
@@ -40,7 +49,7 @@ does not identify the built source.
   `1.3.0.0`, without the prerelease suffix; its `--help` also ran successfully.
 - This is a local build, not a published release. Installation, upgrade,
   uninstall and clean-machine acceptance were not run.
-- This installer predates the subsequent **Sistem** and **Themes** options-tab
+- This installer predates the subsequent **System** and **Themes** options-tab
   and font-preview changes and therefore does not contain them; a new installer
   build is needed to distribute those changes.
 
@@ -80,7 +89,9 @@ solution build and automated tests, not the interactive visual scrollback limit.
 
 ## Terminal appearance configuration
 
-**Status: implemented; automated and interactive acceptance remains open.**
+**Status: implemented; user reports whole-application manual testing and
+accepts for 1.3.0-beta.1 closure; detailed per-scenario runtime evidence is not
+recorded.**
 Normative behavior is defined in
 [RUN-037](specs/launches-and-sessions.md#terminal-and-session-behavior) and
 [UI-023](specs/desktop-experience.md#application-options-and-cli-activation).
@@ -129,8 +140,9 @@ control theme untouched. Visual acceptance and high-DPI verification remain open
   appearance; **Oscuro suave** is the initial-installation and invalid-settings
   fallback.
 - Allow users to customize font size (10–28, step 1), installed font family,
-  foreground, and background. Custom colors use `#RRGGBB`; preserve ANSI colors
-  and do not reject colors based on contrast.
+  foreground, and background through editable `#RRGGBB` fields or color pickers
+  opened from clickable swatches. Preserve ANSI colors and do not reject colors
+  based on contrast.
 - Persist application-wide settings for the current Windows user. Save applies
   settings to subsequently opened standalone and configured-launch sessions;
   open sessions remain unchanged. Cancel discards unsaved edits.

@@ -1,6 +1,8 @@
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Interop;
 using System.Windows.Media;
 
 namespace DockerinoLamborgino.App;
@@ -58,7 +60,7 @@ public partial class ApplicationOptionsWindow : Window
         {
             if (AppearanceFont.SelectedItem is not string font || AppearanceSize.SelectedItem is not int size ||
                 !TerminalAppearance.IsColor(ForegroundColor.Text) || !TerminalAppearance.IsColor(BackgroundColor.Text))
-                throw new ArgumentException("Choose an installed font, size, and two colors in #RRGGBB format.");
+                throw new ArgumentException("Choose an installed font, size, and foreground/background colors.");
             var preset = (AppearancePreset.SelectedItem as ComboBoxItem)?.Tag as string ?? "custom";
             var appearance = new TerminalAppearance(preset, font, size,
                 ForegroundColor.Text.ToUpperInvariant(), BackgroundColor.Text.ToUpperInvariant());
@@ -118,6 +120,62 @@ public partial class ApplicationOptionsWindow : Window
         UpdateSwatches();
         MarkCustom();
     }
+
+    private void ChooseForegroundColor_Click(object sender, RoutedEventArgs e) =>
+        ChooseColor(ForegroundColor);
+
+    private void ChooseBackgroundColor_Click(object sender, RoutedEventArgs e) =>
+        ChooseColor(BackgroundColor);
+
+    private void ChooseColor(TextBox target)
+    {
+        var fallbackValue = ReferenceEquals(target, ForegroundColor)
+            ? TerminalAppearance.SoftDark.Foreground
+            : TerminalAppearance.SoftDark.Background;
+        var initial = TerminalAppearance.IsColor(target.Text)
+            ? (Color)ColorConverter.ConvertFromString(target.Text)!
+            : (Color)ColorConverter.ConvertFromString(fallbackValue)!;
+        var customColors = Marshal.AllocHGlobal(sizeof(uint) * 16);
+        try
+        {
+            for (var index = 0; index < 16; index++)
+                Marshal.WriteInt32(customColors, index * sizeof(uint), 0);
+
+            var dialog = new ChooseColorDialog
+            {
+                Size = (uint)Marshal.SizeOf<ChooseColorDialog>(),
+                Owner = new WindowInteropHelper(this).Handle,
+                Color = (uint)(initial.R | (initial.G << 8) | (initial.B << 16)),
+                CustomColors = customColors,
+                Flags = 0x00000003
+            };
+            if (!ChooseColor(ref dialog)) return;
+
+            target.Text = $"#{dialog.Color & 0xFF:X2}{(dialog.Color >> 8) & 0xFF:X2}{(dialog.Color >> 16) & 0xFF:X2}";
+        }
+        finally
+        {
+            Marshal.FreeHGlobal(customColors);
+        }
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct ChooseColorDialog
+    {
+        public uint Size;
+        public IntPtr Owner;
+        public IntPtr Instance;
+        public uint Color;
+        public IntPtr CustomColors;
+        public uint Flags;
+        public IntPtr CustomData;
+        public IntPtr Hook;
+        public IntPtr TemplateName;
+    }
+
+    [DllImport("comdlg32.dll", EntryPoint = "ChooseColorW", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool ChooseColor(ref ChooseColorDialog dialog);
 
     private void MarkCustom()
     {

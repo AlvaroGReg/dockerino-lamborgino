@@ -149,18 +149,33 @@ internal static class Program
                     {
                         options.Show();
                         if (options.OptionsTabs.Items.Count != 2 ||
-                            options.OptionsTabs.Items[0] is not System.Windows.Controls.TabItem { Header: "Sistem" } ||
+                            options.OptionsTabs.Items[0] is not System.Windows.Controls.TabItem { Header: "System" } ||
                             options.OptionsTabs.Items[1] is not System.Windows.Controls.TabItem { Header: "Themes" } ||
                             options.OptionsTabs.SelectedIndex != 0)
-                            throw new Exception("Application options did not open on the Sistem tab with the expected sections.");
+                            throw new Exception("Application options did not open on the System tab with the expected sections.");
                         await WaitUntil(() => options.StartWithWindowsCheckBox.IsVisible &&
-                            options.TerminalWorkingDirectoryTextBox.IsVisible, "Sistem controls");
-                        if (options.AppearancePreset.IsVisible) throw new Exception("Theme controls are visible on the Sistem tab.");
+                            options.TerminalWorkingDirectoryTextBox.IsVisible, "System controls");
+                        if (options.AppearancePreset.IsVisible) throw new Exception("Theme controls are visible on the System tab.");
                         options.TerminalWorkingDirectoryTextBox.Text = @"C:\Tab test";
                         options.OptionsTabs.SelectedIndex = 1;
                         await WaitUntil(() => options.AppearancePreset.IsVisible, "Themes controls");
                         if (options.StartWithWindowsCheckBox.IsVisible || options.TerminalWorkingDirectoryTextBox.IsVisible)
                             throw new Exception("System controls are visible on the Themes tab.");
+                        if (options.ForegroundColor.IsReadOnly || options.BackgroundColor.IsReadOnly ||
+                            options.ForegroundSwatch is not System.Windows.Controls.Button ||
+                            options.BackgroundSwatch is not System.Windows.Controls.Button)
+                            throw new Exception("Theme colors must be editable, with clickable color swatches.");
+                        options.ForegroundSwatch.ApplyTemplate();
+                        options.BackgroundSwatch.ApplyTemplate();
+                        if (options.ForegroundSwatch.Template.FindName("SwatchSurface", options.ForegroundSwatch)
+                                is not System.Windows.Controls.Border foregroundSurface ||
+                            foregroundSurface.Background is not SolidColorBrush foregroundBrush ||
+                            foregroundBrush.Color != (Color)ColorConverter.ConvertFromString(options.ForegroundColor.Text)! ||
+                            options.BackgroundSwatch.Template.FindName("SwatchSurface", options.BackgroundSwatch)
+                                is not System.Windows.Controls.Border backgroundSurface ||
+                            backgroundSurface.Background is not SolidColorBrush backgroundBrush ||
+                            backgroundBrush.Color != (Color)ColorConverter.ConvertFromString(options.BackgroundColor.Text)!)
+                            throw new Exception("Color swatches do not display the selected foreground and background colors.");
                         var fonts = options.AppearanceFont.Items.OfType<string>().Take(2).ToArray();
                         if (fonts.Length == 0) throw new Exception("No installed fonts were available to test the selector.");
                         foreach (var font in fonts)
@@ -187,7 +202,7 @@ internal static class Program
                         if ((options.AppearancePreset.SelectedItem as System.Windows.Controls.ComboBoxItem)?.Tag as string != "custom")
                             throw new Exception("Editing the font size did not select Personalizado.");
                         options.OptionsTabs.SelectedIndex = 0;
-                        await WaitUntil(() => options.TerminalWorkingDirectoryTextBox.IsVisible, "Sistem controls after switching back");
+                        await WaitUntil(() => options.TerminalWorkingDirectoryTextBox.IsVisible, "System controls after switching back");
                         if (options.TerminalWorkingDirectoryTextBox.Text != @"C:\Tab test" ||
                             !Equals(options.AppearanceSize.SelectedItem, 17))
                             throw new Exception("Switching tabs lost unsaved option edits.");

@@ -61,7 +61,7 @@ configuration is planned, not implemented; see
   only to the rendered terminal view; session output retained for CLI inspection
   and following remains untruncated. See the [Windows Terminal history-size
   setting](https://learn.microsoft.com/en-us/windows/terminal/customize-settings/profile-advanced#history-size).
-- **RUN-037 — Terminal appearance (Implemented; runtime acceptance open).** Provide an application-level
+- **RUN-037 — Terminal appearance (Implemented; user reports manual whole-app testing and accepts for 1.3.0-beta.1 closure; per-scenario evidence not recorded).** Provide an application-level
   setting for the current Windows user's embedded terminal sessions. Offer
   the **Predeterminado**, **Texto grande**, **Alto contraste**, and **Oscuro
   suave** presets. **Predeterminado** represents the terminal appearance that
@@ -69,11 +69,12 @@ configuration is planned, not implemented; see
   suave** is the initial-installation and invalid-settings fallback preset.
   Users can customize font size, installed font family, foreground color, and
   background color. The size selector offers 10 through 28 points, inclusive,
-  in steps of one. Custom foreground/background values use `#RRGGBB`. Editing a
-  field changes the selection to **Personalizado**; selecting a preset restores
-  that preset's values. Preserve the terminal's ANSI palette; custom foreground
-  and background settings do not replace ANSI command colors. Do not validate
-  or block custom colors based on their contrast ratio. Persist the selected
+  in steps of one. Choose custom foreground/background colors through a color
+  picker, and allow direct `#RRGGBB` text input. Editing a color changes the
+  selection to **Personalizado**; selecting a preset restores that preset's
+  values. Preserve the terminal's ANSI palette; custom foreground and background
+  settings do not replace ANSI command colors. Do not validate or block custom
+  colors based on their contrast ratio. Persist the selected
   preset or custom appearance across application restarts. Apply saved
   appearance when creating both standalone and configured-launch sessions;
   changes do not update sessions that are already open. Existing application
@@ -339,8 +340,9 @@ projects refresh [project-id]
 18. **RUN-037:** verify the four presets and their font-size, font-family,
     foreground, and background settings in standalone and configured-launch
     sessions. Verify the size selector permits each integer from 10 through 28
-    and rejects values outside that range; verify custom colors accept valid
-    `#RRGGBB` values and preserve ANSI command colors. Save and restart the
+    and rejects values outside that range; verify custom colors accept manually
+    entered valid `#RRGGBB` values and color-picker selections, and preserve
+    ANSI command colors. Save and restart the
     application to verify persistence; cancel options changes and verify they
     are not saved. Verify settings affect sessions opened after saving but do
     not alter already-open sessions. Load legacy options without appearance

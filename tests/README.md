@@ -62,8 +62,8 @@ The Windows GitHub Actions workflow runs this same entry point on pushes, pull
 requests, and manual dispatches. It uploads available evidence even on failure
 and retains it for 30 days; an artifact's presence does not mean the run passed.
 CI evidence is tied to the checked-out revision in the transcript; the
-[active prerelease record](../plan.md#active-prerelease-130-beta1) records
-current local and release-specific status. The
+[version closure record](../plan.md#version-130-beta1-ready-for-closure)
+records current local and release-specific status. The
 [1.2.0 release record](../plan.md#completed-release-version-120) is historical.
 Neither local nor CI execution includes
 the interactive desktop or clean-machine packaging gates below.
@@ -169,9 +169,10 @@ shown. It checks all 16 ANSI backgrounds,
 256-color and true-color backgrounds, the default background, approximate
 ClearType foreground evidence, resets, a font-family rendering comparison when
 Courier New is installed, and grid dimensions after a font-size change. It
-also checks the **Sistem** and **Themes** tabs, preservation of unsaved edits
-when switching tabs, and that selecting Alto contraste populates its colors and
-editing the size selects Personalizado. It checks the font selector's name,
+also checks the **System** and **Themes** tabs, editable color values and
+clickable swatches, preservation of unsaved edits when switching tabs, and that
+selecting Alto contraste populates its colors and editing the size selects
+Personalizado. It checks the font selector's name,
 sample text and bound font for up to two installed families. A nonzero exit indicates at least one check failed;
 this is an investigative experiment, not full acceptance coverage. It does not
 test Save/Cancel, persistence through the UI, installed font fallback, ANSI
