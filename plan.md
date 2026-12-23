@@ -18,6 +18,64 @@ On 2026-12-23, `dotnet test DockerinoLamborgino.sln -c Release --no-restore
 and 15 Terminal tests passed, with none failed or skipped. This verifies the
 solution build and automated tests, not the interactive visual scrollback limit.
 
+## Proposed feature: terminal appearance configuration
+
+**Status: specification written; implementation and technical investigation not
+started.** Normative behavior is defined in
+[RUN-037](specs/launches-and-sessions.md#terminal-and-session-behavior) and
+[UI-023](specs/desktop-experience.md#application-options-and-cli-activation).
+Appearance settings do not change shell behavior, command output, or the CLI's
+retained session output.
+
+### Scope and proposed behavior
+
+- Provide **Predeterminado**, **Texto grande**, **Alto contraste**, and
+  **Oscuro suave**. **Predeterminado** represents the pre-feature terminal
+  appearance; **Oscuro suave** is the initial-installation and invalid-settings
+  fallback.
+- Allow users to customize font size (10–28, step 1), installed font family,
+  foreground, and background. Custom colors use `#RRGGBB`; preserve ANSI colors
+  and do not reject colors based on contrast.
+- Persist application-wide settings for the current Windows user. Save applies
+  settings to subsequently opened standalone and configured-launch sessions;
+  open sessions remain unchanged. Cancel discards unsaved edits.
+- Invalid appearance data and a saved font that is no longer installed use the
+  corresponding **Oscuro suave** default and surface a warning without
+  preventing terminal startup or discarding other valid application options.
+
+### Implementation sequence
+
+1. **Validate terminal-control capabilities.** Inspect the pinned
+   EasyWindowsTerminalControl/Windows Terminal APIs and package source to find
+   supported configuration for font size, font family, foreground/background,
+   and ANSI preservation. Confirm how installed fonts can be enumerated and
+   settings passed to each terminal instance.
+   Record any wrapper limitation and compare extending/forking the adapter with
+   upgrading or replacing the package; do not assume Windows Terminal's
+   standalone settings automatically apply to the embedded control.
+2. **Define the settings model and preset values.** Map the specified behavior
+   to stable persisted fields, define exact values for each preset, and preserve
+   compatibility with existing `application-options.json` files. Define how
+   custom values are represented and how invalid or unavailable values produce
+   diagnostics and fall back.
+3. **Implement persistence and application-options UI.** Extend the existing
+   application options store and window with preset selection and custom
+   controls: an installed-font selector, bounded font-size selector, and
+   foreground/background hex fields with swatches. Make it clear when custom
+   values are active and provide a way to return to a preset.
+4. **Apply configuration at the terminal boundary.** Pass validated appearance
+   settings when creating every terminal session, independently of whether it
+   came from a configured launch or **New terminal**. Keep the existing
+   terminal adapter boundary so package-specific configuration does not spread
+   through the application.
+5. **Add automated and interactive verification.** Test defaults, every preset,
+   custom values, persistence across restart, legacy options-file loading,
+   invalid values, and consistent settings across session types. Manually
+   verify actual rendering, ANSI color preservation, font fallback, resizing,
+   and high-DPI behavior. Acceptance scenarios are RUN-037 and UI-023.
+6. **Update user documentation and record evidence.** When implemented, document
+   the options in the README and record only checks that have actually been run.
+
 ## Status vocabulary
 
 - **Implemented:** the behavior is present in the code.

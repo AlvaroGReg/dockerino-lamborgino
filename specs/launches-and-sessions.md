@@ -2,7 +2,8 @@
 
 **Baseline:** launch orchestration and managed session operations are
 implemented. Terminal integration is Windows/ConPTY-specific. Some lifecycle
-and UI acceptance evidence remains environment-dependent; see
+and UI acceptance evidence remains environment-dependent. Terminal appearance
+configuration is planned, not implemented; see
 [plan.md](../plan.md).
 
 ## 1. Launch contract
@@ -60,6 +61,27 @@ and UI acceptance evidence remains environment-dependent; see
   only to the rendered terminal view; session output retained for CLI inspection
   and following remains untruncated. See the [Windows Terminal history-size
   setting](https://learn.microsoft.com/en-us/windows/terminal/customize-settings/profile-advanced#history-size).
+- **RUN-037 — Terminal appearance (Planned).** Provide an application-level
+  setting for the current Windows user's embedded terminal sessions. Offer
+  the **Predeterminado**, **Texto grande**, **Alto contraste**, and **Oscuro
+  suave** presets. **Predeterminado** represents the terminal appearance that
+  Dockerino used before appearance configuration was introduced; **Oscuro
+  suave** is the initial-installation and invalid-settings fallback preset.
+  Users can customize font size, installed font family, foreground color, and
+  background color. The size selector offers 10 through 28 points, inclusive,
+  in steps of one. Custom foreground/background values use `#RRGGBB`. Editing a
+  field changes the selection to **Personalizado**; selecting a preset restores
+  that preset's values. Preserve the terminal's ANSI palette; custom foreground
+  and background settings do not replace ANSI command colors. Do not validate
+  or block custom colors based on their contrast ratio. Persist the selected
+  preset or custom appearance across application restarts. Apply saved
+  appearance when creating both standalone and configured-launch sessions;
+  changes do not update sessions that are already open. Existing application
+  options without appearance fields remain valid and receive the documented
+  initial default. If stored appearance data is invalid or a saved font is no
+  longer installed, use the corresponding **Oscuro suave** default value, show
+  a useful warning, preserve other valid application options, and allow
+  terminal startup to proceed.
 - **RUN-012 — Managed identity (Implemented).** Every session and launch is
   addressed by application-managed identifiers. UI/CLI must not accept an
   arbitrary PID as a stop target.
@@ -314,6 +336,18 @@ projects refresh [project-id]
     visual scrollback above the visible screen is capped at the Windows Terminal
     default while the session's complete output remains available through CLI
     inspection/follow.
+18. **RUN-037:** verify the four presets and their font-size, font-family,
+    foreground, and background settings in standalone and configured-launch
+    sessions. Verify the size selector permits each integer from 10 through 28
+    and rejects values outside that range; verify custom colors accept valid
+    `#RRGGBB` values and preserve ANSI command colors. Save and restart the
+    application to verify persistence; cancel options changes and verify they
+    are not saved. Verify settings affect sessions opened after saving but do
+    not alter already-open sessions. Load legacy options without appearance
+    fields, invalid appearance values, and an unavailable saved font: verify
+    unaffected options remain available, the documented fallback is used with
+    a useful warning, and terminals can still start. Verify custom colors are
+    not rejected based on contrast ratio.
 
 ## 6. Verification references and gaps
 

@@ -2,8 +2,9 @@
 
 **Baseline:** latest requested dashboard/navigation revision, project/action
 ordering, quick-launch, application startup option, dashboard-column collapse
-controls, and project-status presentation are implemented. Some visual/manual
-acceptance evidence is still outstanding.
+controls, and project-status presentation are implemented. Terminal appearance
+options are planned, not implemented. Some visual/manual acceptance evidence is
+still outstanding.
 
 ## 1. Window roles and navigation
 
@@ -118,6 +119,22 @@ acceptance evidence is still outstanding.
 - **UI-022 — Dashboard activation by CLI (Implemented).** Provide a CLI
   equivalent to opening/activating the dashboard. Floating launcher placement
   and application exit do not require CLI operations.
+- **UI-023 — Terminal appearance options (Planned).** Provide terminal
+  appearance controls in **Application options** and persist them for the
+  current Windows user. Offer the **Predeterminado**, **Texto grande**, **Alto
+  contraste**, and **Oscuro suave** presets, with **Oscuro suave** selected for
+  a first installation and used to recover invalid appearance settings.
+  **Predeterminado** represents the pre-feature terminal appearance. Allow
+  choosing an installed font family, selecting a font size from 10 through 28
+  in steps of one, and customizing foreground and background colors with
+  validated `#RRGGBB` values and visible swatches. Do not reject custom colors
+  based on contrast. Preserve settings outside the appearance group when
+  appearance data is invalid. The existing **Save** and **Cancel** actions
+  govern persistence: cancel discards edits; save persists them. Saved
+  appearance applies to terminal sessions opened after saving, not sessions
+  already open. If a previously saved font is unavailable, use the
+  **Oscuro suave** font and show a useful warning. Editing a field changes the
+  selection to **Personalizado**; selecting a preset restores its values.
 
 ## 4. Acceptance scenarios
 
@@ -166,6 +183,17 @@ acceptance evidence is still outstanding.
     For open and closed folders, verify a single indicator follows error >
     loading > running precedence and clears when no contained project has a
     status.
+16. **UI-023:** open **Application options** and verify all four appearance
+    presets, installed-font selection, font sizes 10 through 28, and foreground
+    and background hex fields with swatches. Verify invalid hex and out-of-range
+    size cannot be saved, while valid low-contrast custom colors can be saved.
+    Verify **Cancel** discards edits and **Save** persists them. Restart the
+    app and verify the saved selection is restored. With a terminal open, save
+    different appearance settings and verify the existing terminal is unchanged
+    while a subsequently opened standalone terminal and configured-launch
+    terminal use the new settings. Verify a missing stored font or invalid
+    appearance falls back to **Oscuro suave**, reports a warning, and leaves
+    working-directory and Windows-startup options intact.
 
 ## 5. Verification references and gaps
 
