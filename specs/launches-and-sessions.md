@@ -127,6 +127,12 @@ configuration is planned, not implemented; see
   Confirming stops all targeted sessions; cancelling leaves all sessions and
   tabs unchanged. Do not target processes outside those managed sessions, and
   do not imply that detached Docker containers are stopped.
+- **RUN-038 — Stop active sessions from the floating launcher
+  (Implemented; user-reported accepted; detailed scenario evidence not recorded).**
+  When one or more sessions are starting or running, the floating launcher
+  exposes a STOP control. Confirm before stopping and closing those sessions;
+  cancelling leaves them unchanged. Do not target completed or failed sessions,
+  processes outside the managed sessions, or detached Docker containers.
 - **RUN-019 — Reset a configured terminal (Implemented).** A user can request
   `dockerino reset` from a terminal created by a configured launch to close
   that terminal and start a new terminal for that configured process. Run the
@@ -349,7 +355,12 @@ projects refresh [project-id]
     fields, invalid appearance values, and an unavailable saved font: verify
     unaffected options remain available, the documented fallback is used with
     a useful warning, and terminals can still start. Verify custom colors are
-    not rejected based on contrast ratio.
+     not rejected based on contrast ratio.
+19. **RUN-038:** use the floating launcher STOP control with starting/running
+    and already completed/failed sessions. Verify cancellation leaves all
+    sessions unchanged, confirmation closes only sessions still starting or
+    running after the confirmation dialog, and unrelated processes and detached
+    Docker containers remain unaffected.
 
 ## 6. Verification references and gaps
 

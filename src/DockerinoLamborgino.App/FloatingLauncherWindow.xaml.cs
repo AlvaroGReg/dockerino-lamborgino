@@ -19,9 +19,18 @@ public partial class LauncherWindow : Window
     private bool pressed;
     private bool dragging;
     private bool positioning;
+    private bool hasActiveSessions;
 
     public event Action? OpenRequested;
     public event Action? ExitRequested;
+    public event Action? StopActiveSessionsRequested;
+
+    public void SetHasActiveSessions(bool value)
+    {
+        hasActiveSessions = value;
+        ExitButton.Margin = value ? new Thickness(18, 0, 0, 0) : new Thickness(0);
+        StopButton.Visibility = value && Surface.IsMouseOver ? Visibility.Visible : Visibility.Collapsed;
+    }
 
     public void SetTerminalStatus(bool hasError, bool isLoading)
     {
@@ -157,18 +166,6 @@ public partial class LauncherWindow : Window
         };
         Body.Data = Geometry.Parse(geometry);
         Glow.Data = Body.Data;
-        ExitButton.HorizontalAlignment = edge switch
-        {
-            LauncherEdge.Left => HorizontalAlignment.Left,
-            LauncherEdge.Right => HorizontalAlignment.Right,
-            _ => HorizontalAlignment.Center
-        };
-        ExitButton.VerticalAlignment = edge switch
-        {
-            LauncherEdge.Top => VerticalAlignment.Top,
-            LauncherEdge.Bottom => VerticalAlignment.Bottom,
-            _ => VerticalAlignment.Center
-        };
         SetExpanded(Surface.IsMouseOver);
     }
 
@@ -204,6 +201,7 @@ public partial class LauncherWindow : Window
     private void Surface_MouseEnter(object sender, MouseEventArgs e)
     {
         ExitButton.Visibility = Visibility.Visible;
+        StopButton.Visibility = hasActiveSessions ? Visibility.Visible : Visibility.Collapsed;
         Glow.Opacity = 0.8;
         SetExpanded(true);
     }
@@ -212,6 +210,7 @@ public partial class LauncherWindow : Window
     {
         if (pressed) return;
         ExitButton.Visibility = Visibility.Collapsed;
+        StopButton.Visibility = Visibility.Collapsed;
         Glow.Opacity = 0.45;
         SetExpanded(false);
     }
@@ -219,7 +218,7 @@ public partial class LauncherWindow : Window
     private void Surface_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
         if (e.OriginalSource is DependencyObject source &&
-            (source == ExitButton || IsChildOf(source, ExitButton))) return;
+            (IsChildOf(source, ExitButton) || IsChildOf(source, StopButton))) return;
         if (!LauncherNative.GetCursorPos(out pressPoint)) return;
         pressed = true;
         dragging = false;
@@ -292,7 +291,17 @@ public partial class LauncherWindow : Window
         if (!Surface.IsMouseOver) Surface_MouseLeave(sender, e);
     }
 
-    private void ExitButton_Click(object sender, RoutedEventArgs e) => ExitRequested?.Invoke();
+    private void ExitButton_Click(object sender, RoutedEventArgs e)
+    {
+        e.Handled = true;
+        ExitRequested?.Invoke();
+    }
+
+    private void StopButton_Click(object sender, RoutedEventArgs e)
+    {
+        e.Handled = true;
+        StopActiveSessionsRequested?.Invoke();
+    }
 }
 
 public enum LauncherEdge { Top, Bottom, Left, Right }

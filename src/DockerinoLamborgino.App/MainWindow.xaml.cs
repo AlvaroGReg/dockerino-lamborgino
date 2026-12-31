@@ -57,6 +57,7 @@ public partial class MainWindow : Window
         launcher = new LauncherWindow();
         launcher.OpenRequested += ShowDashboard;
         launcher.ExitRequested += ExitApplication;
+        launcher.StopActiveSessionsRequested += StopActiveSessionsFromLauncher;
         launcher.Show();
         if (launcherOnly) Loaded += (_, _) => Hide();
         Closing += (_, e) =>
@@ -268,6 +269,24 @@ public partial class MainWindow : Window
         }
 
         launcher.SetTerminalStatus(HasError(sessions), IsLoading(sessions));
+        launcher.SetHasActiveSessions(IsLoading(sessions) || IsRunning(sessions));
+    }
+
+    private async void StopActiveSessionsFromLauncher()
+    {
+        bool IsActive(SessionItem item) =>
+            item.State is TerminalSessionState.Starting or TerminalSessionState.Running;
+        var targetCount = sessions.Count(IsActive);
+        if (targetCount == 0) return;
+        if (WarningDialog.Show(this,
+                $"Stop and close {targetCount} active terminal session(s)?",
+                "Stop active terminals") != MessageBoxResult.Yes)
+            return;
+
+        var targets = sessions.Where(IsActive).ToArray();
+        foreach (var item in targets)
+            if (sessions.Contains(item) && IsActive(item))
+                await CloseSessionTabAsync(item);
     }
 
     private static System.Windows.Controls.TextBlock? FindVisualChild(DependencyObject parent, string name)

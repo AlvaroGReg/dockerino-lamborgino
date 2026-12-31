@@ -123,6 +123,7 @@ acceptance case is covered or has passed.
 | `DockerinoLamborgino.App.SequenceChecks/` — standalone executable | `RUN-003`, `RUN-004`, `RUN-019` | Direct PowerShell protocol checks do not establish real ConPTY/UI lifecycle behavior. |
 | `DockerinoLamborgino.LocalCommandServer.Tests/` — xUnit, linked server source | `RUN-019` | Disconnected response delivery is exercised at the pipe handler; full application reset and integrated lifecycle races remain separate. |
 | `UiSmoke/` and `TerminalTabIntegration/` — interactive desktop | `UI-*`, `RUN-010`, `RUN-017`, `RUN-018`, `RUN-036`, `REL-033` | Includes `ProjectFoldersUiSmoke.ps1` for `UI-019`; `RUN-036` visual scrollback enforcement still needs an interactive runtime check. Run and record release-specific visual and interaction checks separately. |
+| Floating launcher STOP — user-reported manual acceptance | `UI-024`, `RUN-038` | No automated launcher STOP interaction check exists. Verify hover visibility/glow, confirmation/cancellation, and active-only targeting interactively; the user reported acceptance, but scenario-level evidence is not recorded. |
 | `SessionOutputBenchmark/` — in-process benchmark; installer scripts — build only | `REL-022`, `REL-025`, `REL-027`, `REL-035` | Output microbenchmark results exist; they are not end-to-end performance acceptance. Installer build success does not verify installation, upgrades, uninstall, dependencies, PATH, or persistence. |
 
 #### Scenario-level examples
