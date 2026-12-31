@@ -50,25 +50,24 @@
 - **REL-024 — In-memory runtime state.** Active launches, sessions, and output
   are not persisted across app restarts. Project configuration and dashboard
   ordering are persisted.
-- **REL-025 — Windows installer (Partially implemented; 1.3.0 closure is user-reported, detailed installer acceptance is not recorded).** Distribute the desktop application
+- **REL-025 — Windows installer (Implemented; 1.3.0 automated and manual testing was user-reported complete, with no scenario-level evidence recorded).** Distribute the desktop application
   and CLI together in one Windows x64 installer, with .NET 10 included so a
   separate .NET installation is not required. Make `dockerino` available from
   a new terminal and ensure the application and CLI can locate each other.
   PowerShell 7 and Git are external dependencies, not bundled components.
   Windows ARM64 packaging is deferred.
-  An initial Inno Setup installer and publish/build scripts exist. The user
-  confirmed completion of 1.2.0 testing on 2026-12-17; detailed scenario results
-  were not provided in the repository. See the release record in
-  [plan.md](../plan.md#completed-release-version-120).
-- **REL-026 — WinGet distribution and upgrades (Planned; initial 1.1.0 submission awaits moderator acceptance).** Publish the
+  The version 1.3.0 installer is published in GitHub Releases. Detailed
+  scenario-level acceptance evidence is not recorded; see the release record in
+  [plan.md](../plan.md#released-version-130).
+- **REL-026 — WinGet distribution and upgrades (Planned; no accepted package is available).** Publish the
   installer through WinGet and distribute subsequent versions as WinGet
   upgrades under `AlvaroGReg.DockerinoLamborgino`, subject to repository
   acceptance. Declare `Microsoft.PowerShell` and `Git.Git` as package
   dependencies; verify detection and installation behavior. Do not rely on
   automatic updates being enabled on the user's computer.
-  The package is not currently available for installation. The initial 1.1.0
-  submission is awaiting moderator acceptance; future versions remain planned.
-- **REL-027 — Upgrade safety (Partially implemented; 1.3.0 closure is user-reported, detailed upgrade acceptance is not recorded).** An
+  The package is not currently available for installation; future versions
+  remain planned.
+- **REL-027 — Upgrade safety (Implemented; 1.3.0 automated and manual testing was user-reported complete, with no scenario-level evidence recorded).** An
   upgrade replaces the installed
   application and CLI without deleting user project configuration or dashboard
   ordering. If the app is running, ask the user to close it before an interactive
@@ -77,9 +76,8 @@
   an actionable result rather than closing the app or waiting for input.
   Unattended upgrades must succeed when the app is not running.
   The installer includes running-app guards and detached-container guidance.
-  The user confirmed completion of 1.2.0 testing on 2026-12-17; detailed
-  scenario results were not provided in the repository. See the release record
-  in [plan.md](../plan.md#completed-release-version-120).
+  Detailed scenario-level acceptance evidence is not recorded; see the release
+  record in [plan.md](../plan.md#released-version-130).
 
 ## 4. Verification policy
 
@@ -145,5 +143,5 @@
    uninstallation on a representative clean Windows x64 system. Exercise
    upgrade while the app is running and unattended installation and upgrade.
 
-The [completed release record](../plan.md#completed-release-version-120)
-documents 1.2.0 testing status. WinGet distribution remains planned separately.
+The [release record](../plan.md#released-version-130) documents 1.3.0 status.
+WinGet distribution remains planned separately.

@@ -27,7 +27,7 @@ projects or install dependencies automatically.
 ### GitHub Releases
 
 Download and run the Windows x64 installer from
-[GitHub Releases](https://github.com/AlvaroGReg/dockerino-lamborgino/releases).
+[the 1.3.0 GitHub release](https://github.com/AlvaroGReg/dockerino-lamborgino/releases/tag/v1.3.0).
 
 ### WinGet
 
@@ -37,9 +37,8 @@ The planned installation command is:
 winget install --id AlvaroGReg.DockerinoLamborgino --exact
 ```
 
-WinGet installation is not available yet. Only version 1.1.0 has been submitted,
-and it is awaiting moderator acceptance; the command will not work until the
-package is accepted and published.
+WinGet installation is not available yet. The package has not been accepted and
+published; the command will not work until that happens.
 
 ## Development
 

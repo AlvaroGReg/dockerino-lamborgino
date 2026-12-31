@@ -4,23 +4,31 @@ The product contract and acceptance scenarios live in the
 [specifications](specs/README.md). This file tracks implementation sequencing,
 verified status, and remaining work; it is not a second requirements document.
 
-## Completed version: 1.3.0
+## Released version: 1.3.0
 
-The source version is `1.3.0`. On 2026-12-23, the user reported manually testing
-the whole application through the current state and confirmed version closure.
-This is user-reported manual testing and acceptance; no scenario-by-scenario
-results, tested revision, environment, or evidence location were provided, so
-independent verification of each release scenario is not claimed. Version
-closure does not claim that a public release or a 1.3.0 installer has been
-published.
+The source version is `1.3.0`. On 2026-12-23, the user confirmed that automated
+and manual testing had been completed for this version. Scenario-level results
+and evidence were not provided, so those checks are recorded as user-reported,
+not independently reproduced here.
 
-The evidence limitations recorded below remain: detailed terminal appearance
-acceptance, investigation of the observed terminal shutdown race, scrollback
-runtime verification, and clean-machine installer, upgrade, uninstall,
-dependency, and interoperability checks. These do not block the user-confirmed
-version closure, but their individual outcomes are not established by the
-available records. Historical 1.2.0 verification is not evidence that these
-1.3.0 checks passed.
+The `v1.3.0` GitHub release includes the unsigned Windows x64 installer. The
+installer was built on 2026-12-23 from source revision
+`d5febfe94c3711b63d434f6e55fe7cb3a3c96d5e` using .NET SDK 11.0.101 and Inno
+Setup 7.1.1 on Windows 10.0.26300 x64. The CLI reported `1.3.0.0` and its help
+command ran successfully.
+
+- Installer:
+  `artifacts/release/1.3.0-final-20261223/installer/DockerinoLamborgino-Setup-1.3.0-win-x64.exe`
+- Size: 68,956,370 bytes.
+- SHA-256: `AE66B3F0C5ADFE888D06B3924C9F125DA297DC96E546B458882BD08C2DA06682`.
+- Published asset:
+  [DockerinoLamborgino-Setup-1.3.0-win-x64.exe](https://github.com/AlvaroGReg/dockerino-lamborgino/releases/download/v1.3.0/DockerinoLamborgino-Setup-1.3.0-win-x64.exe).
+
+User-reported testing does not provide scenario-specific outcomes for terminal
+appearance, the observed terminal shutdown race, scrollback runtime behavior,
+or clean-machine installer, upgrade, uninstall, dependency, and interoperability
+checks. Those evidence limits remain explicit; they do not override the user's
+confirmation that the version's automated and manual testing was completed.
 
 ### Recorded verification and evidence limits
 
