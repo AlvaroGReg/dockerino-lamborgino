@@ -15,13 +15,12 @@ behavior may have changed.
 
 - The Inno Setup installer and local build scripts exist, but full installation,
   upgrade, uninstall, dependency, and clean-machine acceptance remain open.
-  WinGet packaging and release automation are planned, not implemented; WinGet
-  is outside the current 1.2.0 verification/correction phase unless release
-  scope changes. Check the current phase and evidence in `plan.md` rather than
-  assuming these statements are still current.
-- The planned package identifier is `AlvaroGReg.DockerinoLamborgino`, subject to
-  acceptance by the community repository. Check whether it already exists and
-  whether another submission is in progress before submitting.
+  The initial WinGet submission for `1.1.0` is pending review in
+  [PR #487967](https://github.com/microsoft/winget-pkgs/pull/487967); no accepted
+  package is available yet. Check `plan.md` for current status and evidence.
+- The package identifier is `AlvaroGReg.DockerinoLamborgino`. Check the catalog,
+  repository history, and open pull requests before preparing a submission or
+  update; do not assume a package is accepted because a PR exists.
 - Building locally is distinct from publishing. Do not create a public release,
   upload assets, submit a pull request, or install software without the user's
   authorization. Follow applicable instructions for staging, commits and pushes.
@@ -116,14 +115,22 @@ accepted.
 3. For the proposed identifier, the expected community-repository directory is
    `manifests/a/AlvaroGReg/DockerinoLamborgino/<version>/`. The identifier and
    version must match across the directory and all manifests. Use the current
-   schema and community conventions, typically a version file, default-locale
-   file, and installer file.
+   community schema and conventions, typically a version file, default-locale
+   file, and installer file. The reviewer for the initial submission requested
+   schema `1.28.0`; use that for this package unless repository requirements
+   change. Set both each file's `$schema` URL and `ManifestVersion` to the
+   required value in every manifest. If a reviewer requests a schema update,
+   update all three files together; do not confuse the schema version with the
+   application `PackageVersion`.
 4. Describe the actual installer: `InstallerType: inno`, `Architecture: x64`,
    user scope, the exact asset URL and SHA256, and truthful publisher, package,
    license and version metadata. Inno's default silent switches are supported
    by WinGet; validate their behavior against this installer. Do not advertise
    ARM64 or signing without evidence. If specifying an uninstall product code,
-   verify it from the installed application rather than guessing it.
+   verify it from the installed application rather than guessing it. For each
+   new application release, retain prior version directories and create a new
+   one; update the version, immutable installer URL, verified SHA256, and
+   version-specific metadata such as `LicenseUrl` where applicable.
 5. Declare `Microsoft.PowerShell` and `Git.Git` as WinGet package dependencies
    using the current installer schema; verify identifiers, dependency detection,
    and installation behavior on clean and preconfigured environments. A
@@ -139,6 +146,9 @@ accepted.
    appropriate WinGet local-manifest setting. Use an isolated test environment,
    test silent install, upgrade, dependencies and uninstall, and record results.
    Microsoft's `Tools\SandboxTest.ps1` in `winget-pkgs` is another test option.
+   A successful validation can still report dependencies it could not validate;
+   record that warning separately and do not claim dependency behavior was
+   verified from manifest validation alone.
 
 ## Submit and verify
 
@@ -153,6 +163,7 @@ environment using the exact accepted ID:
 
 ```powershell
 winget show --id AlvaroGReg.DockerinoLamborgino --exact --source winget
+winget show --id AlvaroGReg.DockerinoLamborgino --exact --source winget --versions
 winget install --id AlvaroGReg.DockerinoLamborgino --exact --source winget
 winget upgrade --id AlvaroGReg.DockerinoLamborgino --exact --source winget
 ```

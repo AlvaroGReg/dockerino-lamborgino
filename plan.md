@@ -30,6 +30,21 @@ or clean-machine installer, upgrade, uninstall, dependency, and interoperability
 checks. Those evidence limits remain explicit; they do not override the user's
 confirmation that the version's automated and manual testing was completed.
 
+## WinGet submission status
+
+The initial WinGet package submission is for application version `1.1.0`, not
+the current `1.3.0` release. The community repository PR
+[microsoft/winget-pkgs#487967](https://github.com/microsoft/winget-pkgs/pull/487967)
+is open and has not been merged, so WinGet installation is not yet available.
+On 2026-12-31, a moderator requested that all three manifests use schema
+`1.28.0` in both their `$schema` URLs and `ManifestVersion` fields. The three
+local manifests under
+`manifests/a/AlvaroGReg/DockerinoLamborgino/1.1.0/` reflect that request.
+`winget validate` reported the manifest valid but could not validate the
+`Microsoft.PowerShell` and `Git.Git` dependencies; dependency installation
+behavior remains unverified. These local files have not themselves been
+submitted to the PR.
+
 ### Recorded verification and evidence limits
 
 After updating source version metadata to `1.3.0`, on 2026-12-23,
