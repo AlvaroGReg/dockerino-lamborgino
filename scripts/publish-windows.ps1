@@ -24,7 +24,13 @@ $projects = @(
 foreach ($item in $projects) {
     $output = Join-Path $OutputRoot $item.Name
     $project = Join-Path $repository $item.Project
-    & dotnet publish $project -c Release -r win-x64 --self-contained true `
+    # Keep RID-specific runtime-pack metadata available for notice collection.
+    & dotnet restore $project -r win-x64
+    if ($LASTEXITCODE -ne 0) {
+        throw "Restoring $($item.Name) for win-x64 failed with exit code $LASTEXITCODE."
+    }
+
+    & dotnet publish $project -c Release -r win-x64 --self-contained true --no-restore `
         -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
         "-p:Version=$Version" -o $output
     if ($LASTEXITCODE -ne 0) {
