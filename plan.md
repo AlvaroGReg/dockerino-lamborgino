@@ -1,34 +1,42 @@
 # Development plan and status
 
-## Active work: version 1.3.1
+## Released version: 1.3.1
 
-The `1.3.1` branch is active. Scope: simplify the floating launcher and add a
-conditional, confirmation-protected STOP control for starting/running terminal
-sessions ([UI-024](specs/desktop-experience.md#1-window-roles-and-navigation),
-[RUN-038](specs/launches-and-sessions.md#2-terminal-and-session-behavior)).
-The user reports that the STOP action works as needed. Interactive scenario
-details for hover feedback, confirmation/cancellation, and active-only targeting
-are not recorded. `tests/README.md` documents that no automated launcher STOP
-interaction check exists.
+The source version is `1.3.1`. The user reports that the floating launcher
+controls look and work as intended; scenario-level interaction evidence was not
+recorded. There is no automated UI check for the launcher STOP interaction.
 
-On 2026-12-31, the 1.3.1 working tree based on `85be4b22dbe629fc7439e7a20b583be2e30de03e`
-passed Release verification on Windows 11 Pro 10.0.26300 x64 with .NET SDK
-11.0.101, PowerShell 7.7.1, and Git 2.56.1.windows.2:
+The `v1.3.1` GitHub release includes an unsigned Windows x64 installer, built
+from source revision `bf81a4ca0017487de63f6f24540416a9e84c81fd` on 2026-12-31
+using .NET SDK 11.0.101 and Inno Setup 7.1.1 on Windows 11 Pro 10.0.26300 x64.
+The published CLI reports `1.3.1.0`; its `--help` command ran successfully.
 
-- `dotnet build DockerinoLamborgino.sln -c Release --no-restore` — zero warnings
-  and errors.
-- `dotnet test DockerinoLamborgino.sln -c Release --no-build --no-restore --verbosity quiet`
-  — 94 Core and 29 Terminal tests passed; none failed or were skipped.
-- `dotnet test tests/DockerinoLamborgino.LocalCommandServer.Tests/DockerinoLamborgino.LocalCommandServer.Tests.csproj -c Release --no-build --no-restore --verbosity quiet`
-  — 1 passed.
-- `dotnet run --project tests/DockerinoLamborgino.App.SequenceChecks/DockerinoLamborgino.App.SequenceChecks.csproj --no-build --no-restore -c Release`
-  and `dotnet run --project tests/GitPanelSelectionChecks/GitPanelSelectionChecks.csproj -c Release --no-restore`
-  — both passed.
+- Installer:
+  `artifacts/release/1.3.1-release-bf81a4c/installer/DockerinoLamborgino-Setup-1.3.1-win-x64.exe`
+- Size: 68,965,245 bytes.
+- SHA-256: `C132B88BCB17BE25F46C991D99FE8007CF06E047BF71773B9EE1FC8B1F8E2275`.
+- Published asset:
+  [DockerinoLamborgino-Setup-1.3.1-win-x64.exe](https://github.com/AlvaroGReg/dockerino-lamborgino/releases/download/v1.3.1/DockerinoLamborgino-Setup-1.3.1-win-x64.exe).
 
-Debug solution verification was not repeated because the running Debug
-application locked its output. The release build and checks above completed in
-Release without stopping that app. Interactive checks and clean-machine
-installer/upgrade/uninstall/dependency acceptance remain open.
+On merged application source revision
+`8093ad7cd75191a48d55efbe372f35f9390013f9`, the Release build passed with zero
+warnings and errors; 94 Core, 29 Terminal, and one LocalCommandServer test
+passed, none failed or skipped. The standalone app sequence and Git panel
+selection checks passed. The two Windows verification jobs for PR #1 passed:
+[52927920006](https://github.com/AlvaroGReg/dockerino-lamborgino/actions/runs/52927920006)
+and
+[52927964040](https://github.com/AlvaroGReg/dockerino-lamborgino/actions/runs/52927964040).
+The full Windows verification workflow also passed on release source revision
+`bf81a4ca0017487de63f6f24540416a9e84c81fd`:
+[run 52928935376](https://github.com/AlvaroGReg/dockerino-lamborgino/actions/runs/52928935376).
+The installer build completed successfully after making the win-x64 restore
+explicit so the build script could collect runtime notices. No install or
+upgrade was performed on this development machine.
+
+Clean-machine installation, upgrade, uninstall, dependency/PATH, and
+application/CLI interoperability acceptance remain unverified. These gaps are
+not implied to have passed by the successful build, automated tests, or
+publication. WinGet distribution remains unavailable.
 
 The product contract and acceptance scenarios live in the
 [specifications](specs/README.md). This file tracks implementation sequencing,

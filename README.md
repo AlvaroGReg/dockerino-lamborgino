@@ -27,7 +27,7 @@ projects or install dependencies automatically.
 ### GitHub Releases
 
 Download and run the Windows x64 installer from
-[the 1.3.0 GitHub release](https://github.com/AlvaroGReg/dockerino-lamborgino/releases/tag/v1.3.0).
+[the 1.3.1 GitHub release](https://github.com/AlvaroGReg/dockerino-lamborgino/releases/tag/v1.3.1).
 
 ### WinGet
 

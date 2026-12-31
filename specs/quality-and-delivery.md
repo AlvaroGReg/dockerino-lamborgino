@@ -50,15 +50,16 @@
 - **REL-024 — In-memory runtime state.** Active launches, sessions, and output
   are not persisted across app restarts. Project configuration and dashboard
   ordering are persisted.
-- **REL-025 — Windows installer (Implemented; 1.3.0 automated and manual testing was user-reported complete, with no scenario-level evidence recorded).** Distribute the desktop application
+- **REL-025 — Windows installer (Implemented; 1.3.1 installer built and published; clean-machine acceptance open).** Distribute the desktop application
   and CLI together in one Windows x64 installer, with .NET 10 included so a
   separate .NET installation is not required. Make `dockerino` available from
   a new terminal and ensure the application and CLI can locate each other.
   PowerShell 7 and Git are external dependencies, not bundled components.
   Windows ARM64 packaging is deferred.
-  The version 1.3.0 installer is published in GitHub Releases. Detailed
-  scenario-level acceptance evidence is not recorded; see the release record in
-  [plan.md](../plan.md#released-version-130).
+   The version 1.3.1 installer is published in GitHub Releases. Build and
+   automated checks passed; install, upgrade, uninstall, dependency, PATH, and
+   clean-machine acceptance remain open. See the release record in
+   [plan.md](../plan.md#released-version-131).
 - **REL-026 — WinGet distribution and upgrades (Planned; no accepted package is available).** Publish the
   installer through WinGet and distribute subsequent versions as WinGet
   upgrades under `AlvaroGReg.DockerinoLamborgino`, subject to repository
@@ -67,7 +68,7 @@
   automatic updates being enabled on the user's computer.
   The package is not currently available for installation; future versions
   remain planned.
-- **REL-027 — Upgrade safety (Implemented; 1.3.0 automated and manual testing was user-reported complete, with no scenario-level evidence recorded).** An
+- **REL-027 — Upgrade safety (Implemented; 1.3.1 installer built and published; upgrade acceptance open).** An
   upgrade replaces the installed
   application and CLI without deleting user project configuration or dashboard
   ordering. If the app is running, ask the user to close it before an interactive
@@ -77,7 +78,7 @@
   Unattended upgrades must succeed when the app is not running.
   The installer includes running-app guards and detached-container guidance.
   Detailed scenario-level acceptance evidence is not recorded; see the release
-  record in [plan.md](../plan.md#released-version-130).
+   record in [plan.md](../plan.md#released-version-131).
 
 ## 4. Verification policy
 
@@ -143,5 +144,5 @@
    uninstallation on a representative clean Windows x64 system. Exercise
    upgrade while the app is running and unattended installation and upgrade.
 
-The [release record](../plan.md#released-version-130) documents 1.3.0 status.
+The [release record](../plan.md#released-version-131) documents 1.3.1 status.
 WinGet distribution remains planned separately.

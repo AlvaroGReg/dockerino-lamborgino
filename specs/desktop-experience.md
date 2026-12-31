@@ -42,7 +42,7 @@ still outstanding.
   controls perform their named actions, and the latter reflects the current
   window state. The dashboard hide control continues to hide the dashboard
   without exiting the application.
-- **UI-024 — Floating launcher controls (Implemented; interactive acceptance open).**
+- **UI-024 — Floating launcher controls (Implemented; user-reported accepted; detailed scenario evidence not recorded).**
   Remove the decorative application icon from the floating launcher. On pointer
   hover, show the exit control and a hand cursor; when at least one terminal is
   starting or running, also show a STOP control. Draw both controls as
