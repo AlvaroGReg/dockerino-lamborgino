@@ -42,6 +42,15 @@ still outstanding.
   controls perform their named actions, and the latter reflects the current
   window state. The dashboard hide control continues to hide the dashboard
   without exiting the application.
+- **UI-024 — Floating launcher controls (Implemented; interactive acceptance open).**
+  Remove the decorative application icon from the floating launcher. On pointer
+  hover, show the exit control and a hand cursor; when at least one terminal is
+  starting or running, also show a STOP control. Draw both controls as
+  same-sized white vector icons, with STOP on the left and exit on the right.
+  Give either icon a subtle white glow on hover. Activating STOP asks for
+  confirmation before closing the currently starting or running terminal
+  sessions. Cancelling leaves those sessions unchanged. Completed and failed
+  sessions are not targeted.
 
 ## 2. Dashboard presentation
 
@@ -198,8 +207,14 @@ still outstanding.
     different appearance settings and verify the existing terminal is unchanged
     while a subsequently opened standalone terminal and configured-launch
     terminal use the new settings. Verify a missing stored font or invalid
-    appearance falls back to **Oscuro suave**, reports a warning, and leaves
-    working-directory and Windows-startup options intact.
+     appearance falls back to **Oscuro suave**, reports a warning, and leaves
+     working-directory and Windows-startup options intact.
+17. **UI-024 / RUN-038:** hover over the launcher with no active sessions and
+    verify the centered exit control and hand cursor. Start one or more
+    sessions; verify STOP appears to the left of exit and both controls glow
+    lightly on hover. Cancel STOP and verify no session/tab changes. Confirm
+    STOP and verify starting/running sessions are stopped and closed while
+    completed/failed sessions and unrelated processes are left alone.
 
 ## 5. Verification references and gaps
 

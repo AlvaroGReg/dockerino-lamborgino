@@ -1,5 +1,35 @@
 # Development plan and status
 
+## Active work: version 1.3.1
+
+The `1.3.1` branch is active. Scope: simplify the floating launcher and add a
+conditional, confirmation-protected STOP control for starting/running terminal
+sessions ([UI-024](specs/desktop-experience.md#1-window-roles-and-navigation),
+[RUN-038](specs/launches-and-sessions.md#2-terminal-and-session-behavior)).
+The user reports that the STOP action works as needed. Interactive scenario
+details for hover feedback, confirmation/cancellation, and active-only targeting
+are not recorded. `tests/README.md` documents that no automated launcher STOP
+interaction check exists.
+
+On 2026-12-31, the 1.3.1 working tree based on `85be4b22dbe629fc7439e7a20b583be2e30de03e`
+passed Release verification on Windows 11 Pro 10.0.26300 x64 with .NET SDK
+11.0.101, PowerShell 7.7.1, and Git 2.56.1.windows.2:
+
+- `dotnet build DockerinoLamborgino.sln -c Release --no-restore` — zero warnings
+  and errors.
+- `dotnet test DockerinoLamborgino.sln -c Release --no-build --no-restore --verbosity quiet`
+  — 94 Core and 29 Terminal tests passed; none failed or were skipped.
+- `dotnet test tests/DockerinoLamborgino.LocalCommandServer.Tests/DockerinoLamborgino.LocalCommandServer.Tests.csproj -c Release --no-build --no-restore --verbosity quiet`
+  — 1 passed.
+- `dotnet run --project tests/DockerinoLamborgino.App.SequenceChecks/DockerinoLamborgino.App.SequenceChecks.csproj --no-build --no-restore -c Release`
+  and `dotnet run --project tests/GitPanelSelectionChecks/GitPanelSelectionChecks.csproj -c Release --no-restore`
+  — both passed.
+
+Debug solution verification was not repeated because the running Debug
+application locked its output. The release build and checks above completed in
+Release without stopping that app. Interactive checks and clean-machine
+installer/upgrade/uninstall/dependency acceptance remain open.
+
 The product contract and acceptance scenarios live in the
 [specifications](specs/README.md). This file tracks implementation sequencing,
 verified status, and remaining work; it is not a second requirements document.

@@ -4,9 +4,23 @@
         WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         ResizeMode="NoResize" ShowInTaskbar="False" ShowActivated="False"
         Topmost="True" SizeToContent="Manual" Title="Project launcher"
-        AutomationProperties.Name="Terminal status: normal"
-        Icon="/DockerinoLamborgino.App;component/Assets/dockerino-lamborgino-icon.png">
-    <Grid x:Name="Surface" Background="Transparent"
+        AutomationProperties.Name="Terminal status: normal">
+    <Window.Resources>
+        <Style x:Key="LauncherIconButton" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Effect">
+                        <Setter.Value>
+                            <DropShadowEffect Color="White" BlurRadius="9"
+                                              ShadowDepth="0" Opacity="0.75" />
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+    <Grid x:Name="Surface" Background="Transparent" Cursor="Hand"
           MouseEnter="Surface_MouseEnter" MouseLeave="Surface_MouseLeave"
           MouseLeftButtonDown="Surface_MouseLeftButtonDown"
           MouseMove="Surface_MouseMove" MouseLeftButtonUp="Surface_MouseLeftButtonUp"
@@ -18,19 +32,42 @@
         </Path>
         <Path x:Name="Body" IsHitTestVisible="False" Fill="#E82E6968" Stroke="#FF76B4AD" StrokeThickness="1"
               ToolTip="Terminal status: normal" AutomationProperties.Name="Terminal status: normal" />
-        <Image x:Name="Marker" Source="/DockerinoLamborgino.App;component/Assets/dockerino-lamborgino-icon.png"
-               Width="16" Height="16" Stretch="Uniform" HorizontalAlignment="Center"
-               VerticalAlignment="Center" IsHitTestVisible="False" />
-        <Button x:Name="ExitButton" Content="×" ToolTip="Exit application"
+        <Button x:Name="StopButton" ToolTip="Stop active terminals"
+                AutomationProperties.Name="Stop active terminals"
+                Width="16" Height="16" Padding="0" Background="Transparent"
+                BorderThickness="0" Focusable="False" FocusVisualStyle="{x:Null}"
+                Style="{StaticResource LauncherIconButton}"
+                HorizontalAlignment="Center" VerticalAlignment="Center"
+                Margin="0,0,18,0"
+                Visibility="Collapsed" Click="StopButton_Click">
+            <Button.Template>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="Transparent">
+                        <Path x:Name="StopIcon" Width="8" Height="8" Stroke="White" StrokeThickness="1"
+                              Data="M 1,1 L 7,1 7,7 1,7 Z"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"
+                              IsHitTestVisible="False" SnapsToDevicePixels="True"
+                              RenderOptions.EdgeMode="Aliased" />
+                    </Border>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+        <Button x:Name="ExitButton" ToolTip="Exit application"
                 AutomationProperties.Name="Exit application"
-                Width="16" Height="16" Padding="0" FontSize="12" FontWeight="SemiBold"
+                Width="16" Height="16" Padding="0"
                 Background="Transparent" BorderThickness="0" Focusable="False"
-                FocusVisualStyle="{x:Null}"
-                HorizontalAlignment="Center" VerticalAlignment="Top"
+                FocusVisualStyle="{x:Null}" Style="{StaticResource LauncherIconButton}"
+                HorizontalAlignment="Center" VerticalAlignment="Center"
+                Margin="0"
                 Visibility="Collapsed" Click="ExitButton_Click">
             <Button.Template>
                 <ControlTemplate TargetType="Button">
-                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <Border Background="Transparent">
+                        <Path x:Name="ExitIcon" Width="8" Height="8" Stroke="White" StrokeThickness="1.25"
+                              Data="M 1,1 L 7,7 M 7,1 L 1,7"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"
+                              IsHitTestVisible="False" />
+                    </Border>
                 </ControlTemplate>
             </Button.Template>
         </Button>
